@@ -421,6 +421,14 @@ window.eqD=E;
 var F={'today-short':function(){return E.s(0)},'today-long':function(){return E.l(0)}};
 function fill(){var a=document.querySelectorAll('[data-eqdate]');for(var i=0;i<a.length;i++){var f=F[a[i].getAttribute('data-eqdate')];if(f){var t=f();if(a[i].textContent!==t)a[i].textContent=t}}}
 function start(){fill();if(window.MutationObserver)new MutationObserver(function(){fill()}).observe(document.body,{childList:true,subtree:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script><style id="eq-orbit-only">.ivt [data-iv="grid"],a.iconbtn[href="#grid"]{opacity:.35;cursor:not-allowed!important}.ivt [data-iv="grid"]:hover,a.iconbtn[href="#grid"]:hover{background:transparent!important}</style>
+<script id="eq-orbit-only-js">(function(){
+var h=location.hash.slice(1);if(h===''||h==='grid'||h==='list'){if(/index\.html$|\/$/.test(location.pathname)){if(h)history.replaceState(null,'',location.pathname+location.search)}else history.replaceState(null,'',location.pathname+location.search+'#orbit')}
+function isGrid(t){return t&&t.closest&&t.closest('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]')}
+function block(e){var g=isGrid(e.target);if(!g)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopImmediatePropagation();if(window.eqToast)eqToast({type:'info',title:'Grid view comes later',msg:'We are finishing the Orbit view first.'})}
+document.addEventListener('click',block,true);document.addEventListener('keydown',block,true);
+function mark(){var a=document.querySelectorAll('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]');for(var i=0;i<a.length;i++){if(a[i].getAttribute('aria-disabled')!=='true'){a[i].setAttribute('aria-disabled','true');a[i].setAttribute('title','Grid view comes later')}}}
+function start(){mark();if(window.MutationObserver)new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script></head>
 <body>
 <div id="frame"><div id="stage"></div></div>
