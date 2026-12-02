@@ -1062,10 +1062,10 @@ function oListCard(k){
   const r=KP.find(x=>x[0]===k),all=DATA.filter(r[4]),V=all.filter(oMatch),hidden=all.length-V.length;
   const rows=V.length?`<div class="o-lrs">${V.map(x=>`<div class="o-lr${x.late?' al':''}" data-pick="${x.id}" role="button" tabindex="0" aria-label="Show ${x.id}"><span>${reg(x.id)}</span><span class="t">${esc(x.svc)}<small>${x.time} · ${x.bay}</small></span>${prog(x)}<span class="tgs">${tag(x)}</span>${act(x,1)}</div>`).join('')}</div>`
     :`<div class="empty"><b>No cars match</b><p>Nothing on site fits this filter.</p><button class="gh" type="button" data-reset>Show all cars</button></div>`;
-  const bays=k==='all'?`<div class="o-sec">${oRs(4,`<div class="sec">BAYS TODAY</div><div class="tiles" style="grid-template-columns:1fr 1fr">${['Bay 1','Bay 2'].map(b=>{const q=bayInfo(b);return `<div class="tile"><small>${b} · ${q.dn} of ${q.bk} washes</small><b>${q.p}%</b><i style="--g:var(--gm);width:${Math.max(4,q.p)}%"></i></div>`}).join('')}</div>`)}</div>`:'';
+  const bays=k==='all'?`<div class="o-sec">${oRs(3,`<div class="sec">BAYS TODAY</div><div class="tiles" style="grid-template-columns:1fr 1fr">${['Bay 1','Bay 2'].map(b=>{const q=bayInfo(b);return `<div class="tile"><small>${b} · ${q.dn} of ${q.bk} washes</small><b>${q.p}%</b><i style="--g:var(--gm);width:${Math.max(4,q.p)}%"></i></div>`}).join('')}</div>`)}</div>`:'';
   return `<div class="o-ch"><div style="min-width:0">${oRs(0,'SUMMARY · '+r[1],'div','o-k')}${oRs(1,oKl(k),'h2')}${oRs(2,(k==='all'?'Every car on site today, bay by bay.':`${all.length} ${r[3]}.`)+(k!=='all'?'<button type="button" class="fl" data-onode="all">Show all</button>':''),'p','ps')}</div>
     ${oRs(2,`<small>SHOWING</small><p>${V.length} of ${DATA.length} cars${hidden?` · ${hidden} filtered out`:''}</p><p>${DATA.filter(x=>x.late).length} late</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,rows)}</div>${bays}
+   ${bays}<div class="o-sec">${oRs(4,rows)}</div>
    ${oRs(6,`<span>Every start and finish is logged with your name and the time.</span>`,'div','o-ft')}`}
 function renderOrbit(){
   const ns=oNodes(),G=oGeo(),key=ns.map(n=>n.k).join()+'|'+G.T+'|'+G.H;
