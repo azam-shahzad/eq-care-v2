@@ -297,6 +297,23 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 </div>
 </sc-if>
 
+<sc-if value="{{sel.isEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="rs" style="animation-delay: .12s; margin-top: 26px; display: flex; gap: 20px; padding: 26px 28px; box-sizing: border-box; border-radius: 14px; border: 1px dashed rgba(242, 201, 76,0.45); background: rgba(242, 201, 76,0.04)">
+<span style="width: 46px; height: 46px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(242, 201, 76,0.12); color: #F2C94C"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{em.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0">
+<div style="font-family: Manrope, Inter, sans-serif; font-size: 18px; font-weight: 700; color: #F1F5F7">{{em.title}}</div>
+<div style="margin-top: 6px; max-width: 560px; font-size: 13.5px; line-height: 1.5; color: #C3CBCF">{{em.text}}</div>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{em.steps}}" as="es" hint-placeholder-count="3"><div class="rs" style="animation-delay: {{es.delay}}; display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: #F1F5F7"><span style="width: 24px; height: 24px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #4A565C; color: #C3CBCF; font-size: 12px; font-weight: 700">{{es.n}}</span>{{es.text}}</div></sc-for>
+</div>
+<div style="margin-top: 22px; display: flex; gap: 10px">
+<a href="{{em.href}}" style="display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-radius: 9px; border: 1px solid rgba(240, 131, 78,0.6); background: rgba(240, 131, 78,0.14); color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">{{em.cta}}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M8 4l3 3-3 3"></path></svg></a>
+<a href="{{em.href2}}" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 9px; border: 1px solid #4A565C; background: rgba(36, 45, 50,0.66); color: #F1F5F7; font-size: 13px; font-weight: 600; text-decoration: none">{{em.cta2}}</a>
+</div>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{sel.isKpi}}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
 <sc-for list="{{kpis}}" as="k" hint-placeholder-count="7"><div class="rs" style="animation-delay: {{k.delay}}; min-height: 112px; padding: 18px 18px 16px; box-sizing: border-box; border-radius: 12px; background: {{k.bg}}; border: 1px solid {{k.border}}; box-shadow: {{k.shadow}}">
@@ -532,17 +549,33 @@ class Component extends DCLogic {
         val: K30.washT, fmt: (v) => String(Math.round(v)), orbSub: 'completed · last 30 days · +4 % vs prior 30d',
         insight: 'Last 30 days: 117 washes, 4 % more than the prior 30 days (112).', insightColor: washP !== null && washP >= 0 ? '#8FE6C3' : '#C3CBCF' },
         bar(P.washes, 'Washes', (v) => String(Math.round(v)), 'Completed washes', (v) => String(v)));
-    } else if (st.sel === 'util') {
-      d = { tag: 'WASHES · ' + P.short.toUpperCase(), title: 'Bay utilization', heading: 'Bay utilization ' + P.heading, cardTitle: 'Bay time in use per ' + P.unit, legend: [{ label: 'Bay utilization (%)', color: '#6FD8EC' }], kind: 'line4',
-        ch: this.chart4(P, P.util, null, { fixed: [0, 100], suffix: ' %' }), val: 0, fmt: (v) => Math.round(v) + ' %', orbSub: 'of open hours in use',
-        insight: 'No bay time is logged yet. Start and finish washes in Console to measure it.', insightColor: '#F2C94C',
-        tipRows: (i) => [{ name: 'Bay utilization', value: P.util[i] + ' %', color: '#6FD8EC', vcolor: '#6FD8EC' }] };
-    } else if (st.sel === 'water' || st.sel === 'customers' || st.sel === 'fleet') {
-      const M = { water: ['WASHES', 'Water used', 'Water used ' + P.heading, 0, () => '—', 'not measured', 'Not measured. Connect a water meter in Settings to track it.', '#F2C94C'],
-        customers: ['CUSTOMERS', 'Active customers', 'Active customers', 56, (v) => String(Math.round(v)), 'active customers', 'Customers with a booking in the period. No prior data to compare.', '#C3CBCF'],
-        fleet: ['CUSTOMERS', 'Fleet vehicles', 'Fleet vehicles', 57, (v) => String(Math.round(v)), 'vehicles on file', 'Vehicles registered on company customers.', '#C3CBCF'] }[st.sel];
-      d = { tag: M[0] + ' · ' + P.short.toUpperCase(), title: M[1], heading: M[2], cardTitle: 'Today at Main site · all key figures', legend: [{ label: 'Selected figure', color: '#8FE6C3' }], kind: 'kpi',
-        val: M[3], fmt: M[4], orbSub: M[5], insight: M[6], insightColor: M[7], kpis };
+    } else if (st.sel === 'util' || st.sel === 'water') {
+      const W = st.sel === 'water';
+      const steps = (a) => a.map((t, i) => ({ n: String(i + 1), text: t, delay: (0.25 + i * 0.08).toFixed(2) + 's' }));
+      d = { tag: 'WASHES · LAST 30 DAYS', title: W ? 'Water used' : 'Bay utilization', heading: W ? 'Water used' : 'Bay utilization', cardTitle: W ? 'Not measured yet' : '0 % · no bay time logged',
+        legend: [{ label: W ? 'Needs a water meter' : 'Needs start and finish times', color: '#F2C94C' }], kind: 'empty', live: true,
+        val: 0, fmt: W ? (() => 'Off') : ((v) => Math.round(v) + ' %'), orbSub: W ? 'not measured · no meter connected' : 'of open hours · no bay time logged',
+        insight: W ? 'Litres per wash show here once a meter is connected.' : '117 washes were completed, but none has a start and finish time in a bay.', insightColor: '#F2C94C',
+        em: W ? { icon: 'M9 2.5c2.5 3 4.5 5.4 4.5 8a4.5 4.5 0 0 1-9 0c0-2.6 2-5 4.5-8z', title: 'Water is not measured at Main site',
+            text: 'Connect the water meter for Main site to see litres per wash and per period, and spot a bay that uses too much.',
+            steps: steps(['Open Settings and choose Main site', 'Add the water meter for each bay', 'Readings show here from the next wash']), cta: 'Connect a water meter', href: '#', cta2: 'How it works', href2: '#' }
+          : { icon: 'M2.5 13.5a6.5 6.5 0 1 1 13 0M9 13.5l3.2-4.2', title: 'No bay time logged yet',
+            text: 'Bay utilization is the time a bay is washing, out of its open hours. It stays at 0 % until washes are started and finished in Console.',
+            steps: steps(['Start the wash in Console when the car enters the bay', 'Finish it when the car leaves', 'Utilization updates here for the period']), cta: 'Open Console', href: 'console.html', cta2: 'Set opening hours', href2: '#' } };
+    } else if (st.sel === 'customers' || st.sel === 'fleet') {
+      const F = st.sel === 'fleet';
+      const per = 'M7 8.5a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zM2.5 15c.5-2.6 2.3-4 4.5-4s4 1.4 4.5 4', car = 'M5 16l1.8-5.1A2 2 0 0 1 8.7 9.5h6.6a2 2 0 0 1 1.9 1.4L19 16v3H5zM5 16h14M7.5 19v1.5M16.5 19v1.5';
+      const C = [['QA-Nordic Freight AB','Company','QAA111','4 bookings','2 Dec, 09:00'],['QA-Override Logistics AB','Company','QAB222','1 booking','1 Dec, 15:00'],['QA-Notify Test','Private','QAE555','1 booking','2 Dec, 08:30'],
+        ['QA-Direct Ali','Customer','QAD444','1 wash today','Today, 14:00'],['QA-Euro Haulage GmbH','Company','—','Invoice #1029','45 €'],['QA-Rounding AB','Company','—','Invoice #1028','1 125 kr']];
+      const V = [['QAA111','QA-Nordic Freight AB','Company','4 bookings','Waiting'],['QAB222','QA-Override Logistics AB','Company','2 bookings','Completed'],['QAD444','QA-Direct Ali','Customer','1 wash','Completed'],['QAE555','QA-Notify Test','Private','1 booking','Completed']];
+      const SC = { Waiting: '#F2C94C', Completed: '#8FE6C3', Company: '#6FD8EC', Private: '#A9B3B8', Customer: '#A9B3B8' };
+      const rows = F ? V.map((v) => ({ service: v[0], plate: v[1], customer: v[2], bay: v[3], status: v[4], time: '', k: v[4], statusColor: SC[v[4]], fill: v[4] === 'Completed' ? '100%' : '0%', icon: car, action: 'Open vehicle', primary: false }))
+        : C.map((c) => ({ service: c[0], plate: c[1], customer: c[2] === '—' ? 'No vehicle yet' : c[2], bay: c[3], status: '', time: '', k: c[1], statusColor: SC[c[1]], fill: '0%', icon: per, action: 'Open customer', primary: false }));
+      d = { tag: 'CUSTOMERS · LAST 30 DAYS', title: F ? 'Fleet vehicles' : 'Active customers', heading: F ? 'Fleet vehicles' : 'Active customers',
+        cardTitle: F ? '57 vehicles on file · seen this week' : '56 active · with activity this week', legend: [{ label: F ? 'Vehicles in the queue and bookings' : 'Customers in the queue, bookings and invoices', color: '#8FE6C3' }],
+        kind: 'list', live: true, val: F ? 57 : 56, fmt: (v) => String(Math.round(v)), orbSub: F ? 'vehicles on company and private customers' : 'customers with a booking or invoice',
+        insight: F ? 'QAA111 is booked 4 times this week, most of the fleet.' : 'QA-Nordic Freight AB has 4 bookings this week. No prior data to compare.', insightColor: '#C3CBCF',
+        rows: list(rows) };
     } else {
       const M = { queue: ['TODAY · LIVE', 'Queue snapshot', 'Next up at Main site', R.queue, '4 waiting · 2 completed', 'Next up: QAA111 at 06:00, QA-Nordic Freight AB.'],
         upcoming: ['TODAY · LIVE', 'Upcoming bookings', '4 scheduled', R.upcoming, 'scheduled · 6 bookings shown', '4 scheduled, 2 completed. All are QA-Truck exterior.'],
@@ -594,12 +627,12 @@ class Component extends DCLogic {
     const NODES = [['washes', 'WASHES', 'Completed washes'], ['util', 'WASHES', 'Bay utilization'], ['water', 'WASHES', 'Water used'], ['customers', 'CUSTOMERS', 'Active customers'], ['fleet', 'CUSTOMERS', 'Fleet vehicles'], ['revenue', 'MONEY', 'Revenue'], ['invoices', 'MONEY', 'Recent invoices'], ['queue', 'TODAY', 'Queue snapshot'], ['upcoming', 'TODAY', 'Upcoming bookings']];
     const cx = -150, cy = 528, R = 452, r0 = 332;
     const PP = d.P, LL = PP.labels.length - 1;
-    const ICON = { washes: 'M9 2.5c2.5 3 4.5 5.4 4.5 8a4.5 4.5 0 0 1-9 0c0-2.6 2-5 4.5-8z', util: 'M3 3h5v12H3zM10 3h5v12h-5z', water: 'M9 2.5c2.5 3 4.5 5.4 4.5 8a4.5 4.5 0 0 1-9 0c0-2.6 2-5 4.5-8zM6.5 11.5c.4 1.3 1.3 2 2.5 2',
-      customers: 'M9 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 15.5c.6-2.9 2.8-4.5 5.5-4.5s4.9 1.6 5.5 4.5', fleet: 'M3 11l1.6-4.2A2 2 0 0 1 6.5 5.5h5a2 2 0 0 1 1.9 1.3L15 11v3.5H3zM3 11h12M5.5 14.5v1.5M12.5 14.5v1.5',
+    const ICON = { washes: 'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM6 9.2l2 2 4-4.4', util: 'M2.5 13.5a6.5 6.5 0 1 1 13 0M9 13.5l3.2-4.2M4.2 13.5h1.3M12.5 13.5h1.3', water: 'M9 2.5c2.5 3 4.5 5.4 4.5 8a4.5 4.5 0 0 1-9 0c0-2.6 2-5 4.5-8zM6.5 11.5c.4 1.3 1.3 2 2.5 2',
+      customers: 'M7 8.5a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zM2.5 15c.5-2.6 2.3-4 4.5-4s4 1.4 4.5 4M12 4a2.4 2.4 0 0 1 0 4.6M13.5 11.2c1.2.5 2 1.7 2.3 3.6', fleet: 'M3 11l1.6-4.2A2 2 0 0 1 6.5 5.5h5a2 2 0 0 1 1.9 1.3L15 11v3.5H3zM3 11h12M5.5 14.5v1.5M12.5 14.5v1.5',
       revenue: 'M2 13l4.5-4.5 3 3L16 5M11.5 5H16v4.5', eur: 'M13.5 5.2A5 5 0 1 0 13.5 12.8M3 8h8M3 10.5h7', invoices: 'M5 2.5h6l3 3v10H5zM10.5 2.5V6H14M7.5 9.5h4M7.5 12h3',
       queue: 'M3 4.5h12M3 9h12M3 13.5h8', upcoming: 'M3 4.5h12v11H3zM3 8h12M6.5 2.5v3M11.5 2.5v3' };
     const sk = (v) => v >= 1000 ? Math.round(v / 1000) + 'k' : String(v);
-    const MINI = { washes: '117', util: '0%', water: '—', customers: '56', fleet: '57', revenue: (st.cur === 'EUR' ? '45€' : '166k'), invoices: '5', queue: '6', upcoming: '4' };
+    const MINI = { washes: '117', util: '0%', water: 'Off', customers: '56', fleet: '57', revenue: (st.cur === 'EUR' ? '45€' : '166k'), invoices: '5', queue: '6', upcoming: '4' };
     const GCOL = { WASHES: '#8FE6C3', CUSTOMERS: '#C3CBCF', MONEY: '#6FD8EC', TODAY: '#8FB4FF' };
     let selCurve = '', selFwd = '', selRev = '';
     const nodes = NODES.map((nd, i) => {
@@ -617,7 +650,7 @@ class Component extends DCLogic {
         x: Math.round(px + 12), y: Math.round(py - 25), dx: Math.round(px - size / 2), dy: Math.round(py - size / 2), dotSize: size,
         dotColor: on ? '#F1F5F7' : gc, dotGlow: on ? '0 0 0 4px rgba(143, 230, 195,0.25), 0 0 14px #8FE6C3' : '0 0 6px ' + gc + '88', dotCls: on ? 'sel-dot' : '',
         selCls: on ? 'node-sel' : '', icon: ICON[nd[0]], mini: MINI[nd[0]],
-        miniColor: on ? '#F1F5F7' : '#A9B3B8',
+        miniColor: on ? '#F1F5F7' : (nd[0] === 'util' || nd[0] === 'water') ? '#F2C94C' : '#A9B3B8',
         chipBg: on ? 'radial-gradient(circle at 35% 30%, #8FE6C3, #8FE6C3)' : 'transparent', chipBorder: on ? 'rgba(241, 245, 247,0.7)' : 'transparent',
         chipColor: on ? '#141B1F' : gc, chipGlow: on ? '0 0 16px rgba(143, 230, 195,0.65)' : 'none',
         bg: on ? 'linear-gradient(90deg, rgba(50, 62, 68,0.85), rgba(28, 38, 44,0.8))' : 'rgba(28, 38, 44,0.72)', border: on ? 'rgba(143, 230, 195,0.35)' : 'rgba(220, 235, 242,0.12)',
@@ -636,7 +669,7 @@ class Component extends DCLogic {
     const sel = { tag: d.tag, title: d.title, heading: d.heading, cardTitle: d.cardTitle, orbSub: d.orbSub, insight: d.insight, insightColor: d.insightColor,
       legend: (d.legend || []).map((l) => ({ ...l, w: l.label === 'Now' ? 10 : 14, h: l.label === 'Now' ? 10 : 4, glow: l.color })),
       live: !!d.live, hasCur: d.hasCur, periodChip: d.periodChip, aria: d.aria,
-      isChart: d.kind === 'line' || d.kind === 'bar', isLine4: d.kind === 'line4', isList: d.kind === 'list', isStage: d.kind === 'stage', isKpi: d.kind === 'kpi' };
+      isChart: d.kind === 'line' || d.kind === 'bar', isLine4: d.kind === 'line4', isList: d.kind === 'list', isStage: d.kind === 'stage', isKpi: d.kind === 'kpi', isEmpty: d.kind === 'empty' };
     const ch = d.ch || { grid: [], xl: [], lines: [], points: [], bars: [], area: '', zero: '', xs: [], ribbon: [], sparks: [], ends: [], flare: '', gapLine: '', zoneL: 0, zoneW: 0, unitL: '' };
     const zones = (ch.xs || []).map((_, i) => ({ enter: () => this.setState({ hover: i }) }));
     const hv = st.hover;
@@ -660,7 +693,7 @@ class Component extends DCLogic {
       fit: { s: st.fitS || 1, w: st.fitW || 1440, h: st.fitH || 900, lw: (st.fitW || 1440) / (st.fitS || 1), lh: (st.fitH || 900) / (st.fitS || 1), top: 0 },
       nodes, selCurve, selFwd, selRev, gauge, sel, ch, zones, tip, tip4, ranges, fromOpts, toOpts,
       zapCls: st.rev === 0 ? 'zap-0' : st.rev % 2 ? 'zap-b' : 'zap-a', ripCls: st.rev === 0 ? '' : st.rev % 2 ? 'rip-b' : 'rip-a',
-      rows: d.rows || [], stages: d.stages || [], kpis: d.kpis || [], curs: ['SEK', 'EUR'].map((c) => { const on = (st.cur || 'SEK') === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#3A454B' : 'transparent', color: on ? '#FFFFFF' : '#A9B3B8', weight: on ? 600 : 400, pick: () => { if ((st.cur || 'SEK') !== c) this.bump({ cur: c }); } }; }),
+      rows: d.rows || [], stages: d.stages || [], kpis: d.kpis || [], em: d.em || { steps: [] }, curs: ['SEK', 'EUR'].map((c) => { const on = (st.cur || 'SEK') === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#3A454B' : 'transparent', color: on ? '#FFFFFF' : '#A9B3B8', weight: on ? 600 : 400, pick: () => { if ((st.cur || 'SEK') !== c) this.bump({ cur: c }); } }; }),
       customOpen: st.customOpen,
       pk: this.picker((f, t) => this.bump({ from: f, to: t, range: 'custom', customOpen: false, dFrom: null, dTo: null })),
       orbValue: d.fmt(d.val * e), orbSize: String(d.fmt(d.val)).length > 6 ? '36px' : '44px',
