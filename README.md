@@ -26,7 +26,7 @@ Logo: orange tile `#FF9900` with the black eQ mark.
 |---|---|---|
 | Dashboard | `index.html` | Orbit overview |
 | Console | `console.html` | Prep page: status cards, bay strips, cars grid/list, orbit, drawers |
-| My jobs | `myjobs.html` | My Work page: Now panel, Up next queue, grid, orbit |
+| My jobs | `myjobs.html` | Matches the original app: When, Plate, Service, Status table with sort, empty state, example week, orbit view |
 | Bookings | `bookings.html` | Logistics page: status cards, bookings grid/list, orbit, New booking and booking drawers |
 | Customers | `customers.html` | Stakeholders page: status cards, customers list/grid, orbit, customer and Add a customer drawers |
 
