@@ -581,7 +581,7 @@ class Component extends DCLogic {
             steps: steps(['Start the wash in Console when the car enters the bay', 'Finish it when the car leaves', 'Utilization updates here for the period']), cta: 'Open Console', href: 'console.html', cta2: 'Set opening hours', href2: '#' } };
     } else if (st.sel === 'customers' || st.sel === 'fleet') {
       const F = st.sel === 'fleet';
-      const per = 'M7 8.5a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zM2.5 15c.5-2.6 2.3-4 4.5-4s4 1.4 4.5 4', car = 'M5 16l1.8-5.1A2 2 0 0 1 8.7 9.5h6.6a2 2 0 0 1 1.9 1.4L19 16v3H5zM5 16h14M7.5 19v1.5M16.5 19v1.5';
+      const per = 'M12 12a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5zM4.5 20.5c.9-4.3 3.9-6.75 7.5-6.75s6.6 2.45 7.5 6.75', car = 'M5 16l1.8-5.1A2 2 0 0 1 8.7 9.5h6.6a2 2 0 0 1 1.9 1.4L19 16v3H5zM5 16h14M7.5 19v1.5M16.5 19v1.5';
       const C = [['QA-Nordic Freight AB','Company','QAA111','4 bookings','2 Dec, 09:00'],['QA-Override Logistics AB','Company','QAB222','1 booking','1 Dec, 15:00'],['QA-Notify Test','Private','QAE555','1 booking','2 Dec, 08:30'],
         ['QA-Direct Ali','Customer','QAD444','1 wash today','Today, 14:00'],['QA-Euro Haulage GmbH','Company','—','Invoice #1029','45 €'],['QA-Rounding AB','Company','—','Invoice #1028','1 125 kr']];
       const V = [['QAA111','QA-Nordic Freight AB','Company','4 bookings','Waiting'],['QAB222','QA-Override Logistics AB','Company','2 bookings','Completed'],['QAD444','QA-Direct Ali','Customer','1 wash','Completed'],['QAE555','QA-Notify Test','Private','1 booking','Completed']];
