@@ -641,6 +641,7 @@ class Component extends DCLogic {
     const st = this.state;
     const e = 1 - Math.pow(1 - st.t, 3);
     const d = this.detail();
+    const cu = (str) => String(str).replace(/[0-9](?:[0-9 \u00a0]*[0-9])?/g, (m) => { const n = +m.replace(/[\s\u00a0]/g, ''), v = Math.round(n * e); return n >= 1000 ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(v); });
     const NODES = [['washes', 'WASHES', 'Completed washes'], ['util', 'WASHES', 'Bay utilization'], ['water', 'WASHES', 'Water used'], ['customers', 'CUSTOMERS', 'Active customers'], ['fleet', 'CUSTOMERS', 'Fleet vehicles'], ['revenue', 'MONEY', 'Revenue'], ['invoices', 'MONEY', 'Recent invoices'], ['queue', 'TODAY', 'Queue snapshot'], ['upcoming', 'TODAY', 'Upcoming bookings']];
     const cx = -150, cy = 528, R = 452, r0 = 332;
     const PP = d.P, LL = PP.labels.length - 1;
@@ -666,7 +667,7 @@ class Component extends DCLogic {
       return { id: nd[0], tag: nd[1] + (nd[1] === 'TODAY' ? ' · LIVE' : ''), title: nd[2], pressed: on ? 'true' : 'false',
         x: Math.round(px + 12), y: Math.round(py - 25), dx: Math.round(px - size / 2), dy: Math.round(py - size / 2), dotSize: size,
         dotColor: on ? '#F1F5F7' : gc, dotGlow: on ? '0 0 0 4px rgba(143, 230, 195,0.25), 0 0 14px #8FE6C3' : '0 0 6px ' + gc + '88', dotCls: on ? 'sel-dot' : '',
-        selCls: on ? 'node-sel' : '', icon: ICON[nd[0]], mini: MINI[nd[0]],
+        selCls: on ? 'node-sel' : '', icon: ICON[nd[0]], mini: cu(MINI[nd[0]]),
         miniColor: on ? '#F1F5F7' : (nd[0] === 'util' || nd[0] === 'water') ? '#F2C94C' : '#A9B3B8',
         chipBg: on ? 'radial-gradient(circle at 35% 30%, #8FE6C3, #8FE6C3)' : 'transparent', chipBorder: on ? 'rgba(241, 245, 247,0.7)' : 'transparent',
         chipColor: on ? '#141B1F' : gc, chipGlow: on ? '0 0 16px rgba(143, 230, 195,0.65)' : 'none',
@@ -710,7 +711,7 @@ class Component extends DCLogic {
       fit: { s: st.fitS || 1, w: st.fitW || 1440, h: st.fitH || 900, lw: (st.fitW || 1440) / (st.fitS || 1), lh: (st.fitH || 900) / (st.fitS || 1), top: 0 },
       nodes, selCurve, selFwd, selRev, gauge, sel, ch, zones, tip, tip4, ranges, fromOpts, toOpts,
       zapCls: st.rev === 0 ? 'zap-0' : st.rev % 2 ? 'zap-b' : 'zap-a', ripCls: st.rev === 0 ? '' : st.rev % 2 ? 'rip-b' : 'rip-a',
-      rows: d.rows || [], stages: d.stages || [], kpis: d.kpis || [], stats: d.stats || [], em: d.em || { steps: [] }, curs: ['SEK', 'EUR'].map((c) => { const on = (st.cur || 'SEK') === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#3A454B' : 'transparent', color: on ? '#FFFFFF' : '#A9B3B8', weight: on ? 600 : 400, pick: () => { if ((st.cur || 'SEK') !== c) this.bump({ cur: c }); } }; }),
+      rows: d.rows || [], stages: d.stages || [], kpis: (d.kpis || []).map((k) => ({ ...k, value: cu(k.value) })), stats: (d.stats || []).map((x) => ({ ...x, value: cu(x.value) })), em: d.em || { steps: [] }, curs: ['SEK', 'EUR'].map((c) => { const on = (st.cur || 'SEK') === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#3A454B' : 'transparent', color: on ? '#FFFFFF' : '#A9B3B8', weight: on ? 600 : 400, pick: () => { if ((st.cur || 'SEK') !== c) this.bump({ cur: c }); } }; }),
       customOpen: st.customOpen,
       pk: this.picker((f, t) => this.bump({ from: f, to: t, range: 'custom', customOpen: false, dFrom: null, dTo: null })),
       orbValue: d.fmt(d.val * e), orbSize: String(d.fmt(d.val)).length > 6 ? '36px' : '44px',
