@@ -197,7 +197,7 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <div>
 <div style="display: flex; align-items: center; gap: 14px"><h2 class="rs" style="animation-delay: .05s; margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 19px; font-weight: 700; color: #F1F5F7">{{sel.cardTitle}}</h2><sc-if value="{{sel.hasCur}}" hint-placeholder-val="{{ false }}"><div class="rs" role="group" aria-label="Currency" style="animation-delay: .08s; display: flex; padding: 3px; border-radius: 9px; background: rgba(28, 38, 44,0.6); border: 1px solid #3A454B"><sc-for list="{{curs}}" as="c" hint-placeholder-count="2"><button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height: 26px; padding: 0 12px; border: 0; border-radius: 7px; background: {{c.bg}}; color: {{c.color}}; font: inherit; font-size: 12px; font-weight: {{c.weight}}; cursor: pointer">{{c.label}}</button></sc-for></div></sc-if></div>
 <div class="rs" style="animation-delay: .1s; margin-top: 10px; display: flex; gap: 18px; font-size: 13px; color: #C3CBCF">
-<sc-for list="{{sel.legend}}" as="lg" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: {{lg.w}}px; height: {{lg.h}}px; border-radius: 3px; background: {{lg.color}}; box-shadow: 0 0 6px {{lg.glow}}"></span>{{lg.label}}</span></sc-for>
+<sc-for list="{{sel.legend}}" as="lg" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: {{lg.w}}px; height: {{lg.h}}px; border-radius: {{lg.r}}; background: {{lg.color}}; box-shadow: 0 0 6px {{lg.glow}}"></span>{{lg.label}}</span></sc-for>
 </div>
 </div>
 <div class="rs" style="animation-delay: .12s; max-width: 300px; text-align: right">
@@ -291,7 +291,7 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
 <div class="rs" style="animation-delay: {{r.delay}}; display: flex; align-items: center; gap: 16px; height: 70px; padding: 0 16px; box-sizing: border-box; background: rgba(28, 38, 44,0.5); border: 1px solid {{r.border}}; border-radius: 12px">
-<span style="position: relative; width: 40px; height: 40px; flex: none; border-radius: 10px; background: rgba(28, 38, 44,0.6); border: 1px solid #3A454B; display: flex; align-items: center; justify-content: center; color: #C3CBCF"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg><span style="position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: {{r.statusColor}}; border: 2px solid #1C262C"></span></span>
+<span style="position: relative; width: 40px; height: 40px; flex: none; border-radius: 10px; background: rgba(28, 38, 44,0.6); border: 1px solid #3A454B; display: flex; align-items: center; justify-content: center; color: #C3CBCF"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg><span style="position: absolute; top: -4px; right: -4px; display: {{r.dotDisp}}; width: 11px; height: 11px; border-radius: 50%; background: {{r.statusColor}}; border: 2px solid #1C262C"></span></span>
 <div style="flex: 1; min-width: 0">
 <div style="display: flex; align-items: center; gap: 8px; min-width: 0"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; color: #F1F5F7" title="{{r.service}}">{{r.service}}</span><sc-if value="{{r.lateTag}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 7px; border-radius: 6px; background: rgba(200, 155, 255,0.16); border: 1px solid rgba(200, 155, 255,0.55); color: #C89BFF; font-size: 11px; font-weight: 600">Late</span></sc-if></div>
 <div style="margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #A9B3B8">{{r.plate}} · {{r.customer}}</div>
@@ -536,7 +536,7 @@ class Component extends DCLogic {
     const bar = (vals, unitL, tickFmt, name, vfmt) => ({ kind: 'bar', ch: this.chart(P, 'bar', [{ vals }], { unitL, tickFmt, barLabel: () => '' }),
       tipRows: (i) => [{ name, value: vfmt(vals[i]), color: '#6FD8EC', vcolor: '#FFFFFF' }] });
     const R = this.vehicles();
-    const list = (rows) => rows.map((r, i) => ({ ...r, lateTag: false, delay: (0.12 + i * 0.06).toFixed(2) + 's', bdelay: (0.4 + i * 0.06).toFixed(2) + 's',
+    const list = (rows) => rows.map((r, i) => ({ ...r, dotDisp: r.statusColor ? 'block' : 'none', lateTag: false, delay: (0.12 + i * 0.06).toFixed(2) + 's', bdelay: (0.4 + i * 0.06).toFixed(2) + 's',
       border: '#3A454B', timeColor: '#F1F5F7', btnBg: r.primary ? 'rgba(143, 230, 195,0.14)' : 'rgba(36, 45, 50,0.66)', btnColor: r.primary ? '#DCEBF2' : '#F1F5F7', btnBorder: r.primary ? 'rgba(143, 230, 195,0.65)' : '#4A565C' }));
     let d;
     if (st.sel === 'revenue') {
@@ -587,9 +587,9 @@ class Component extends DCLogic {
       const V = [['QAA111','QA-Nordic Freight AB','Company','4 bookings','Waiting'],['QAB222','QA-Override Logistics AB','Company','2 bookings','Completed'],['QAD444','QA-Direct Ali','Customer','1 wash','Completed'],['QAE555','QA-Notify Test','Private','1 booking','Completed']];
       const SC = { Waiting: '#F2C94C', Completed: '#8FE6C3', Company: '#6FD8EC', Private: '#A9B3B8', Customer: '#A9B3B8' };
       const rows = F ? V.map((v) => ({ service: v[0], plate: v[1], customer: v[2], bay: v[3], status: v[4], time: '', k: v[4], statusColor: SC[v[4]], fill: v[4] === 'Completed' ? '100%' : '0%', icon: car, action: 'Open vehicle', primary: false }))
-        : C.map((c) => ({ service: c[0], plate: c[1], customer: c[2] === '—' ? 'No vehicle yet' : c[2], bay: c[3], status: '', time: '', k: c[1], statusColor: SC[c[1]], fill: '0%', icon: per, action: 'Open customer', primary: false }));
+        : C.map((c) => ({ service: c[0], plate: c[1], customer: c[2] === '—' ? 'No vehicle yet' : c[2], bay: c[3], status: '', time: '', k: c[1], statusColor: '', fill: '0%', icon: per, action: 'Open customer', primary: false }));
       d = { tag: 'CUSTOMERS · LAST 30 DAYS', title: F ? 'Fleet vehicles' : 'Active customers', heading: F ? 'Fleet vehicles' : 'Active customers',
-        cardTitle: F ? '57 vehicles on file · seen this week' : '56 active · with activity this week', legend: [{ label: F ? 'Vehicles in the queue and bookings' : 'Customers in the queue, bookings and invoices', color: '#8FE6C3' }],
+        cardTitle: F ? '57 vehicles on file · seen this week' : '56 active · with activity this week', legend: F ? [{ label: 'Waiting', color: '#F2C94C', dot: true }, { label: 'Completed', color: '#8FE6C3', dot: true }] : [{ label: 'Customers in the queue, bookings and invoices', color: '#8FE6C3' }],
         kind: 'list', live: true, val: F ? 57 : 56, fmt: (v) => String(Math.round(v)), orbSub: F ? 'vehicles on company and private customers' : 'customers with a booking or invoice',
         insight: F ? 'QAA111 is booked 4 times this week, most of the fleet.' : 'QA-Nordic Freight AB has 4 bookings this week. No prior data to compare.', insightColor: '#C3CBCF',
         rows: list(rows) };
@@ -597,7 +597,9 @@ class Component extends DCLogic {
       const M = { queue: ['TODAY · LIVE', 'Queue snapshot', 'Next up at Main site', R.queue, '4 waiting · 2 completed', 'Next up: QAA111 at 06:00, QA-Nordic Freight AB.'],
         upcoming: ['TODAY · LIVE', 'Upcoming bookings', '4 scheduled', R.upcoming, 'scheduled · 6 bookings shown', '4 scheduled, 2 completed. All are QA-Truck exterior.'],
         invoices: ['MONEY · LIVE', 'Recent invoices', 'Fortnox sync status', R.invoices, 'recent invoices · 2 pending sync', '3 drafts not sent. #1029 and #1028 wait for Fortnox.'] }[st.sel];
-      d = { tag: M[0], title: M[1], heading: M[1], cardTitle: M[2], legend: [{ label: { queue: 'In time order', upcoming: 'By date and time', invoices: 'Newest first' }[st.sel], color: '#8FE6C3' }], kind: 'list', live: true,
+      const KEY = { Waiting: '#F2C94C', Completed: '#8FE6C3', Scheduled: '#A9B3B8', Draft: '#A9B3B8', Sent: '#F2C94C', Paid: '#8FE6C3' };
+      const keyOf = (a) => a.map((k) => ({ label: k, color: KEY[k], dot: true }));
+      d = { tag: M[0], title: M[1], heading: M[1], cardTitle: M[2], legend: keyOf({ queue: ['Waiting', 'Completed'], upcoming: ['Scheduled', 'Completed'], invoices: ['Draft', 'Sent', 'Paid'] }[st.sel]), kind: 'list', live: true,
         val: st.sel === 'upcoming' ? 4 : M[3].length, fmt: (v) => String(Math.round(v)), orbSub: M[4], insight: M[5], insightColor: '#C3CBCF', rows: list(M[3]) };
     }
     d.key = key; d.P = P; d.periodChip = d.live ? '' : P.short; d.hasCur = !!d.hasCur;
@@ -685,7 +687,7 @@ class Component extends DCLogic {
       customers: 56 / 60, fleet: 57 / 60, invoices: 2 / 5, queue: 2 / 6, upcoming: 4 / 6 };
     const gauge = (clamp(PCT[st.sel]) * GL * e).toFixed(1);
     const sel = { tag: d.tag, title: d.title, heading: d.heading, cardTitle: d.cardTitle, orbSub: d.orbSub, insight: d.insight, insightColor: d.insightColor,
-      legend: (d.legend || []).map((l) => ({ ...l, w: l.label === 'Now' ? 10 : 14, h: l.label === 'Now' ? 10 : 4, glow: l.color })),
+      legend: (d.legend || []).map((l) => ({ ...l, w: l.dot || l.label === 'Now' ? 10 : 14, h: l.dot || l.label === 'Now' ? 10 : 4, r: l.dot ? '50%' : '3px', glow: l.dot ? 'transparent' : l.color })),
       live: !!d.live, hasCur: d.hasCur, periodChip: d.periodChip, aria: d.aria,
       isChart: d.kind === 'line' || d.kind === 'bar', isLine4: d.kind === 'line4', isList: d.kind === 'list', isStage: d.kind === 'stage', isKpi: d.kind === 'kpi', isEmpty: d.kind === 'empty', hasStats: !!(d.stats && d.stats.length) };
     const ch = d.ch || { grid: [], xl: [], lines: [], points: [], bars: [], area: '', zero: '', xs: [], ribbon: [], sparks: [], ends: [], flare: '', gapLine: '', zoneL: 0, zoneW: 0, unitL: '' };
