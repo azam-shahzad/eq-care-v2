@@ -399,12 +399,12 @@ function prep(d){if(d.dataset.eqan)return;d.dataset.eqan='1';[].forEach.call(d.q
 var K='eqanTab';
 function ind(nav){if(nav.dataset.eqan)return;var on=nav.querySelector('.eqtb-tab[data-on]');if(!on)return;nav.dataset.eqan='1';
  var el=document.createElement('span');el.className='eqan-ind';el.setAttribute('aria-hidden','true');nav.insertBefore(el,nav.firstChild);nav.classList.add('eqan-on');
- function at(t){var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,n=nav.getBoundingClientRect(),r=t.getBoundingClientRect();return{x:(r.left-n.left)/z-nav.clientLeft+nav.scrollLeft,w:r.width/z,y:(r.top-n.top)/z-nav.clientTop,h:r.height/z}}
+ function at(t){var n=nav.getBoundingClientRect(),r=t.getBoundingClientRect(),z=nav.offsetWidth?n.width/nav.offsetWidth:1;return{x:(r.left-n.left)/z-nav.clientLeft+nav.scrollLeft,w:t.offsetWidth||r.width/z,y:(r.top-n.top)/z-nav.clientTop,h:t.offsetHeight||r.height/z}}
  function put(p,anim){el.style.transition=anim?'':'none';el.style.width=p.w+'px';el.style.height=p.h+'px';el.style.transform='translate('+p.x+'px,'+p.y+'px)'}
  var to=at(on),from=null;try{from=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
  if(from&&from.k!==on.dataset.eqmenu&&!RM.matches){var ft=nav.querySelector('.eqtb-tab[data-eqmenu="'+from.k+'"]');if(ft){put(at(ft),false);el.offsetWidth;requestAnimationFrame(function(){put(to,true)})}else put(to,false)}else put(to,false);
  try{sessionStorage.setItem(K,JSON.stringify({k:on.dataset.eqmenu}))}catch(e){}
- addEventListener('resize',function(){put(at(on),false)})}
+ var fix=function(){if(!el.isConnected)return;put(at(on),false)};addEventListener('resize',fix);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);setTimeout(fix,250);setTimeout(fix,900);setTimeout(fix,2000);if(window.ResizeObserver){var ro=new ResizeObserver(fix);ro.observe(on);ro.observe(nav)}}
 function scan(){document.querySelectorAll('.eqtb-drop').forEach(prep);document.querySelectorAll('.eqtb-nav').forEach(ind)}
 var q=0;function mo(){if(q)return;q=requestAnimationFrame(function(){q=0;scan()})}
 function start(){scan();if(window.MutationObserver)new MutationObserver(mo).observe(document.body,{childList:true,subtree:true})}
