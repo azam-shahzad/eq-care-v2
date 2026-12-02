@@ -19,3 +19,11 @@ eQ Care, designed in the eQ Commerce style (orbit layout, top navigation, colour
 Done `#8fe6c3` · Washing `#f0834e` · Waiting `#f2c94c` · Late `#c89bff` · Booked `#a9b3b8` · Overdue/error `#ffa8a8`
 
 Logo: orange tile `#FF9900` with the black eQ mark.
+
+## Pages
+
+| Page | File | Built from (eQ Commerce layout) |
+|---|---|---|
+| Dashboard | `index.html` | Orbit overview |
+| Console | `console.html` | Prep page: status cards, bay strips, cars grid/list, orbit, drawers |
+| My jobs | `myjobs.html` | My Work page: Now panel, Up next queue, grid, orbit |
