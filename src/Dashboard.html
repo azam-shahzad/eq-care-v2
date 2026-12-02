@@ -124,7 +124,7 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <div style="position: absolute; left: 0; top: 0; transform: scale({{fit.s}}); transform-origin: 0 0; width: {{fit.lw}}px; height: {{fit.lh}}px; overflow: hidden; color: #F1F5F7; font-family: Inter, system-ui, sans-serif; font-size: 14px">
 <div style="position: absolute; inset: 0"><dc-import name="Topbar-v4" hint-size="1440px,900px"></dc-import></div>
 
-<div class="intro" style="animation-delay: .1s; position: absolute; left: 24px; top: 99px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; gap: 14px"><h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1; color: #F1F5F7">Today at Main site</h1><span style="display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 11px; border-radius: 6px; background: rgba(40, 50, 56,0.9); border: 1px solid #3A454B; font-size: 11px; letter-spacing: 0.08em; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #5EE6A0; box-shadow: 0 0 6px #5EE6A0"></span><span style="color: #8FE6C3; font-weight: 600">MAIN SITE LIVE</span><span style="color: #A9B3B8">Tue 1 Dec</span></span></div><p style="margin: 0; font-size: 14px; color: #C3CBCF">5 washes scheduled today</p></div>
+<div class="intro" style="animation-delay: .1s; position: absolute; left: 24px; top: 99px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; gap: 14px"><h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1; color: #F1F5F7">Today at Main site</h1><span style="display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 11px; border-radius: 6px; background: rgba(40, 50, 56,0.9); border: 1px solid #3A454B; font-size: 11px; letter-spacing: 0.08em; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #5EE6A0; box-shadow: 0 0 6px #5EE6A0"></span><span style="color: #8FE6C3; font-weight: 600">MAIN SITE LIVE</span><span style="color: #A9B3B8">Tue 1 Dec</span></span><sc-if value="{{alertCount}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{goAlerts}}" aria-label="{{alertCount}} things need your attention" style="display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 11px; border-radius: 6px; background: rgba(40, 50, 56,0.92); border: 1px solid rgba(242, 201, 76,0.6); color: #F2C94C; font: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; cursor: pointer"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #F2C94C; box-shadow: 0 0 6px #F2C94C"></span>{{alertCount}} NEED ATTENTION</button></sc-if></div><p style="margin: 0; font-size: 14px; color: #C3CBCF">5 washes scheduled · none in progress</p></div>
 <div class="intro" style="animation-delay: .15s; position: absolute; right: 24px; top: 78px; display: flex; align-items: center; gap: 12px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #C3CBCF"><span class="live-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #5EE6A0; box-shadow: 0 0 6px #5EE6A0"></span>Updated 08:42</span>
 <div role="group" aria-label="Overview layout" style="flex: none; display: flex; padding: 3px; gap: 2px; background: rgba(28, 38, 44,0.55); border: 1px solid #4A565C; border-radius: 10px">
@@ -148,13 +148,13 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <radialGradient id="haloG" cx="0.5" cy="0.5" r="0.5"><stop offset="0.62" stop-color="#6FD8EC" stop-opacity="0"></stop><stop offset="0.7" stop-color="#6FD8EC" stop-opacity="0.16"></stop><stop offset="1" stop-color="#6FD8EC" stop-opacity="0"></stop></radialGradient>
 <linearGradient id="gaugeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE6C3"></stop><stop offset="1" stop-color="#6FD8EC"></stop></linearGradient>
 <filter id="lineGlow" filterUnits="userSpaceOnUse" x="-200" y="0" width="1000" height="900"><feGaussianBlur stdDeviation="2.4" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
-<path id="gWashes" d="M122.3,246.0 A392,392 0 0 1 224.9,413.4"></path><path id="gCustomers" d="M229.5,429.9 A392,392 0 0 1 241.0,555.3"></path><path id="gMoney" d="M239.5,572.4 A392,392 0 0 1 205.3,693.7"></path><path id="gToday" d="M197.7,709.0 A392,392 0 0 1 122.3,810.0"></path>
+<path id="gAlerts" d="M95.4,222.3 A392,392 0 0 1 135.5,259.4"></path><path id="gWashes" d="M147.0,272.1 A392,392 0 0 1 233.8,448.2"></path><path id="gCustomers" d="M236.9,465.0 A392,392 0 0 1 236.9,591.0"></path><path id="gMoney" d="M233.8,607.8 A392,392 0 0 1 188.6,725.5"></path><path id="gToday" d="M179.7,740.1 A392,392 0 0 1 95.4,833.7"></path>
 </defs>
 <circle cx="-150" cy="528" r="470" fill="url(#haloG)"></circle>
 <g class="spin-slow" style="transform-origin: -150px 528px"><circle cx="-150" cy="528" r="343" stroke="#C3CBCF" stroke-opacity="0.35" stroke-width="7" stroke-dasharray="1.2 16.76"></circle></g>
 <path d="M78.8,255.3 A356,356 0 0 1 78.8,800.7" stroke="#C3CBCF" stroke-opacity="0.12" stroke-width="4" stroke-linecap="round"></path>
 <path d="M78.8,255.3 A356,356 0 0 1 78.8,800.7" stroke="url(#gaugeG)" stroke-width="4" stroke-linecap="round" filter="url(#lineGlow)" style="stroke-dasharray: {{gauge}} 1000; transition: stroke-dasharray 1.2s cubic-bezier(.16,1,.3,1)"></path>
-<path class="arc-in" d="M114.0,254.7 A380,380 0 0 1 213.4,416.9" stroke="#8FE6C3" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#8FE6C3" fill-opacity="0.8" class="arc-in"><textPath href="#gWashes" startOffset="50%" text-anchor="middle">WASHES</textPath></text><path class="arc-in" d="M217.9,432.9 A380,380 0 0 1 229.1,554.5" stroke="#C3CBCF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#C3CBCF" fill-opacity="0.8" class="arc-in"><textPath href="#gCustomers" startOffset="50%" text-anchor="middle">CUSTOMERS</textPath></text><path class="arc-in" d="M227.6,571.0 A380,380 0 0 1 194.4,688.6" stroke="#6FD8EC" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#6FD8EC" fill-opacity="0.8" class="arc-in"><textPath href="#gMoney" startOffset="50%" text-anchor="middle">MONEY</textPath></text><path class="arc-in" d="M187.1,703.5 A380,380 0 0 1 114.0,801.3" stroke="#8FB4FF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#8FB4FF" fill-opacity="0.8" class="arc-in"><textPath href="#gToday" startOffset="50%" text-anchor="middle">TODAY</textPath></text>
+<path class="arc-in" d="M87.9,231.6 A380,380 0 0 1 126.8,267.6" stroke="#F2C94C" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#F2C94C" fill-opacity="0.8" class="arc-in"><textPath href="#gAlerts" startOffset="50%" text-anchor="middle">ALERTS</textPath></text><path class="arc-in" d="M137.9,280.0 A380,380 0 0 1 222.0,450.6" stroke="#8FE6C3" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#8FE6C3" fill-opacity="0.8" class="arc-in"><textPath href="#gWashes" startOffset="50%" text-anchor="middle">WASHES</textPath></text><path class="arc-in" d="M225.1,466.9 A380,380 0 0 1 225.1,589.1" stroke="#C3CBCF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#C3CBCF" fill-opacity="0.8" class="arc-in"><textPath href="#gCustomers" startOffset="50%" text-anchor="middle">CUSTOMERS</textPath></text><path class="arc-in" d="M222.0,605.4 A380,380 0 0 1 178.3,719.4" stroke="#6FD8EC" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#6FD8EC" fill-opacity="0.8" class="arc-in"><textPath href="#gMoney" startOffset="50%" text-anchor="middle">MONEY</textPath></text><path class="arc-in" d="M169.6,733.6 A380,380 0 0 1 87.9,824.4" stroke="#8FB4FF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#8FB4FF" fill-opacity="0.8" class="arc-in"><textPath href="#gToday" startOffset="50%" text-anchor="middle">TODAY</textPath></text>
 <g class="spin-rev" style="transform-origin: -150px 528px"><circle cx="-150" cy="528" r="425" stroke="#C3CBCF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 9"></circle><circle cx="275" cy="528" r="2.5" fill="#8FE6C3"></circle><circle cx="-150" cy="103" r="2" fill="#6FD8EC"></circle></g>
 <g class="spin-mid" style="transform-origin: -150px 528px"><circle cx="-150" cy="528" r="362" stroke="#8FE6C3" stroke-opacity="0.08" stroke-width="1"></circle><circle cx="212" cy="528" r="3" fill="#8FE6C3" filter="url(#lineGlow)"></circle></g>
 <sc-for list="{{nodes}}" as="n" hint-placeholder-count="10"><path d="{{n.curve}}" stroke="#C3CBCF" stroke-opacity="{{n.lineOpacity}}" stroke-width="1"></path></sc-for>
@@ -195,7 +195,7 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <div class="intro" style="animation-delay: .45s; margin-top: 16px; flex: 1; min-height: 614px; box-sizing: border-box; padding: 26px 28px 22px; background: rgba(58, 69, 75,0.2); backdrop-filter: blur(24px) saturate(125%); -webkit-backdrop-filter: blur(24px) saturate(125%); border: 1px solid rgba(220, 235, 242,0.16); border-radius: 12px; display: flex; flex-direction: column">
 <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px">
 <div>
-<div style="display: flex; align-items: center; gap: 14px"><h2 class="rs" style="animation-delay: .05s; margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 19px; font-weight: 700; color: #F1F5F7">{{sel.cardTitle}}</h2><sc-if value="{{sel.hasCur}}" hint-placeholder-val="{{ false }}"><div class="rs" role="group" aria-label="Currency" style="animation-delay: .08s; display: flex; padding: 3px; border-radius: 9px; background: rgba(28, 38, 44,0.6); border: 1px solid #3A454B"><sc-for list="{{curs}}" as="c" hint-placeholder-count="2"><button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height: 26px; padding: 0 12px; border: 0; border-radius: 7px; background: {{c.bg}}; color: {{c.color}}; font: inherit; font-size: 12px; font-weight: {{c.weight}}; cursor: pointer">{{c.label}}</button></sc-for></div></sc-if></div>
+<div style="display: flex; align-items: center; gap: 14px"><h2 class="rs" style="animation-delay: .05s; margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 19px; font-weight: 700; color: #F1F5F7">{{sel.cardTitle}}</h2><sc-if value="{{sel.link}}" hint-placeholder-val="{{ false }}"><a class="rs" href="{{sel.linkHref}}" style="animation-delay: .08s; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #4A565C; background: rgba(36, 45, 50,0.66); color: #F1F5F7; font-size: 12.5px; font-weight: 600; text-decoration: none">{{sel.link}} <span aria-hidden="true">→</span></a></sc-if><sc-if value="{{sel.canReorder}}" hint-placeholder-val="{{ false }}"><button type="button" class="rs" onClick="{{qToggle}}" aria-pressed="{{qPressed}}" style="animation-delay: .08s; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid {{qBtnBorder}}; background: {{qBtnBg}}; color: #F1F5F7; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12V2M2 4.5L4.5 2 7 4.5M9.5 2v10M7 9.5L9.5 12 12 9.5"></path></svg>{{qLabel}}</button></sc-if><sc-if value="{{sel.hasCur}}" hint-placeholder-val="{{ false }}"><div class="rs" role="group" aria-label="Currency" style="animation-delay: .08s; display: flex; padding: 3px; border-radius: 9px; background: rgba(28, 38, 44,0.6); border: 1px solid #3A454B"><sc-for list="{{curs}}" as="c" hint-placeholder-count="2"><button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height: 26px; padding: 0 12px; border: 0; border-radius: 7px; background: {{c.bg}}; color: {{c.color}}; font: inherit; font-size: 12px; font-weight: {{c.weight}}; cursor: pointer">{{c.label}}</button></sc-for></div></sc-if></div>
 <div class="rs" style="animation-delay: .1s; margin-top: 10px; display: flex; gap: 18px; font-size: 13px; color: #C3CBCF">
 <sc-for list="{{sel.legend}}" as="lg" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: {{lg.w}}px; height: {{lg.h}}px; border-radius: {{lg.r}}; background: {{lg.color}}; box-shadow: 0 0 6px {{lg.glow}}"></span>{{lg.label}}</span></sc-for>
 </div>
@@ -288,6 +288,8 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 </sc-if>
 
 <sc-if value="{{sel.isList}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{qConflict}}" hint-placeholder-val="{{ false }}"><div role="alert" class="rs" style="margin-top: 18px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(255, 168, 168,0.55); background: rgba(255, 168, 168,0.08)"><span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 168, 168,0.2); color: #FFA8A8; font-weight: 800">!</span><span style="flex: 1; font-size: 13px; color: #F1F5F7"><b style="color: #FFA8A8">The queue changed while you were reordering it.</b> Someone else moved a car. Reload the queue and try again.</span><button type="button" onClick="{{qReload}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #4A565C; background: rgba(36, 45, 50,0.66); color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Reload queue</button></div></sc-if>
+<sc-if value="{{qHint}}" hint-placeholder-val="{{ false }}"><div class="rs" style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: #C3CBCF"><span>Move a waiting car up or down. Cars being washed keep their place.</span><span style="display: flex; gap: 8px"><button type="button" onClick="{{qCancel}}" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #4A565C; background: transparent; color: #F1F5F7; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Cancel</button><button type="button" onClick="{{qSave}}" style="height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(240, 131, 78,0.6); background: rgba(240, 131, 78,0.16); color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Save order</button></span></div></sc-if>
 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
 <div class="rs" style="animation-delay: {{r.delay}}; display: flex; align-items: center; gap: 16px; height: 70px; padding: 0 16px; box-sizing: border-box; background: rgba(28, 38, 44,0.5); border: 1px solid {{r.border}}; border-radius: 12px">
@@ -301,7 +303,7 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <div style="margin-top: 7px; height: 4px; border-radius: 2px; background: rgba(28, 38, 44,0.8)"><div class="hgrow" style="animation-delay: {{r.bdelay}}; width: {{r.fill}}; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #6FD8EC, #6FD8EC)"></div></div>
 </div>
 <span style="width: 74px; text-align: right; font-family: Manrope, Inter, sans-serif; font-size: 18px; font-weight: 700; color: {{r.timeColor}}">{{r.time}}</span>
-<button class="cta" style="flex: none; width: 168px; height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-radius: 9px; border: 1px solid {{r.btnBorder}}; background: {{r.btnBg}}; color: {{r.btnColor}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{r.action}}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M8 4l3 3-3 3"></path></svg></button>
+<sc-if value="{{r.moving}}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 168px; display: flex; justify-content: flex-end; gap: 8px"><sc-if value="{{r.locked}}" hint-placeholder-val="{{ false }}"><span style="height: 40px; display: inline-flex; align-items: center; font-size: 12px; color: #A9B3B8">Keeps its place</span></sc-if><sc-if value="{{r.movable}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Move {{r.service}} at {{r.time}} up" onClick="{{r.up}}" disabled="{{r.upOff}}" style="width: 40px; height: 40px; border-radius: 9px; border: 1px solid #4A565C; background: rgba(36, 45, 50,0.66); color: #F1F5F7; font-size: 16px; cursor: pointer; opacity: {{r.upOp}}">↑</button><button type="button" aria-label="Move {{r.service}} at {{r.time}} down" onClick="{{r.down}}" disabled="{{r.downOff}}" style="width: 40px; height: 40px; border-radius: 9px; border: 1px solid #4A565C; background: rgba(36, 45, 50,0.66); color: #F1F5F7; font-size: 16px; cursor: pointer; opacity: {{r.downOp}}">↓</button></sc-if></span></sc-if><sc-if value="{{r.notMoving}}" hint-placeholder-val="{{ true }}"><button class="cta" style="flex: none; width: 168px; height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-radius: 9px; border: 1px solid {{r.btnBorder}}; background: {{r.btnBg}}; color: {{r.btnColor}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{r.action}}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M8 4l3 3-3 3"></path></svg></button></sc-if>
 </div>
 </sc-for>
 </div>
@@ -321,6 +323,21 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <a href="{{em.href2}}" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 9px; border: 1px solid #4A565C; background: rgba(36, 45, 50,0.66); color: #F1F5F7; font-size: 13px; font-weight: 600; text-decoration: none">{{em.cta2}}</a>
 </div>
 </div>
+</div>
+</sc-if>
+
+<sc-if value="{{sel.isAlerts}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{alertCards}}" as="ac" hint-placeholder-count="2"><div class="rs" style="animation-delay: {{ac.delay}}; display: flex; gap: 16px; padding: 18px 18px 18px 20px; box-sizing: border-box; border-radius: 12px; background: rgba(28, 38, 44,0.55); border: 1px solid #3A454B; box-shadow: inset 3px 0 0 {{ac.color}}">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: {{ac.iconBg}}; color: {{ac.color}}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ac.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px"><span style="font-family: Manrope, Inter, sans-serif; font-size: 16px; font-weight: 700; color: #F1F5F7">{{ac.title}}</span><span style="height: 22px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 5px; border: 1px solid {{ac.tagBorder}}; color: {{ac.color}}; font-size: 11.5px; font-weight: 600">{{ac.tag}}</span></div>
+<div style="margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: #C3CBCF">{{ac.text}}</div>
+<div style="margin-top: 4px; font-size: 12.5px; color: #A9B3B8">{{ac.why}}</div>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 8px"><a href="{{ac.href}}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid rgba(240, 131, 78,0.6); background: rgba(240, 131, 78,0.14); color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">{{ac.cta}} <span aria-hidden="true">→</span></a><button type="button" onClick="{{ac.later}}" style="height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid #4A565C; background: transparent; color: #C3CBCF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Remind me later</button></div>
+</div></sc-for>
+<sc-if value="{{alertsClear}}" hint-placeholder-val="{{ false }}"><div class="rs" style="padding: 40px 20px; text-align: center; border: 1px dashed #3A454B; border-radius: 12px"><div style="font-family: Manrope, Inter, sans-serif; font-size: 17px; font-weight: 700; color: #F1F5F7">Nothing needs you right now</div><div style="margin-top: 6px; font-size: 13.5px; color: #A9B3B8">Alerts show here when a plan, an invoice or the queue needs you.</div></div></sc-if>
 </div>
 </sc-if>
 
@@ -513,7 +530,7 @@ class Component extends DCLogic {
   }
   detail() {
     const st = this.state;
-    const key = (st.fitW || 0) + 'x' + (st.fitH || 0) + ':' + st.sel + ':' + st.range + ':' + st.from + ':' + st.to + ':' + st.cur;
+    const key = (st.fitW || 0) + 'x' + (st.fitH || 0) + ':' + st.sel + ':' + st.range + ':' + st.from + ':' + st.to + ':' + st.cur + ':' + (st.qOrder || []).join('') + ':' + !!st.qEdit;
     if (this._d && this._d.key === key) return this._d;
     const P = this.period(), n = P.labels.length, last = n - 1;
     const sp = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -539,7 +556,12 @@ class Component extends DCLogic {
     const list = (rows) => rows.map((r, i) => ({ ...r, dotDisp: r.statusColor ? 'block' : 'none', lateTag: false, delay: (0.12 + i * 0.06).toFixed(2) + 's', bdelay: (0.4 + i * 0.06).toFixed(2) + 's',
       border: '#3A454B', timeColor: '#F1F5F7', btnBg: r.primary ? 'rgba(143, 230, 195,0.14)' : 'rgba(36, 45, 50,0.66)', btnColor: r.primary ? '#DCEBF2' : '#F1F5F7', btnBorder: r.primary ? 'rgba(143, 230, 195,0.65)' : '#4A565C' }));
     let d;
-    if (st.sel === 'revenue') {
+    if (st.sel === 'alerts') {
+      const n = (st.alerts || ['trial', 'overdue']).length;
+      d = { tag: 'ALERTS · NOW', title: 'Needs attention', heading: 'Needs attention', cardTitle: n ? n + ' things need you at Main site' : 'All clear', kind: 'alerts', live: true,
+        legend: [{ label: 'Most urgent first', color: '#F2C94C' }], val: n, fmt: (v) => String(Math.round(v)), orbSub: n ? 'need your attention' : 'nothing needs you',
+        insight: n ? 'Handle these first. The rest of the dashboard can wait.' : 'Nothing needs you right now.', insightColor: n ? '#F2C94C' : '#8FE6C3' };
+    } else if (st.sel === 'revenue') {
       const eur = st.cur === 'EUR', cur = eur ? P.eur : P.rev, prev = eur ? null : P.last, u = eur ? ' €' : ' kr';
       const hasLast = !eur && prev.some((v) => v > 0);
       const kk = (v) => v >= 1000 ? Math.round(v / 1000) + ' k' : sp(v);
@@ -594,13 +616,14 @@ class Component extends DCLogic {
         insight: F ? 'QAA111 is booked 4 times this week, most of the fleet.' : 'QA-Nordic Freight AB has 4 bookings this week. No prior data to compare.', insightColor: '#C3CBCF',
         rows: list(rows) };
     } else {
-      const M = { queue: ['TODAY · LIVE', 'Queue snapshot', 'Next up at Main site', R.queue, '4 waiting · 2 completed', 'Next up: QAA111 at 06:00, QA-Nordic Freight AB.'],
+      const QO = st.qOrder || R.queue.map((_, i) => i), Qrows = QO.map((i) => Object.assign({}, R.queue[i], { qi: i }));
+      const M = { queue: ['TODAY · LIVE', 'Queue snapshot', 'Next up at Main site', Qrows, '4 waiting · 2 completed', 'Next up: QAA111 at 06:00, QA-Nordic Freight AB.'],
         upcoming: ['TODAY · LIVE', 'Upcoming bookings', '4 scheduled', R.upcoming, 'scheduled · 6 bookings shown', '4 scheduled, 2 completed. All are QA-Truck exterior.'],
         invoices: ['MONEY · LIVE', 'Recent invoices', 'Fortnox sync status', R.invoices, 'recent invoices · 2 pending sync', '3 drafts not sent. #1029 and #1028 wait for Fortnox.'] }[st.sel];
       const KEY = { Waiting: '#F2C94C', Completed: '#8FE6C3', Scheduled: '#A9B3B8', Draft: '#A9B3B8', Sent: '#F2C94C', Paid: '#8FE6C3' };
       const keyOf = (a) => a.map((k) => ({ label: k, color: KEY[k], dot: true }));
       d = { tag: M[0], title: M[1], heading: M[1], cardTitle: M[2], legend: keyOf({ queue: ['Waiting', 'Completed'], upcoming: ['Scheduled', 'Completed'], invoices: ['Draft', 'Sent', 'Paid'] }[st.sel]), kind: 'list', live: true,
-        val: st.sel === 'upcoming' ? 4 : M[3].length, fmt: (v) => String(Math.round(v)), orbSub: M[4], insight: M[5], insightColor: '#C3CBCF', rows: list(M[3]) };
+        val: st.sel === 'upcoming' ? 4 : M[3].length, link: { upcoming: 'See all', invoices: 'Invoicing' }[st.sel] || '', linkHref: { upcoming: 'bookings.html', invoices: '#' }[st.sel] || '#', canReorder: st.sel === 'queue', fmt: (v) => String(Math.round(v)), orbSub: M[4], insight: M[5], insightColor: '#C3CBCF', rows: list(M[3]) };
     }
     d.key = key; d.P = P; d.periodChip = d.live ? '' : P.short; d.hasCur = !!d.hasCur;
     d.aria = d.cardTitle + ', ' + P.labels[0] + ' to ' + P.labels[last];
@@ -644,19 +667,19 @@ class Component extends DCLogic {
     const e = 1 - Math.pow(1 - st.t, 3);
     const d = this.detail();
     const cu = (str) => String(str).replace(/[0-9](?:[0-9 \u00a0]*[0-9])?/g, (m) => { const n = +m.replace(/[\s\u00a0]/g, ''), v = Math.round(n * e); return n >= 1000 ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(v); });
-    const NODES = [['washes', 'WASHES', 'Completed washes'], ['util', 'WASHES', 'Bay utilization'], ['water', 'WASHES', 'Water used'], ['customers', 'CUSTOMERS', 'Active customers'], ['fleet', 'CUSTOMERS', 'Fleet vehicles'], ['revenue', 'MONEY', 'Revenue'], ['invoices', 'MONEY', 'Recent invoices'], ['queue', 'TODAY', 'Queue snapshot'], ['upcoming', 'TODAY', 'Upcoming bookings']];
+    const NODES = [['alerts', 'ALERTS', 'Needs attention'], ['washes', 'WASHES', 'Completed washes'], ['util', 'WASHES', 'Bay utilization'], ['water', 'WASHES', 'Water used'], ['customers', 'CUSTOMERS', 'Active customers'], ['fleet', 'CUSTOMERS', 'Fleet vehicles'], ['revenue', 'MONEY', 'Revenue'], ['invoices', 'MONEY', 'Recent invoices'], ['queue', 'TODAY', 'Queue snapshot'], ['upcoming', 'TODAY', 'Upcoming bookings']];
     const cx = -150, cy = 528, R = 452, r0 = 332;
     const PP = d.P, LL = PP.labels.length - 1;
-    const ICON = { washes: 'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM6 9.2l2 2 4-4.4', util: 'M2.5 13.5a6.5 6.5 0 1 1 13 0M9 13.5l3.2-4.2M4.2 13.5h1.3M12.5 13.5h1.3', water: 'M9 2.5c2.5 3 4.5 5.4 4.5 8a4.5 4.5 0 0 1-9 0c0-2.6 2-5 4.5-8zM6.5 11.5c.4 1.3 1.3 2 2.5 2',
+    const ICON = { alerts: 'M9 2.5l7 12.5H2zM9 7.5v3.5M9 13v.2', washes: 'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM6 9.2l2 2 4-4.4', util: 'M2.5 13.5a6.5 6.5 0 1 1 13 0M9 13.5l3.2-4.2M4.2 13.5h1.3M12.5 13.5h1.3', water: 'M9 2.5c2.5 3 4.5 5.4 4.5 8a4.5 4.5 0 0 1-9 0c0-2.6 2-5 4.5-8zM6.5 11.5c.4 1.3 1.3 2 2.5 2',
       customers: 'M7 8.5a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zM2.5 15c.5-2.6 2.3-4 4.5-4s4 1.4 4.5 4M12 4a2.4 2.4 0 0 1 0 4.6M13.5 11.2c1.2.5 2 1.7 2.3 3.6', fleet: 'M3 11l1.6-4.2A2 2 0 0 1 6.5 5.5h5a2 2 0 0 1 1.9 1.3L15 11v3.5H3zM3 11h12M5.5 14.5v1.5M12.5 14.5v1.5',
       revenue: 'M2 13l4.5-4.5 3 3L16 5M11.5 5H16v4.5', eur: 'M13.5 5.2A5 5 0 1 0 13.5 12.8M3 8h8M3 10.5h7', invoices: 'M5 2.5h6l3 3v10H5zM10.5 2.5V6H14M7.5 9.5h4M7.5 12h3',
       queue: 'M3 4.5h12M3 9h12M3 13.5h8', upcoming: 'M3 4.5h12v11H3zM3 8h12M6.5 2.5v3M11.5 2.5v3' };
     const sk = (v) => v >= 1000 ? Math.round(v / 1000) + 'k' : String(v);
-    const MINI = { washes: '117', util: '0%', water: 'Off', customers: '56', fleet: '57', revenue: (st.cur === 'EUR' ? '45€' : '166k'), invoices: '5', queue: '6', upcoming: '4' };
-    const GCOL = { WASHES: '#8FE6C3', CUSTOMERS: '#C3CBCF', MONEY: '#6FD8EC', TODAY: '#8FB4FF' };
+    const MINI = { alerts: String((st.alerts || ['trial', 'overdue']).length), washes: '117', util: '0%', water: 'Off', customers: '56', fleet: '57', revenue: (st.cur === 'EUR' ? '45€' : '166k'), invoices: '5', queue: '6', upcoming: '4' };
+    const GCOL = { ALERTS: '#F2C94C', WASHES: '#8FE6C3', CUSTOMERS: '#C3CBCF', MONEY: '#6FD8EC', TODAY: '#8FB4FF' };
     let selCurve = '', selFwd = '', selRev = '';
     const nodes = NODES.map((nd, i) => {
-      const a = (-42.0 + i * 10.5) * Math.PI / 180;
+      const a = (-47.25 + i * 10.5) * Math.PI / 180;
       const px = cx + R * Math.cos(a), py = cy + R * Math.sin(a);
       const ox = cx + r0 * Math.cos(a), oy = cy + r0 * Math.sin(a);
       const on = st.sel === nd[0];
@@ -670,7 +693,7 @@ class Component extends DCLogic {
         x: Math.round(px + 12), y: Math.round(py - 25), dx: Math.round(px - size / 2), dy: Math.round(py - size / 2), dotSize: size,
         dotColor: on ? '#F1F5F7' : gc, dotGlow: on ? '0 0 0 4px rgba(143, 230, 195,0.25), 0 0 14px #8FE6C3' : '0 0 6px ' + gc + '88', dotCls: on ? 'sel-dot' : '',
         selCls: on ? 'node-sel' : '', icon: ICON[nd[0]], mini: cu(MINI[nd[0]]),
-        miniColor: on ? '#F1F5F7' : (nd[0] === 'util' || nd[0] === 'water') ? '#F2C94C' : '#A9B3B8',
+        miniColor: on ? '#F1F5F7' : (nd[0] === 'util' || nd[0] === 'water' || nd[0] === 'alerts') ? '#F2C94C' : '#A9B3B8',
         chipBg: on ? 'radial-gradient(circle at 35% 30%, #8FE6C3, #8FE6C3)' : 'transparent', chipBorder: on ? 'rgba(241, 245, 247,0.7)' : 'transparent',
         chipColor: on ? '#141B1F' : gc, chipGlow: on ? '0 0 16px rgba(143, 230, 195,0.65)' : 'none',
         bg: on ? 'linear-gradient(90deg, rgba(50, 62, 68,0.85), rgba(28, 38, 44,0.8))' : 'rgba(28, 38, 44,0.72)', border: on ? 'rgba(143, 230, 195,0.35)' : 'rgba(220, 235, 242,0.12)',
@@ -683,13 +706,13 @@ class Component extends DCLogic {
     const GL = 621.3;
     const clamp = (v) => Math.max(0.06, Math.min(1, v));
     const maxOf = (arr) => Math.max.apply(null, arr), minOf = (arr) => Math.min.apply(null, arr);
-    const PCT = { revenue: 166331 / 176948, washes: 112 / 117, util: 0, water: 0,
+    const PCT = { alerts: (st.alerts || ['trial', 'overdue']).length / 2, revenue: 166331 / 176948, washes: 112 / 117, util: 0, water: 0,
       customers: 56 / 60, fleet: 57 / 60, invoices: 2 / 5, queue: 2 / 6, upcoming: 4 / 6 };
     const gauge = (clamp(PCT[st.sel]) * GL * e).toFixed(1);
     const sel = { tag: d.tag, title: d.title, heading: d.heading, cardTitle: d.cardTitle, orbSub: d.orbSub, insight: d.insight, insightColor: d.insightColor,
       legend: (d.legend || []).map((l) => ({ ...l, w: l.dot || l.label === 'Now' ? 10 : 14, h: l.dot || l.label === 'Now' ? 10 : 4, r: l.dot ? '50%' : '3px', glow: l.dot ? 'transparent' : l.color })),
-      live: !!d.live, hasCur: d.hasCur, periodChip: d.periodChip, aria: d.aria,
-      isChart: d.kind === 'line' || d.kind === 'bar', isLine4: d.kind === 'line4', isList: d.kind === 'list', isStage: d.kind === 'stage', isKpi: d.kind === 'kpi', isEmpty: d.kind === 'empty', hasStats: !!(d.stats && d.stats.length) };
+      live: !!d.live, hasCur: d.hasCur, link: d.link || '', linkHref: d.linkHref || '#', canReorder: !!d.canReorder, periodChip: d.periodChip, aria: d.aria,
+      isChart: d.kind === 'line' || d.kind === 'bar', isLine4: d.kind === 'line4', isList: d.kind === 'list', isStage: d.kind === 'stage', isKpi: d.kind === 'kpi', isEmpty: d.kind === 'empty', isAlerts: d.kind === 'alerts', hasStats: !!(d.stats && d.stats.length) };
     const ch = d.ch || { grid: [], xl: [], lines: [], points: [], bars: [], area: '', zero: '', xs: [], ribbon: [], sparks: [], ends: [], flare: '', gapLine: '', zoneL: 0, zoneW: 0, unitL: '' };
     const zones = (ch.xs || []).map((_, i) => ({ enter: () => this.setState({ hover: i }) }));
     const hv = st.hover;
@@ -713,7 +736,29 @@ class Component extends DCLogic {
       fit: { s: st.fitS || 1, w: st.fitW || 1440, h: st.fitH || 900, lw: (st.fitW || 1440) / (st.fitS || 1), lh: (st.fitH || 900) / (st.fitS || 1), top: 0 },
       nodes, selCurve, selFwd, selRev, gauge, sel, ch, zones, tip, tip4, ranges, fromOpts, toOpts,
       zapCls: st.rev === 0 ? 'zap-0' : st.rev % 2 ? 'zap-b' : 'zap-a', ripCls: st.rev === 0 ? '' : st.rev % 2 ? 'rip-b' : 'rip-a',
-      rows: d.rows || [], stages: d.stages || [], kpis: (d.kpis || []).map((k) => ({ ...k, value: cu(k.value) })), stats: (d.stats || []).map((x) => ({ ...x, value: cu(x.value) })), em: d.em || { steps: [] }, curs: ['SEK', 'EUR'].map((c) => { const on = (st.cur || 'SEK') === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#3A454B' : 'transparent', color: on ? '#FFFFFF' : '#A9B3B8', weight: on ? 600 : 400, pick: () => { if ((st.cur || 'SEK') !== c) this.bump({ cur: c }); } }; }),
+      alertsOn: (st.alerts || ['trial', 'overdue']).length > 0,
+      alerts: (st.alerts || ['trial', 'overdue']).map((k, i) => Object.assign({ delay: (0.05 + i * 0.06).toFixed(2) + 's', close: () => this.setState((s) => ({ alerts: (s.alerts || ['trial', 'overdue']).filter((x) => x !== k) })) },
+        k === 'trial' ? { title: 'Trial ends in 5 days', text: 'Keep washing without a break.', cta: 'Manage plan', href: '#', color: '#F2C94C', border: 'rgba(242, 201, 76,0.45)', bg: 'rgba(242, 201, 76,0.14)', iconBg: 'rgba(242, 201, 76,0.18)' }
+          : { title: '2 invoices overdue', text: 'Customers have not paid on time.', cta: 'Open invoices', href: '#', color: '#FFA8A8', border: 'rgba(255, 168, 168,0.5)', bg: 'rgba(255, 168, 168,0.14)', iconBg: 'rgba(255, 168, 168,0.18)' })),
+      alertCount: (st.alerts || ['trial', 'overdue']).length || '',
+      goAlerts: () => { if (st.sel !== 'alerts') this.bump({ sel: 'alerts' }); },
+      alertsClear: (st.alerts || ['trial', 'overdue']).length === 0,
+      alertCards: (st.alerts || ['trial', 'overdue']).map((k, i) => Object.assign({ delay: (0.12 + i * 0.08).toFixed(2) + 's',
+          later: () => { this._d = null; this.bump((s) => ({ alerts: (s.alerts || ['trial', 'overdue']).filter((x) => x !== k) })); if (window.eqToast) eqToast({ type: 'info', title: 'We will remind you tomorrow' }); } },
+        k === 'trial' ? { title: 'Your trial ends in 5 days', tag: 'Plan', icon: 'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM9 5v4l2.5 2', text: 'After that, bookings and the console stop until you choose a plan.', why: 'Choosing a plan now keeps the wash running without a break.', cta: 'Manage plan', href: '#', color: '#F2C94C', iconBg: 'rgba(242, 201, 76,0.14)', tagBorder: 'rgba(242, 201, 76,0.45)' }
+          : { title: '2 invoices are overdue', tag: 'Invoices', icon: 'M5 2.5h6l3 3v10H5zM10.5 2.5V6H14M7.5 9.5h4M7.5 12h3', text: 'Two customers have not paid by the due date.', why: 'Send a reminder or follow up from Invoices.', cta: 'Open invoices', href: '#', color: '#FFA8A8', iconBg: 'rgba(255, 168, 168,0.14)', tagBorder: 'rgba(255, 168, 168,0.5)' })),
+      qPressed: st.qEdit ? 'true' : 'false', qLabel: st.qEdit ? 'Reordering' : 'Reorder', qBtnBorder: st.qEdit ? 'rgba(143, 230, 195,0.6)' : '#4A565C', qBtnBg: st.qEdit ? 'rgba(143, 230, 195,0.12)' : 'rgba(36, 45, 50,0.66)',
+      qHint: !!st.qEdit && st.sel === 'queue' && !st.qConflict, qConflict: !!st.qConflict && st.sel === 'queue',
+      qToggle: () => { this._d = null; this.setState((s) => s.qEdit ? { qEdit: false, qOrder: s.qSaved || null, qConflict: false } : { qEdit: true, qSaved: s.qOrder || null }); },
+      qCancel: () => { this._d = null; this.setState((s) => ({ qEdit: false, qOrder: s.qSaved || null })); },
+      qSave: () => { this._d = null; if (!st.qTried) { this.setState({ qConflict: true, qTried: true }); return; } this.setState({ qEdit: false, qConflict: false, qSaved: st.qOrder }); if (window.eqToast) eqToast({ type: 'success', title: 'Queue order saved', msg: 'Main site · recorded against Ada Admin.' }); },
+      qReload: () => { this._d = null; this.setState({ qConflict: false, qOrder: st.qSaved || null }); },
+      rows: (d.rows || []).map((r, i, all) => { const moving = st.sel === 'queue' && !!st.qEdit; const mov = moving && r.k === 'Waiting';
+        const idxs = all.map((x, j) => x.k === 'Waiting' ? j : -1).filter((j) => j >= 0), pos = idxs.indexOf(i);
+        const swap = (to) => { if (to < 0 || to >= idxs.length) return; const order = all.map((x) => x.qi), a = idxs[pos], b = idxs[to]; const t = order[a]; order[a] = order[b]; order[b] = t; this._d = null; this.setState({ qOrder: order }); };
+        return Object.assign({}, r, { moving, notMoving: !moving, movable: mov, locked: moving && !mov, up: () => swap(pos - 1), down: () => swap(pos + 1),
+          upOff: pos <= 0 ? 'true' : null, downOff: pos >= idxs.length - 1 ? 'true' : null, upOp: pos <= 0 ? 0.35 : 1, downOp: pos >= idxs.length - 1 ? 0.35 : 1 }); }),
+      _unused: 0, stages: d.stages || [], kpis: (d.kpis || []).map((k) => ({ ...k, value: cu(k.value) })), stats: (d.stats || []).map((x) => ({ ...x, value: cu(x.value) })), em: d.em || { steps: [] }, curs: ['SEK', 'EUR'].map((c) => { const on = (st.cur || 'SEK') === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#3A454B' : 'transparent', color: on ? '#FFFFFF' : '#A9B3B8', weight: on ? 600 : 400, pick: () => { if ((st.cur || 'SEK') !== c) this.bump({ cur: c }); } }; }),
       customOpen: st.customOpen,
       pk: this.picker((f, t) => this.bump({ from: f, to: t, range: 'custom', customOpen: false, dFrom: null, dTo: null })),
       orbValue: d.fmt(d.val * e), orbSize: String(d.fmt(d.val)).length > 6 ? '36px' : '44px',
