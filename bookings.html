@@ -876,6 +876,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .payh{margin:8px 0 0!important}
 .prn{margin:-4px 2px 0;font-size:11.5px;color:var(--faint)}
 .bk-pr .t b{white-space:nowrap}
+.pl-empty{padding:12px 10px;font-size:13px;color:var(--mut)}.pl-empty b{color:var(--hi)}
+.pl-hint{margin:6px 4px 4px;padding:10px 12px;border-radius:9px;border:1px solid rgba(242,201,76,.45);background:rgba(242,201,76,.07);font-size:12.5px;color:var(--text);line-height:1.5}.pl-hint b{color:#F2C94C}.pl-hint .lnk{display:block;margin-top:4px;color:#8FE6C3;font-weight:600}
+.veh-on{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 14px;border-radius:10px;border:1px solid rgba(143,230,195,.5);background:rgba(143,230,195,.07);font-size:13px;color:var(--text)}.veh-on .lnk{margin-left:auto}
+.f.bad .err{display:block}
 #oCard .o-lrs.bk-rows{gap:6px}
 </style><style id="eq-orbit-only">.ivt [data-iv="grid"],a.iconbtn[href="#grid"]{opacity:.35;cursor:not-allowed!important}.ivt [data-iv="grid"]:hover,a.iconbtn[href="#grid"]:hover{background:transparent!important}</style>
 <script id="eq-orbit-only-js">(function(){
@@ -1103,7 +1107,7 @@ const DAYS=()=>{const o=[];const b=new Date('2026-11-29T12:00');for(let i=0;i<21
 const TIMES=(()=>{const o=[];for(let m=5*60;m<23*60;m+=15)o.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));return o})();
 const SVCS=[['Truck wash',1200,30],['Trailer only',900,25],['QA-Truck exterior',450,30],['QA Rounding',87,25],['QA Privat tjänst',438,20]];
 const ADDS=[['Wax finish',250,10],['Interior clean',400,15],['QA Tillägg',50,5],['QA-Undercarriage',100,10],['QA-Extra wash time',0,0]];
-const COS=[['Testfrakt Demo AB',0,['DEMO 101','DEMO 102','DEMO 103']],['QA-Nordic Freight AB',10,['QAA111']],['QA-Override Logistics AB',0,['QAB222']],['QA-Rounding AB',0,['QAR001']],['QA Bolag Åäö AB',5,['QA V1 ÅÄÖ']]];
+const COS=[['Testfrakt Demo AB',0,['DEMO 101','DEMO 102','DEMO 103']],['QA-Nordic Freight AB',10,['QAA111']],['QA-Override Logistics AB',0,['QAB222']],['QA-Rounding AB',0,['QAR001']],['QA Bolag Åäö AB',5,['QA V1 ÅÄÖ']],['Demolast Logistik AB',0,['DLT 410','DLT 411']],['Exempelbuss Demo AB',0,['DEMO 201','DEMO 202']]];
 const PLATES=[['DEMO 101','Testfrakt Demo AB','Truck'],['DEMO 101','QA Bolag Åäö AB','Truck'],['DEMO 102','Testfrakt Demo AB','Truck'],['DEMO 103','Testfrakt Demo AB','Other'],['DEMO 201','Exempelbuss Demo AB','Bus'],['DEMO 202','Exempelbuss Demo AB','Bus'],['QAA111','QA-Nordic Freight AB','Truck'],['QAB222','QA-Override Logistics AB','Truck']];
 const OWN=[['DEMO 901','Other'],['DEMO 902','Other'],['DEMO 903','Other'],['DEMO 904','Other'],['QA 001','Truck'],['QA 003','Truck']];
 const PAYH={'Company':'Billed to a company, with its own prices and discount.','Direct pay':'The customer pays directly. No company.','Own fleet':'A job on one of your own vehicles. Nobody is invoiced for it.'};
@@ -1116,25 +1120,39 @@ function sched(){const t=NB.time,h=+t.slice(0,2),dt=new Date(NB.date+'T12:00');
   if(h<6||h>=22)return 'Outside opening hours (06:00–22:00).';
   if(NB.date==='2026-12-01'&&t==='15:00')return 'No bays available at this time (2 bays already booked).';
   return ''}
+const PLATE_RX=/^[A-ZÅÄÖ0-9]{1,4}[ -]?[A-ZÅÄÖ0-9]{1,4}$/;
+const isPlate=q=>PLATE_RX.test(q)&&q.replace(/[ -]/g,'').length<=8;
+const coMatch=q=>{const n=q.trim().toLowerCase();return n.length>2?COS.find(c=>c[0].toLowerCase().includes(n)||n.includes(c[0].toLowerCase())):null};
+const vehSel=()=>NB.plate?NB.plate.split('|'):NB.newPlate?[NB.newPlate,'New plate']:null;
+function errs(){const e={};if(NB.step!==0)return e;
+  if(NB.payer==='Company'&&!NB.co)e.co='Choose the company that pays.';
+  if(NB.payer==='Direct pay'){if(!NB.name)e.name=1;if(!NB.mail)e.mail=1;if(!NB.dplate)e.dplate=1}
+  if(NB.payer!=='Direct pay'&&!vehSel())e.veh='Choose a vehicle, or type a plate and create it.';
+  return e}
 function stepOk(){
-  if(NB.step===0){if(NB.payer==='Company')return NB.co&&(NB.plate||NB.newPlate)?'':'Choose the company and a vehicle.';
-    if(NB.payer==='Direct pay')return NB.name&&NB.mail&&NB.dplate?'':'Add the name, email and license plate.';
-    return NB.plate||NB.newPlate?'':'Choose a vehicle from your own fleet.'}
+  if(NB.step===0)return Object.keys(errs()).length?'fields':'';
   if(NB.step===2)return sched();return ''}
 const seg=(name,opts,cur)=>`<div class="bk-seg" role="group" aria-label="${name}">${opts.map(o=>`<button type="button" data-nb="${name}" data-v="${o}" aria-pressed="${o===cur}" class="${o===cur?'on':''}">${o}</button>`).join('')}</div>`;
 const inp=(k,label,req,type,ph,hint)=>`<div class="f${req&&NB._try&&!NB[k]?' bad':''}"><label for="nb_${k}">${label}${req?'<em>required</em>':''}</label><input id="nb_${k}" data-nbi="${k}" type="${type||'text'}" value="${esc(NB[k])}"${ph?` placeholder="${ph}"`:''} autocomplete="off">${hint?`<div class="hint">${hint}</div>`:''}<div class="err">Add the ${label.toLowerCase()}.</div></div>`;
-function plateList(){if(NB.payer==='Own fleet'){const q=NB.pq.trim().toUpperCase();const r=OWN.filter(p=>!q||p[0].includes(q));let h=`<div class="pg">Your own vehicles</div>`+r.map(p=>`<button type="button" class="pl${NB.plate===p[0]+'|Own fleet'?' on':''}" data-pl="${p[0]}|Own fleet"><span class="reg">${p[0]}</span>Ownerless · ${p[1]}</button>`).join('');if(q&&!OWN.some(p=>p[0]===q))h+=`<button type="button" class="pl new" data-newpl="${esc(q)}">+ Create new plate <span class="reg">${esc(q)}</span></button>`;return h}const co=NB.payer==='Company'?NB.co:'';const q=NB.pq.trim().toUpperCase();
+function plateList(){if(NB.payer==='Own fleet'){const q=NB.pq.trim().toUpperCase();const r=OWN.filter(p=>!q||p[0].includes(q));let h=`<div class="pg">Your own vehicles</div>`+r.map(p=>`<button type="button" class="pl${NB.plate===p[0]+'|Own fleet'?' on':''}" data-pl="${p[0]}|Own fleet"><span class="reg">${p[0]}</span>Ownerless · ${p[1]}</button>`).join('');if(!r.length)h=`<div class="pl-empty">No plates match <b>${esc(NB.pq.trim())}</b>.</div>`;h+=createH(q);return h}const co=NB.payer==='Company'?NB.co:'';const q=NB.pq.trim().toUpperCase();
   const own=co?(COS.find(c=>c[0]===co)||[0,0,[]])[2]:[];const all=PLATES.filter(p=>!q||p[0].includes(q)||p[1].toUpperCase().includes(q));
   const row=(p,c,t)=>`<button type="button" class="pl${NB.plate===p+'|'+c?' on':''}" data-pl="${p}|${c}"><span class="reg">${p}</span>${esc(c)}${t?' · '+t:''}</button>`;
   let h='';if(own.length&&NB.payer==='Company')h+=`<div class="pg">Default fleet · ${esc(co)}</div>`+own.filter(p=>!q||p.includes(q)).map(p=>row(p,co,'')).join('');
   h+=`<div class="pg">All tenant plates</div>`+all.map(p=>row(p[0],p[1],p[2])).join('');
-  if(q&&!PLATES.some(p=>p[0]===q))h+=`<button type="button" class="pl new" data-newpl="${esc(q)}">+ Create new plate <span class="reg">${esc(q)}</span></button>`;
-  return h}
+  const any=(own.length&&own.some(p=>!q||p.includes(q)))||all.length;
+  if(!any)h=`<div class="pl-empty">No plates match <b>${esc(NB.pq.trim())}</b>.</div>`;
+  h+=createH(q);return h}
+function createH(q){if(!q)return '';const raw=NB.pq.trim();
+  if(NB.payer==='Own fleet'?OWN.some(p=>p[0]===q):PLATES.some(p=>p[0]===q))return '';
+  if(isPlate(q))return `<button type="button" class="pl new" data-newpl="${esc(q)}">+ Create new plate <span class="reg">${esc(q)}</span></button>`;
+  const c=NB.payer==='Company'&&coMatch(raw);
+  return `<div class="pl-hint" role="status"><b>“${esc(raw)}” is not a plate.</b> A plate has letters and digits, like ABC 123.${c&&NB.co!==c[0]?` <button type="button" class="lnk" data-pickco="${esc(c[0])}">Choose ${esc(c[0])} as the company →</button>`:''}</div>`}
 function nbStep(){const s=NB.step;let h='';
   if(s===0){h+=`<div class="sec">PAYER</div>${seg('payer',['Company','Direct pay','Own fleet'],NB.payer)}<p class="hint payh">${PAYH[NB.payer]}</p>`;
-    if(NB.payer==='Company')h+=`<div class="sec">CUSTOMER</div><div class="f"><label for="nb_co">Company<em>required</em></label><select id="nb_co" data-nbs="co"><option value="">Select a company</option>${COS.map(c=>`<option${NB.co===c[0]?' selected':''} value="${esc(c[0])}">${esc(c[0])}${c[1]?' · '+c[1]+'% off':''}</option>`).join('')}</select></div>`;
+    if(NB.payer==='Company')h+=`<div class="sec">CUSTOMER</div><div class="f${NB._try&&errs().co?' bad':''}"><label for="nb_co">Company<em>required</em></label><select id="nb_co" data-nbs="co"><option value="">Select a company</option>${COS.map(c=>`<option${NB.co===c[0]?' selected':''} value="${esc(c[0])}">${esc(c[0])}${c[1]?' · '+c[1]+'% off':''}</option>`).join('')}</select><div class="err">Choose the company that pays.</div></div>`;
     if(NB.payer==='Direct pay')h+=`<div class="sec">DIRECT-PAY CUSTOMER</div><div class="fg">${inp('name','Customer name',1,'text','Jane Doe or ACME AB')}${inp('mail','Email',1,'email','jane@example.com')}${inp('phone','Phone',0,'tel','+46 70 123 45 67','Optional. For the reminder SMS.')}${inp('dplate','License plate',1,'text','ABC123')}<div class="f"><label>Vehicle type<em>required</em></label>${seg('dvtype',['Truck','Bus','Other'],NB.dvtype)}</div></div>`;
-    else h+=`<div class="sec">VEHICLE</div><p class="hint">${NB.payer==='Own fleet'?'Pick one of your own vehicles, or type a new plate.':'The plate is billed to this customer. It does not have to be owned by them — rental plates work too.'}</p><div class="f"><label for="nb_pq" class="sr-only">Search plates</label><input id="nb_pq" data-nbi="pq" value="${esc(NB.pq)}" placeholder="Search plates or type a new one…" autocomplete="off"></div><div class="plist" id="plist">${plateList()}</div>${NB.newPlate?`<div class="f"><label>Vehicle type for ${esc(NB.newPlate)}</label>${seg('vtype',['Truck','Bus','Other'],NB.vtype)}</div>`:''}`}
+    else h+=`<div class="sec">VEHICLE</div><p class="hint">${NB.payer==='Own fleet'?'Pick one of your own vehicles, or type a new plate.':'The plate is billed to this customer. It does not have to be owned by them — rental plates work too.'}</p>${vehSel()?`<div class="veh-on"><span class="reg">${esc(vehSel()[0])}</span><span>${esc(vehSel()[1]==='Own fleet'?'Your own vehicle':vehSel()[1])}</span><button type="button" class="lnk" data-vchange>Change</button></div>${NB.newPlate?`<div class="f"><label>Vehicle type for ${esc(NB.newPlate)}<em>required</em></label>${seg('vtype',['Truck','Bus','Other'],NB.vtype)}</div>`:''}`
+      :`<div class="f${NB._try&&errs().veh?' bad':''}"><label for="nb_pq" class="sr-only">Search plates</label><input id="nb_pq" data-nbi="pq" value="${esc(NB.pq)}" placeholder="Search plates or type a new one…" autocomplete="off"><div class="err">Choose a vehicle, or type a plate and create it.</div></div><div class="plist" id="plist">${plateList()}</div>`}`}
   if(s===1){h+=`<div class="sec">SERVICE</div><div class="svl">${SVCS.map((v,i)=>`<button type="button" class="sv${NB.svc===i?' on':''}" data-sv="${i}" aria-pressed="${NB.svc===i}"><b>${v[0]}</b><span>${kr2(v[1])} · ${v[2]} min</span></button>`).join('')}</div>
     <div class="sec">ADD-ONS <small>optional</small></div><div class="adl">${ADDS.map((v,i)=>{const on=NB.adds.includes(i);return `<button type="button" class="ad${on?' on':''}" data-ad="${i}" aria-pressed="${on}"><i aria-hidden="true">${on?'✓':'+'}</i>${v[0]}<span>${kr2(v[1])}${v[2]?' · +'+v[2]+' min':''}</span></button>`}).join('')}</div>`}
   if(s===2){const er=sched();h+=`<div class="sec">SCHEDULE</div><div class="fg"><div class="f"><label for="nb_site">Site</label><select id="nb_site" data-nbs="site"><option>Main site</option></select></div><div class="f"><label for="nb_bay">Bay</label><select id="nb_bay" data-nbs="bay">${['Any free bay','Bay 1','Bay 2'].map(o=>`<option${NB.bay===o?' selected':''}>${o}</option>`).join('')}</select><div class="hint">Any free bay takes the first one that fits.</div></div>
@@ -1146,21 +1164,23 @@ function nbStep(){const s=NB.step;let h='';
     <label class="tgl"><input type="checkbox" data-nbc="done"${NB.done?' checked':''}${NB.drop?' disabled':''}><span><b>Mark as already completed</b><small>${NB.drop?'Not with Drop-in.':'Log a wash that already happened. It is created as Completed and ready to invoice.'}</small></span></label>
     ${NB.done?`<label class="tgl sub"><input type="checkbox" data-nbc="notify"${NB.notify?' checked':''}><span><b>Notify customer</b><small>Off by default.</small></span></label>`:''}`}
   return h}
-function nbPrice(){const p=price();if(NB.payer==='Own fleet')return `<div class="bk-pr"><div class="l"><span>Own fleet${NB.plate||NB.newPlate?' · '+esc((NB.plate||'').split('|')[0]||NB.newPlate):''}</span><small>${SVCS[NB.svc][0]}${NB.adds.length?' + '+NB.adds.length+' add-on'+(NB.adds.length>1?'s':''):''} · ${p.min} min</small></div><div class="m"><span>Your own vehicle</span><span>No invoice is created</span></div><div class="t"><small>Invoice</small><b>Not invoiced</b></div></div>`;return `<div class="bk-pr" title="An estimate. The booking's price is set when it is saved, with the customer's own prices."><div class="l"><span>${NB.payer==='Direct pay'?esc(NB.name||'Direct pay'):esc(NB.co||NB.payer)}${NB.plate||NB.newPlate||NB.dplate?' · '+esc((NB.plate||'').split('|')[0]||NB.newPlate||NB.dplate):''}</span><small>${SVCS[NB.svc][0]}${NB.adds.length?' + '+NB.adds.length+' add-on'+(NB.adds.length>1?'s':''):''} · ${p.min} min</small></div>
+function nbPrice(){const p=price();if(NB.payer==='Own fleet')return `<div class="bk-pr"><div class="l"><span>Own fleet${NB.plate||NB.newPlate?' · '+esc((NB.plate||'').split('|')[0]||NB.newPlate):''}</span><small>${SVCS[NB.svc][0]}${NB.adds.length?' + '+NB.adds.length+' add-on'+(NB.adds.length>1?'s':''):''} · ${p.min} min</small></div><div class="m"><span>Your own vehicle</span><span>No invoice is created</span></div><div class="t"><small>Invoice</small><b>Not invoiced</b></div></div>`;return `<div class="bk-pr" title="An estimate. The booking's price is set when it is saved, with the customer's own prices."><div class="l"><span>${NB.payer==='Direct pay'?esc(NB.name||'No customer yet'):esc(NB.co||'No company yet')}${vehSel()||NB.dplate?' · '+esc(vehSel()?vehSel()[0]:NB.dplate.toUpperCase()):''}</span><small>${SVCS[NB.svc][0]}${NB.adds.length?' + '+NB.adds.length+' add-on'+(NB.adds.length>1?'s':''):''} · ${p.min} min</small></div>
   <div class="m"><span>Base + add-ons ${kr2(p.base)}</span>${p.dc?`<span class="dc">Discount ${disc()}% −${kr2(p.dc)}</span>`:''}<span>VAT 25% ${kr2(p.vat)}</span></div><div class="t"><small>Estimate</small><b>${kr2(p.total)}</b></div></div><p class="prn">An estimate. The booking's price is set when it is saved, with the customer's own prices.</p>`}
 function nbRender(){const d=$('#drw');const steps=['Who','What','When'];
-  d.querySelector('.db').innerHTML=`<ol class="bk-steps">${steps.map((t,i)=>`<li class="${i===NB.step?'on':i<NB.step?'done':''}"><button type="button" data-step="${i}"${i>NB.step?' disabled':''}><i>${i<NB.step?'✓':i+1}</i>${t}</button></li>`).join('')}</ol>${NB.err?`<div role="alert">${note('out',NB.err,'Fill in the marked fields to continue.')}</div>`:''}${nbStep()}`;
+  d.querySelector('.db').innerHTML=`<ol class="bk-steps">${steps.map((t,i)=>`<li class="${i===NB.step?'on':i<NB.step?'done':''}"><button type="button" data-step="${i}"${i>NB.step?' disabled':''}><i>${i<NB.step?'✓':i+1}</i>${t}</button></li>`).join('')}</ol>${NB.err&&NB.err!=='fields'?`<div role="alert">${note('out',NB.err,'')}</div>`:''}${nbStep()}`;
   d.querySelector('.df').innerHTML=nbPrice()+`<div class="bk-nav">${NB.step?'<button class="gh" type="button" data-nbnav="back">Back</button>':'<button class="gh" type="button" data-x="close">Cancel</button>'}<button class="cta" type="button" data-nbnav="next">${NB.step<2?'Next: '+steps[NB.step+1]+' →':'Create booking'}</button></div>`}
 function newSpec(){nbInit();return {tag:'<span class="gtag new">New</span>',title:'New booking',sub:'Schedule a wash and choose who pays for it.',body:[],focus:null,onOpen:(d)=>{d.classList.add('wide');nbRender()}}}
 document.addEventListener('click',e=>{if(!NB||!$('#app').classList.contains('open')||!$('#drw').querySelector('.bk-steps'))return;const t=e.target;
   const sg=t.closest('[data-nb]');if(sg){NB[sg.dataset.nb]=sg.dataset.v;if(sg.dataset.nb==='payer'){NB.plate='';NB.newPlate=''}NB.err='';nbRender();return}
+  const pc=t.closest('[data-pickco]');if(pc){NB.co=pc.dataset.pickco;NB.pq='';NB.err='';nbRender();return}
+  if(t.closest('[data-vchange]')){NB.plate='';NB.newPlate='';NB.pq='';nbRender();const i=$('#nb_pq');i&&i.focus();return}
   const pl=t.closest('[data-pl]');if(pl){NB.plate=pl.dataset.pl;NB.newPlate='';NB.err='';nbRender();return}
-  const np=t.closest('[data-newpl]');if(np){NB.newPlate=np.dataset.newpl;NB.plate='';nbRender();return}
+  const np=t.closest('[data-newpl]');if(np){NB.newPlate=np.dataset.newpl;NB.plate='';NB.pq='';nbRender();return}
   const sv=t.closest('[data-sv]');if(sv){NB.svc=+sv.dataset.sv;nbRender();return}
   const ad=t.closest('[data-ad]');if(ad){const i=+ad.dataset.ad;NB.adds=NB.adds.includes(i)?NB.adds.filter(x=>x!==i):NB.adds.concat(i);nbRender();return}
   const st=t.closest('[data-step]');if(st){NB.step=+st.dataset.step;NB.err='';nbRender();return}
   const nv=t.closest('[data-nbnav]');if(nv){if(nv.dataset.nbnav==='back'){NB.step--;NB.err='';nbRender();return}
-    const m=stepOk();if(m){NB.err=m;NB._try=1;nbRender();return}NB.err='';NB._try=0;
+    const m=stepOk();if(m){NB.err=m;NB._try=1;nbRender();const b=$('#drw .db .f.bad select,#drw .db .f.bad input');b&&b.focus();return}NB.err='';NB._try=0;
     if(NB.step<2){NB.step++;nbRender();return}
     const p=price(),cust=NB.payer==='Direct pay'?NB.name:NB.payer==='Own fleet'?'Own fleet':NB.co,plate=NB.payer==='Direct pay'?NB.dplate.toUpperCase():(NB.plate.split('|')[0]||NB.newPlate);
     const end=(()=>{const m=+NB.time.slice(0,2)*60+ +NB.time.slice(3)+p.min;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')})();
