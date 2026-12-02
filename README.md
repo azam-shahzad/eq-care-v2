@@ -28,3 +28,8 @@ Logo: orange tile `#FF9900` with the black eQ mark.
 | Console | `console.html` | Prep page: status cards, bay strips, cars grid/list, orbit, drawers |
 | My jobs | `myjobs.html` | My Work page: Now panel, Up next queue, grid, orbit |
 | Bookings | `bookings.html` | Logistics page: status cards, bookings grid/list, orbit, New booking and booking drawers |
+| Customers | `customers.html` | Stakeholders page: status cards, customers list/grid, orbit, customer and Add a customer drawers |
+
+## Dashboard data
+
+The Dashboard uses the figures from the developed app (30 days): Revenue 166 331 kr (−6 % vs prior 30d), 45 €, 117 completed washes (+4 %), 56 active customers, 57 fleet vehicles, 0 % bay utilization, water not measured, plus the same queue, upcoming bookings and recent invoices (QA test data). Last-year values and data outside the last 30 days are placeholders.

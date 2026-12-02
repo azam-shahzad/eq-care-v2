@@ -124,7 +124,7 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <div style="position: absolute; left: 0; top: 0; transform: scale({{fit.s}}); transform-origin: 0 0; width: {{fit.lw}}px; height: {{fit.lh}}px; overflow: hidden; color: #F1F5F7; font-family: Inter, system-ui, sans-serif; font-size: 14px">
 <div style="position: absolute; inset: 0"><dc-import name="Topbar-v4" hint-size="1440px,900px"></dc-import></div>
 
-<div class="intro" style="animation-delay: .1s; position: absolute; left: 24px; top: 99px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; gap: 14px"><h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1; color: #F1F5F7">Dashboard</h1><span style="display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 11px; border-radius: 6px; background: rgba(40, 50, 56,0.9); border: 1px solid #3A454B; font-size: 11px; letter-spacing: 0.08em; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #5EE6A0; box-shadow: 0 0 6px #5EE6A0"></span><span style="color: #8FE6C3; font-weight: 600">MAIN SITE LIVE</span><span style="color: #A9B3B8">Mon 30 Nov</span></span></div><p style="margin: 0; font-size: 14px; color: #C3CBCF">What needs you now at the wash, and how the bays and money moved over the period.</p></div>
+<div class="intro" style="animation-delay: .1s; position: absolute; left: 24px; top: 99px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; gap: 14px"><h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1; color: #F1F5F7">Today at Main site</h1><span style="display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 11px; border-radius: 6px; background: rgba(40, 50, 56,0.9); border: 1px solid #3A454B; font-size: 11px; letter-spacing: 0.08em; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #5EE6A0; box-shadow: 0 0 6px #5EE6A0"></span><span style="color: #8FE6C3; font-weight: 600">MAIN SITE LIVE</span><span style="color: #A9B3B8">Tue 1 Dec</span></span></div><p style="margin: 0; font-size: 14px; color: #C3CBCF">Tuesday, 1 December · 5 washes scheduled</p></div>
 <div class="intro" style="animation-delay: .15s; position: absolute; right: 24px; top: 78px; display: flex; align-items: center; gap: 12px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #C3CBCF"><span class="live-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #5EE6A0; box-shadow: 0 0 6px #5EE6A0"></span>Updated 08:42</span>
 <div role="group" aria-label="Overview layout" style="flex: none; display: flex; padding: 3px; gap: 2px; background: rgba(28, 38, 44,0.55); border: 1px solid #4A565C; border-radius: 10px">
@@ -148,16 +148,16 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <radialGradient id="haloG" cx="0.5" cy="0.5" r="0.5"><stop offset="0.62" stop-color="#6FD8EC" stop-opacity="0"></stop><stop offset="0.7" stop-color="#6FD8EC" stop-opacity="0.16"></stop><stop offset="1" stop-color="#6FD8EC" stop-opacity="0"></stop></radialGradient>
 <linearGradient id="gaugeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE6C3"></stop><stop offset="1" stop-color="#6FD8EC"></stop></linearGradient>
 <filter id="lineGlow" filterUnits="userSpaceOnUse" x="-200" y="0" width="1000" height="900"><feGaussianBlur stdDeviation="2.4" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
-<path id="gStock" d="M102.0,227.7 A392,392 0 0 1 238.6,476.8"></path><path id="gCap" d="M241.0,500.7 A392,392 0 0 1 227.7,632.8"></path><path id="gToday" d="M220.6,655.6 A392,392 0 0 1 102.0,828.3"></path>
+<path id="gWashes" d="M122.3,246.0 A392,392 0 0 1 224.9,413.4"></path><path id="gCustomers" d="M229.5,429.9 A392,392 0 0 1 241.0,555.3"></path><path id="gMoney" d="M239.5,572.4 A392,392 0 0 1 205.3,693.7"></path><path id="gToday" d="M197.7,709.0 A392,392 0 0 1 122.3,810.0"></path>
 </defs>
 <circle cx="-150" cy="528" r="470" fill="url(#haloG)"></circle>
 <g class="spin-slow" style="transform-origin: -150px 528px"><circle cx="-150" cy="528" r="343" stroke="#C3CBCF" stroke-opacity="0.35" stroke-width="7" stroke-dasharray="1.2 16.76"></circle></g>
 <path d="M78.8,255.3 A356,356 0 0 1 78.8,800.7" stroke="#C3CBCF" stroke-opacity="0.12" stroke-width="4" stroke-linecap="round"></path>
 <path d="M78.8,255.3 A356,356 0 0 1 78.8,800.7" stroke="url(#gaugeG)" stroke-width="4" stroke-linecap="round" filter="url(#lineGlow)" style="stroke-dasharray: {{gauge}} 1000; transition: stroke-dasharray 1.2s cubic-bezier(.16,1,.3,1)"></path>
-<path class="arc-in" d="M94.3,236.9 A380,380 0 0 1 226.7,478.4" stroke="#8FE6C3" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#8FE6C3" fill-opacity="0.8" class="arc-in"><textPath href="#gStock" startOffset="50%" text-anchor="middle">BAYS</textPath></text><path class="arc-in" d="M229.1,501.5 A380,380 0 0 1 216.2,629.6" stroke="#6FD8EC" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#6FD8EC" fill-opacity="0.8" class="arc-in"><textPath href="#gCap" startOffset="50%" text-anchor="middle">MONEY</textPath></text><path class="arc-in" d="M209.3,651.7 A380,380 0 0 1 94.3,819.1" stroke="#8FB4FF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#8FB4FF" fill-opacity="0.8" class="arc-in"><textPath href="#gToday" startOffset="50%" text-anchor="middle">TODAY</textPath></text>
+<path class="arc-in" d="M114.0,254.7 A380,380 0 0 1 213.4,416.9" stroke="#8FE6C3" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#8FE6C3" fill-opacity="0.8" class="arc-in"><textPath href="#gWashes" startOffset="50%" text-anchor="middle">WASHES</textPath></text><path class="arc-in" d="M217.9,432.9 A380,380 0 0 1 229.1,554.5" stroke="#C3CBCF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#C3CBCF" fill-opacity="0.8" class="arc-in"><textPath href="#gCustomers" startOffset="50%" text-anchor="middle">CUSTOMERS</textPath></text><path class="arc-in" d="M227.6,571.0 A380,380 0 0 1 194.4,688.6" stroke="#6FD8EC" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#6FD8EC" fill-opacity="0.8" class="arc-in"><textPath href="#gMoney" startOffset="50%" text-anchor="middle">MONEY</textPath></text><path class="arc-in" d="M187.1,703.5 A380,380 0 0 1 114.0,801.3" stroke="#8FB4FF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path><text font-size="9" font-weight="700" letter-spacing="3" fill="#8FB4FF" fill-opacity="0.8" class="arc-in"><textPath href="#gToday" startOffset="50%" text-anchor="middle">TODAY</textPath></text>
 <g class="spin-rev" style="transform-origin: -150px 528px"><circle cx="-150" cy="528" r="425" stroke="#C3CBCF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 9"></circle><circle cx="275" cy="528" r="2.5" fill="#8FE6C3"></circle><circle cx="-150" cy="103" r="2" fill="#6FD8EC"></circle></g>
 <g class="spin-mid" style="transform-origin: -150px 528px"><circle cx="-150" cy="528" r="362" stroke="#8FE6C3" stroke-opacity="0.08" stroke-width="1"></circle><circle cx="212" cy="528" r="3" fill="#8FE6C3" filter="url(#lineGlow)"></circle></g>
-<sc-for list="{{nodes}}" as="n" hint-placeholder-count="9"><path d="{{n.curve}}" stroke="#C3CBCF" stroke-opacity="{{n.lineOpacity}}" stroke-width="1"></path></sc-for>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="10"><path d="{{n.curve}}" stroke="#C3CBCF" stroke-opacity="{{n.lineOpacity}}" stroke-width="1"></path></sc-for>
 <path class="flow" d="{{selCurve}}" stroke="#8FE6C3" stroke-width="1.6" filter="url(#lineGlow)"></path>
 </svg>
 <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2"><div class="mote" style="offset-path: path('{{selFwd}}'); position: absolute; left: 0; top: 0; width: 5px; height: 5px; border-radius: 50%; background: #DCEBF2; box-shadow: 0 0 8px #8FE6C3"></div><div class="mote" style="offset-path: path('{{selFwd}}'); animation-delay: .8s; position: absolute; left: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: #DCEBF2; box-shadow: 0 0 8px #8FE6C3"></div><div class="mote" style="offset-path: path('{{selFwd}}'); animation-delay: 1.6s; position: absolute; left: 0; top: 0; width: 3px; height: 3px; border-radius: 50%; background: #DCEBF2; box-shadow: 0 0 8px #8FE6C3"></div><div class="{{zapCls}}" style="offset-path: path('{{selRev}}'); position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0%, #8FE6C3 35%, rgba(143, 230, 195,0) 70%); box-shadow: 0 0 18px 4px rgba(143, 230, 195,0.7)"></div></div>
@@ -170,14 +170,14 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <div class="{{swCls}}" role="status" aria-live="polite" style="position: absolute; left: 24px; top: 426px; width: 150px">
 <div class="rs" style="font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: #8FE6C3">{{sel.tag}}</div>
 <div class="rs" style="animation-delay: .05s; margin-top: 4px; font-family: Manrope, Inter, sans-serif; font-size: 15px; font-weight: 700; color: #FFFFFF; line-height: 1.25">{{sel.title}}</div>
-<div class="orb-val" style="margin-top: 10px; font-family: Manrope, Inter, sans-serif; font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: #FFFFFF; text-shadow: 0 0 24px rgba(111, 216, 236,0.6); font-variant-numeric: tabular-nums">{{orbValue}}</div>
+<div class="orb-val" style="margin-top: 10px; white-space: nowrap; font-family: Manrope, Inter, sans-serif; font-size: {{orbSize}}; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: #FFFFFF; text-shadow: 0 0 24px rgba(111, 216, 236,0.6); font-variant-numeric: tabular-nums">{{orbValue}}</div>
 <div class="rs" style="animation-delay: .1s; margin-top: 8px; font-size: 12px; color: #DCEBF2; line-height: 1.35">{{sel.orbSub}}</div>
 </div>
 
 <nav aria-label="Overview sections">
-<sc-for list="{{nodes}}" as="n" hint-placeholder-count="9">
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="10">
 <span aria-hidden="true" class="{{n.dotCls}}" style="position: absolute; left: {{n.dx}}px; top: {{n.dy}}px; width: {{n.dotSize}}px; height: {{n.dotSize}}px; border-radius: 50%; background: {{n.dotColor}}; box-shadow: {{n.dotGlow}}; transition: all .3s ease"></span>
-<button class="node node-fly {{n.selCls}}" onClick="{{n.pick}}" aria-pressed="{{n.pressed}}" style="animation-delay: {{n.delay}}; position: absolute; left: {{n.x}}px; top: {{n.y}}px; width: 208px; height: 50px; box-sizing: border-box; padding: 0 12px 0 6px; display: flex; align-items: center; gap: 7px; text-align: left; background: {{n.bg}}; border: 1px solid {{n.border}}; border-radius: 26px; box-shadow: {{n.shadow}}; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #F1F5F7; font: inherit; cursor: pointer">
+<button class="node node-fly {{n.selCls}}" onClick="{{n.pick}}" aria-pressed="{{n.pressed}}" style="animation-delay: {{n.delay}}; position: absolute; left: {{n.x}}px; top: {{n.y}}px; width: 218px; height: 50px; box-sizing: border-box; padding: 0 12px 0 6px; display: flex; align-items: center; gap: 7px; text-align: left; background: {{n.bg}}; border: 1px solid {{n.border}}; border-radius: 26px; box-shadow: {{n.shadow}}; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #F1F5F7; font: inherit; cursor: pointer">
 <span class="chip" style="position: relative; width: 36px; height: 36px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{n.chipBg}}; border: 1px solid {{n.chipBorder}}; color: {{n.chipColor}}; box-shadow: {{n.chipGlow}}; transition: all .3s ease"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.icon}}"></path></svg></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: {{n.tagColor}}; white-space: nowrap">{{n.tag}}</span><span style="font-size: 13px; font-weight: 600; color: {{n.titleColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{n.title}}</span></span>
 <span style="flex: none; font-family: Manrope, Inter, sans-serif; font-size: 12px; font-weight: 700; color: {{n.miniColor}}; font-variant-numeric: tabular-nums">{{n.mini}}</span>
@@ -195,7 +195,7 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <div class="intro" style="animation-delay: .45s; margin-top: 16px; flex: 1; min-height: 614px; box-sizing: border-box; padding: 26px 28px 22px; background: rgba(58, 69, 75,0.2); backdrop-filter: blur(24px) saturate(125%); -webkit-backdrop-filter: blur(24px) saturate(125%); border: 1px solid rgba(220, 235, 242,0.16); border-radius: 12px; display: flex; flex-direction: column">
 <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px">
 <div>
-<h2 class="rs" style="animation-delay: .05s; margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 19px; font-weight: 700; color: #F1F5F7">{{sel.cardTitle}}</h2>
+<div style="display: flex; align-items: center; gap: 14px"><h2 class="rs" style="animation-delay: .05s; margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 19px; font-weight: 700; color: #F1F5F7">{{sel.cardTitle}}</h2><sc-if value="{{sel.hasCur}}" hint-placeholder-val="{{ false }}"><div class="rs" role="group" aria-label="Currency" style="animation-delay: .08s; display: flex; padding: 3px; border-radius: 9px; background: rgba(28, 38, 44,0.6); border: 1px solid #3A454B"><sc-for list="{{curs}}" as="c" hint-placeholder-count="2"><button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height: 26px; padding: 0 12px; border: 0; border-radius: 7px; background: {{c.bg}}; color: {{c.color}}; font: inherit; font-size: 12px; font-weight: {{c.weight}}; cursor: pointer">{{c.label}}</button></sc-for></div></sc-if></div>
 <div class="rs" style="animation-delay: .1s; margin-top: 10px; display: flex; gap: 18px; font-size: 13px; color: #C3CBCF">
 <sc-for list="{{sel.legend}}" as="lg" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: {{lg.w}}px; height: {{lg.h}}px; border-radius: 3px; background: {{lg.color}}; box-shadow: 0 0 6px {{lg.glow}}"></span>{{lg.label}}</span></sc-for>
 </div>
@@ -207,7 +207,7 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 </div>
 
 <sc-if value="{{sel.isChart}}" hint-placeholder-val="{{ true }}">
-<div style="position: relative; margin-top: 18px; flex: 1; min-height: 0" onMouseLeave="{{hoverOut}}">
+<div style="position: relative; margin-top: 18px; flex: 1; min-height: 0; zoom: {{ch.zc}}" onMouseLeave="{{hoverOut}}">
 <svg viewBox="0 0 812 470" width="812" height="470" style="display: block; margin: 0 auto; overflow: visible" fill="none" role="img" aria-label="{{sel.aria}}">
 <defs>
 <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FD8EC" stop-opacity="0.22"></stop><stop offset="1" stop-color="#6FD8EC" stop-opacity="0"></stop></linearGradient>
@@ -283,8 +283,8 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 <div class="rs" style="animation-delay: {{r.delay}}; display: flex; align-items: center; gap: 16px; height: 70px; padding: 0 16px; box-sizing: border-box; background: rgba(28, 38, 44,0.5); border: 1px solid {{r.border}}; border-radius: 12px">
 <span style="position: relative; width: 40px; height: 40px; flex: none; border-radius: 10px; background: rgba(28, 38, 44,0.6); border: 1px solid #3A454B; display: flex; align-items: center; justify-content: center; color: #C3CBCF"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg><span style="position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: {{r.statusColor}}; border: 2px solid #1C262C"></span></span>
 <div style="flex: 1; min-width: 0">
-<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 600; color: #F1F5F7">{{r.service}}</span><sc-if value="{{r.lateTag}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 7px; border-radius: 6px; background: rgba(200, 155, 255,0.16); border: 1px solid rgba(200, 155, 255,0.55); color: #C89BFF; font-size: 11px; font-weight: 600">Late</span></sc-if></div>
-<div style="margin-top: 4px; font-size: 12px; color: #A9B3B8">{{r.plate}} · {{r.customer}}</div>
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; color: #F1F5F7" title="{{r.service}}">{{r.service}}</span><sc-if value="{{r.lateTag}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 7px; border-radius: 6px; background: rgba(200, 155, 255,0.16); border: 1px solid rgba(200, 155, 255,0.55); color: #C89BFF; font-size: 11px; font-weight: 600">Late</span></sc-if></div>
+<div style="margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #A9B3B8">{{r.plate}} · {{r.customer}}</div>
 </div>
 <div style="width: 150px">
 <div style="display: flex; justify-content: space-between; font-size: 12px; color: #C3CBCF"><span>{{r.bay}}</span><span style="color: #A9B3B8">{{r.status}}</span></div>
@@ -297,6 +297,18 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 </div>
 </sc-if>
 
+<sc-if value="{{sel.isKpi}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="7"><div class="rs" style="animation-delay: {{k.delay}}; min-height: 112px; padding: 18px 18px 16px; box-sizing: border-box; border-radius: 12px; background: {{k.bg}}; border: 1px solid {{k.border}}; box-shadow: {{k.shadow}}">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #A9B3B8">{{k.label}}</div>
+<div style="margin-top: 10px; font-family: Manrope, Inter, sans-serif; font-size: {{k.size}}; font-weight: 700; line-height: 1.1; color: {{k.vcolor}}">{{k.value}}</div>
+<div style="margin-top: 8px; font-size: 12px; color: {{k.dcolor}}">{{k.delta}}</div>
+</div></sc-for>
+</div>
+</sc-if>
+
+
+
 </div>
 </section>
 </div>
@@ -304,7 +316,7 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { sel: 'revenue', range: '12w', from: 3, to: 11, customOpen: false, rev: 0, t: 0, hover: -1 }; }
+  constructor(props) { super(props); this.state = { sel: 'revenue', cur: 'SEK', range: '12w', from: 3, to: 11, customOpen: false, rev: 0, t: 0, hover: -1 }; }
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth || 1440, h = window.innerHeight || 900; const sc = Math.min(w / 1440, h / 900); this.setState({ fitS: sc, fitW: w, fitH: h }); };
     if (typeof window !== 'undefined') { this.onResize(); window.addEventListener('resize', this.onResize); }
@@ -324,34 +336,41 @@ class Component extends DCLogic {
   get months() { return ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']; }
   period() {
     const st = this.state, ML = this.months;
-    const W = { labels: ['37','38','39','40','41','42','43','44','45','46','47','48'],
-      washes: [26,29,31,30,33,32,35,34,31,36,34,35], util: [52,55,54,58,57,60,59,61,58,62,63,64],
-      avg: [41,40,41,39,40,39,38,39,38,37,39,38], late: [2,1,3,2,1,2,2,1,2,1,2,1],
-      rev: [44.1,47.2,49.0,48.3,52.1,51.4,54.0,53.2,50.6,55.1,53.4,52.4], last: [38.2,39.1,41.0,40.4,42.3,41.1,43.0,42.2,40.1,44.0,42.3,41.5],
-      unpaid: [12.0,9.4,14.1,11.2,16.0,13.3,10.2,15.1,12.4,17.0,14.2,18.4] };
+    const W = { labels: ['38','39','40','41','42','43','44','45','46','47','48','49'],
+      rev: [41200,43800,42900,44600,39800,41200,52300,59875,54400,29170,8650,2196],
+      last: [38600,40100,39400,41800,40200,39700,42900,44100,43300,41200,40800,12400],
+      eur: [0,0,0,0,0,0,0,0,0,0,45,0], washes: [29,31,30,31,28,29,37,42,37,20,7,2] };
     const M = { labels: ML,
-      washes: [118,112,121,128,133,138,124,116,134,130,136,147], util: [48,47,50,53,55,58,54,51,57,59,61,64],
-      avg: [42,42,41,41,40,40,39,40,39,38,38,38], late: [6,5,7,6,5,6,7,5,6,4,5,4],
-      rev: [176.4,168.2,181.9,190.3,197.8,205.1,184.6,172.3,199.8,193.2,201.7,211.4], last: [150.2,149.1,158.4,163.0,170.2,176.1,162.3,155.0,171.4,168.2,174.0,180.3],
-      unpaid: [22.0,18.1,25.3,20.4,27.2,19.0,24.1,21.3,26.0,23.2,20.4,18.4] };
-    if (st.range === '12w') return Object.assign({ weekly: true, short: '12 weeks', heading: 'over the last 12 weeks', unit: 'week' }, W);
+      rev: [0,0,0,0,0,0,0,0,0,96400,177300,165237], last: [0,0,0,0,0,0,0,0,0,0,0,0],
+      eur: [0,0,0,0,0,0,0,0,0,0,0,45], washes: [0,0,0,0,0,0,0,0,0,68,126,116] };
+    if (st.range === '12w') return Object.assign({ weekly: true, tag: 'WEEKLY', short: '12 weeks', heading: 'over the last 12 weeks', unit: 'week' }, W, { util: W.labels.map(() => 0) });
     const a = st.range === '6m' ? 6 : st.range === '1y' ? 0 : st.from, b = st.range === 'custom' ? st.to : 11;
-    const out = { weekly: false, unit: 'month',
+    const out = { weekly: false, tag: 'MONTHLY', unit: 'month',
       short: st.range === '6m' ? '6 months' : st.range === '1y' ? '1 year' : ML[a] + ' – ' + ML[b],
       heading: st.range === '6m' ? 'over the last 6 months' : st.range === '1y' ? 'over the last year' : 'from ' + ML[a] + ' to ' + ML[b] };
     Object.keys(M).forEach((k) => { out[k] = M[k].slice(a, b + 1); });
+    out.util = out.labels.map(() => 0);
     return out;
   }
   vehicles() {
-    const IC = { bus: 'M5 3h14a2 2 0 0 1 2 2v11H3V5a2 2 0 0 1 2-2zM3 11h18M7 19v-3M17 19v-3', truck: 'M1 7h13v9H1zM14 10h4l3 3v3h-7M5 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', trailer: 'M2 6h16v10H2zM18 13h4M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z' };
-    return [
-      { plate: 'DEMO 401', service: 'Bus wash', customer: 'Provtrafik Demo AB', bay: 'Bay 1', time: '07:30', k: 'late', status: 'Late 1 h', step: 0, action: 'Call customer', primary: true, icon: IC.bus },
-      { plate: 'DEMO 102', service: 'Truck wash + wax', customer: 'Testfrakt Demo AB · Sara L.', bay: 'Bay 2', time: '08:30', k: 'washing', status: 'Washing', step: 0.3, action: 'Open wash', primary: false, icon: IC.truck },
-      { plate: 'DEMO 201', service: 'Bus wash', customer: 'Exempelbuss Demo AB', bay: 'Bay 1', time: '09:00', k: 'waiting', status: 'Waiting', step: 0, action: 'Start wash', primary: true, icon: IC.bus },
-      { plate: 'ABC 123', service: 'Trailer only', customer: 'Exempel Kyl & Frys Demo AB', bay: 'Bay 2', time: '09:30', k: 'waiting', status: 'Waiting', step: 0, action: 'Start wash', primary: false, icon: IC.trailer },
-      { plate: 'DEMO 801', service: 'Trailer only', customer: 'Exempel Kyl & Frys Demo AB', bay: 'Bay 2', time: '10:30', k: 'booked', status: 'Booked', step: 0, action: 'See booking', primary: false, icon: IC.trailer },
-      { plate: 'XKL 482', service: 'Truck wash', customer: 'Johan Berg · walk-in', bay: 'Bay 1', time: '11:30', k: 'booked', status: 'Booked', step: 0, action: 'See booking', primary: false, icon: IC.truck }
-    ];
+    const car = 'M5 16l1.8-5.1A2 2 0 0 1 8.7 9.5h6.6a2 2 0 0 1 1.9 1.4L19 16v3H5zM5 16h14M7.5 19v1.5M16.5 19v1.5';
+    const cal = 'M4 5.5h16v14H4zM4 10h16M8.5 3v4M15.5 3v4', doc = 'M6 3h9l4 4v14H6zM14.5 3v4.5H19M9 12h7M9 16h5';
+    const Q = [['06:00','QAA111','QA-Nordic Freight AB','Waiting'],['10:00','QAA111','QA-Nordic Freight AB','Waiting'],['11:00','QAB222','QA-Override Logistics AB','Completed'],
+      ['14:00','QAD444','QA-Direct Ali','Completed'],['15:00','QAB222','QA-Override Logistics AB','Waiting'],['15:00','QAA111','QA-Nordic Freight AB','Waiting']];
+    const B = [['QA-Override Logistics AB','Company','QAB222','1 Dec 2026, 15:00','563 kr','Scheduled'],['QA-Nordic Freight AB','Company','QAA111','1 Dec 2026, 15:00','563 kr','Scheduled'],
+      ['QA-Nordic Freight AB','Company','QAA111','1 Dec 2026, 17:30','563 kr','Scheduled'],['QA-Nordic Freight AB','Company','QAA111','2 Dec 2026, 08:00','563 kr','Completed'],
+      ['QA-Notify Test','Private','QAE555','2 Dec 2026, 08:30','625 kr','Completed'],['QA-Nordic Freight AB','Company','QAA111','2 Dec 2026, 09:00','563 kr','Scheduled']];
+    const I = [['#1031','+QA-Plus AB','625 kr','Draft',''],['#1030','=HYPERLINK("http://example.com","QA-Click")','625 kr','Draft',''],['#1029','QA-Euro Haulage GmbH','45 €','Sent','Pending'],
+      ['#1028','QA-Rounding AB','1 125 kr','Paid','Pending'],['#1027','QA-Org One AB','813 kr','Draft','']];
+    const SC = { Waiting: '#F2C94C', Completed: '#8FE6C3', Scheduled: '#A9B3B8', Draft: '#A9B3B8', Sent: '#F2C94C', Paid: '#8FE6C3' };
+    return {
+      queue: Q.map((q) => ({ service: q[1], plate: q[2], customer: 'QA-Truck exterior', bay: 'Main site', status: q[3], time: q[0], k: q[3], statusColor: SC[q[3]], fill: q[3] === 'Completed' ? '100%' : '0%', icon: car,
+        action: q[3] === 'Waiting' ? 'Start wash' : 'Open booking', primary: q[3] === 'Waiting' })),
+      upcoming: B.map((q) => ({ service: q[0], plate: q[2], customer: q[1] + ' · QA-Truck exterior · ' + q[4], bay: q[3].split(',')[0], status: q[5], time: q[3].split(', ')[1], k: q[5], statusColor: SC[q[5]], fill: q[5] === 'Completed' ? '100%' : '0%', icon: cal,
+        action: 'Open booking', primary: false })),
+      invoices: I.map((q) => ({ service: q[0] + ' · ' + q[1], plate: q[3], customer: q[4] ? 'Fortnox: ' + q[4] : 'Not sent to Fortnox', bay: q[3], status: q[4] || '—', time: q[2], k: q[3], statusColor: SC[q[3]], fill: q[3] === 'Paid' ? '100%' : q[3] === 'Sent' ? '60%' : '0%', icon: doc,
+        action: 'Open invoice', primary: false }))
+    };
   }
   chart(P, kind, series, opts) {
     const n = P.labels.length, L = 44, R = 808, T = 24, B = 430;
@@ -363,12 +382,12 @@ class Component extends DCLogic {
     const y0 = Math.floor(lo / step) * step, y1 = Math.ceil(hi / step) * step;
     const Y = (v) => B - (v - y0) / (y1 - y0 || 1) * (B - T);
     const r1 = (v) => Math.round(v * 10) / 10;
-    const fmtTick = (v) => (Math.abs(v) < 1e-9 ? '0' : (Math.abs(step - Math.round(step)) > 1e-9 ? v.toFixed(1) : String(Math.round(v))).replace('.', ',') + (opts.tickSuffix || ''));
+    const fmtTick = (v) => opts.tickFmt ? opts.tickFmt(v) : (Math.abs(v) < 1e-9 ? '0' : (Math.abs(step - Math.round(step)) > 1e-9 ? v.toFixed(1) : String(Math.round(v))).replace('.', ',') + (opts.tickSuffix || ''));
     const grid = []; for (let v = y0; v <= y1 + 1e-9; v += step) grid.push({ d: 'M' + L + ',' + r1(Y(v)) + ' H' + R, ty: r1(Y(v) + 4), label: fmtTick(v) });
     const band = (R - L) / n;
     const X = kind === 'bar' ? (i) => L + band * (i + 0.5) : (i) => L + 16 + (R - L - 32) * i / Math.max(1, n - 1);
     const xs = P.labels.map((_, i) => X(i));
-    const xl = P.labels.map((l, i) => ({ x: r1(xs[i]), label: l, color: i === n - 1 ? '#FFFFFF' : '#A9B3B8', weight: i === n - 1 ? 700 : 400 }));
+    const xl = P.labels.map((l, i) => ({ x: r1(xs[i]), label: (P.every && i % P.every && i !== n - 1) ? '' : l, color: i === n - 1 ? '#FFFFFF' : '#A9B3B8', weight: i === n - 1 ? 700 : 400 }));
     let lines = [], points = [], bars = [], area = '';
     let ribbon = [], sparks = [], ends = [], flare = '', gapLine = '';
     if (kind === 'line') {
@@ -411,7 +430,8 @@ class Component extends DCLogic {
     }
     const zero = y0 < 0 ? 'M' + L + ',' + r1(Y(0)) + ' H' + R : '';
     const zoneStep = kind === 'bar' ? band : (R - L - 32) / Math.max(1, n - 1);
-    return { grid, xl, lines, points, bars, area, zero, xs, ribbon, sparks, ends, flare, gapLine, unitL: opts.unitL || '',
+    const zc = Math.min(1, Math.round(((this.state.fitW || 1440) / (this.state.fitS || 1) - 610 - 24 - 80) / 830 * 1000) / 1000);
+    return { zc, grid, xl, lines, points, bars, area, zero, xs, ribbon, sparks, ends, flare, gapLine, unitL: opts.unitL || '',
       zoneL: r1(xs[0] - zoneStep / 2), zoneW: r1(zoneStep * n) };
   }
   chart4(P, cap, pipe, cfg) {
@@ -466,77 +486,71 @@ class Component extends DCLogic {
   }
   detail() {
     const st = this.state;
-    const key = (st.fitW || 0) + 'x' + (st.fitH || 0) + ':' + st.sel + ':' + st.range + ':' + st.from + ':' + st.to;
+    const key = (st.fitW || 0) + 'x' + (st.fitH || 0) + ':' + st.sel + ':' + st.range + ':' + st.from + ':' + st.to + ':' + st.cur;
     if (this._d && this._d.key === key) return this._d;
     const P = this.period(), n = P.labels.length, last = n - 1;
-    const f1 = (v) => v.toFixed(1).replace('.', ',');
-    const kr = (v) => String(Math.round(v * 1000)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    const sgn = (v) => (v >= 0 ? '+' : '−');
+    const sp = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const pct = (a, b) => b ? Math.round((a - b) / b * 100) : null;
     const lbl = (i) => (P.weekly ? 'Week ' + P.labels[i] : P.labels[i]);
-    const periodChip = P.short;
-    const SC = { done: '#8FE6C3', washing: '#F0834E', waiting: '#F2C94C', late: '#C89BFF', booked: '#A9B3B8' };
+    const K30 = { revT: 166331, revPrior: 176948, eurT: 45, washT: 117, washPrior: 112 };
+    const revP = pct(K30.revT, K30.revPrior), washP = pct(K30.washT, K30.washPrior);
+    const dTxt = (v) => v === null ? '— No prior data' : (v < 0 ? '↘ −' + Math.abs(v) : '↗ +' + v) + ' % vs prior 30d';
+    const dCol = (v) => v === null ? '#A9B3B8' : v < 0 ? '#FFA8A8' : '#8FE6C3';
+    const K = [
+      ['revenue', 'REVENUE (30D)', sp(K30.revT) + ' kr', dTxt(revP), dCol(revP)],
+      ['revenue', 'REVENUE (30D)', sp(K30.eurT) + ' €', '— No prior data', '#A9B3B8'],
+      ['washes', 'COMPLETED WASHES', String(K30.washT), dTxt(washP), dCol(washP)],
+      ['customers', 'ACTIVE CUSTOMERS', '56', '', '#A9B3B8'],
+      ['fleet', 'FLEET VEHICLES', '57', '', '#A9B3B8'],
+      ['util', 'BAY UTILIZATION', '0 %', '', '#A9B3B8'],
+      ['water', 'WATER USED', 'Not measured', '', '#A9B3B8']];
+    const kpis = K.map((k, i) => { const on = k[0] === st.sel; return { label: k[1], value: k[2], delta: k[3] || ' ', dcolor: k[4], size: k[0] === 'water' ? '18px' : '26px', vcolor: k[0] === 'water' ? '#C3CBCF' : '#FFFFFF',
+      bg: on ? 'linear-gradient(150deg, rgba(143, 230, 195,0.10), rgba(28, 38, 44,0.55))' : 'rgba(28, 38, 44,0.5)', border: on ? 'rgba(143, 230, 195,0.55)' : '#3A454B', shadow: on ? '0 0 0 3px rgba(143, 230, 195,0.12)' : 'none', delay: (0.1 + i * 0.05).toFixed(2) + 's' }; });
+    const bar = (vals, unitL, tickFmt, name, vfmt) => ({ kind: 'bar', ch: this.chart(P, 'bar', [{ vals }], { unitL, tickFmt, barLabel: () => '' }),
+      tipRows: (i) => [{ name, value: vfmt(vals[i]), color: '#6FD8EC', vcolor: '#FFFFFF' }] });
+    const R = this.vehicles();
+    const list = (rows) => rows.map((r, i) => ({ ...r, lateTag: false, delay: (0.12 + i * 0.06).toFixed(2) + 's', bdelay: (0.4 + i * 0.06).toFixed(2) + 's',
+      border: '#3A454B', timeColor: '#F1F5F7', btnBg: r.primary ? 'rgba(143, 230, 195,0.14)' : 'rgba(36, 45, 50,0.66)', btnColor: r.primary ? '#DCEBF2' : '#F1F5F7', btnBorder: r.primary ? 'rgba(143, 230, 195,0.65)' : '#4A565C' }));
     let d;
-    if (st.sel === 'washes') {
-      const dv = P.washes[last] - P.washes[0];
-      d = { tag: 'BAYS · ' + P.short.toUpperCase(), title: 'Washes done', heading: 'Washes done ' + P.heading, cardTitle: 'Washes done per ' + P.unit,
-        legend: [{ label: 'Washes', color: '#6FD8EC' }, { label: 'Now', color: '#8FE6C3' }], kind: 'bar', ch: this.chart(P, 'bar', [{ vals: P.washes }], { unitL: 'Washes', barLabel: (v) => String(v) }),
-        val: P.washes[last], fmt: (v) => String(Math.round(v)), orbSub: 'washes this ' + P.unit + ' · ' + sgn(dv) + Math.abs(dv) + ' since ' + lbl(0),
-        insight: (dv >= 0 ? 'Up ' : 'Down ') + Math.abs(dv) + ' washes since ' + lbl(0) + '. Bus wash is 42 % of all washes.', insightColor: '#C3CBCF',
-        tipRows: (i) => [{ name: 'Washes done', value: String(P.washes[i]), color: '#6FD8EC', vcolor: '#FFFFFF' }] };
+    if (st.sel === 'revenue') {
+      const eur = st.cur === 'EUR', cur = eur ? P.eur : P.rev, prev = eur ? null : P.last, u = eur ? ' €' : ' kr';
+      const hasLast = !eur && prev.some((v) => v > 0);
+      const kk = (v) => v >= 1000 ? Math.round(v / 1000) + ' k' : sp(v);
+      const hi = Math.max.apply(null, cur.concat(hasLast ? prev : []));
+      const top = eur ? 60 : (hi > 120000 ? 200000 : hi > 60000 ? 120000 : 60000);
+      const dc = cur[cur.length - 1] - cur[0];
+      d = { tag: 'MONEY · ' + P.short.toUpperCase(), title: 'Revenue', heading: 'Revenue ' + P.heading, cardTitle: hasLast ? 'This year vs. last year' : 'Revenue in ' + (st.cur || 'SEK'),
+        legend: hasLast ? [{ label: 'This year', color: '#6FD8EC' }, { label: 'Last year', color: '#F1F5F7' }] : [{ label: 'Revenue (' + (st.cur || 'SEK') + ')', color: '#6FD8EC' }], kind: 'line4', hasCur: true,
+        ch: this.chart4(P, eur ? cur : cur.map((v) => v / 1000), hasLast ? prev.map((v) => v / 1000) : null, { fixed: [0, eur ? top : top / 1000], suffix: eur ? ' €' : ' k' }),
+        val: eur ? K30.eurT : K30.revT, fmt: (v) => sp(v) + (eur ? ' €' : ''), orbSub: eur ? 'in EUR · last 30 days · no prior data' : 'kr · last 30 days · −6 % vs prior 30d',
+        insight: eur ? 'One EUR invoice: 45 € from QA-Euro Haulage GmbH (#1029). No prior data.' : 'Last 30 days: 166 331 kr, 6 % below the prior 30 days (176 948 kr). ' + (dc < 0 ? 'Down ' : 'Up ') + kk(Math.abs(dc)) + ' since ' + lbl(0) + '.',
+        insightColor: eur ? '#C3CBCF' : '#FFA8A8',
+        tipRows: (i) => hasLast ? [{ name: 'This year', value: sp(cur[i]) + u, color: '#6FD8EC', vcolor: '#6FD8EC' }, { name: 'Last year', value: sp(prev[i]) + u, color: '#F1F5F7', vcolor: '#FFFFFF' }, { name: 'Difference', value: (cur[i] - prev[i] >= 0 ? '+' : '−') + sp(Math.abs(cur[i] - prev[i])) + u, color: '#8FE6C3', vcolor: '#8FE6C3' }]
+          : [{ name: 'Revenue', value: sp(cur[i]) + u, color: '#6FD8EC', vcolor: '#6FD8EC' }] };
+    } else if (st.sel === 'washes') {
+      d = Object.assign({ tag: 'WASHES · ' + P.short.toUpperCase(), title: 'Completed washes', heading: 'Completed washes ' + P.heading, cardTitle: 'Completed washes per ' + P.unit, legend: [{ label: 'Washes', color: '#6FD8EC' }, { label: 'Now', color: '#8FE6C3' }],
+        val: K30.washT, fmt: (v) => String(Math.round(v)), orbSub: 'completed · last 30 days · +4 % vs prior 30d',
+        insight: 'Last 30 days: 117 washes, 4 % more than the prior 30 days (112).', insightColor: washP !== null && washP >= 0 ? '#8FE6C3' : '#C3CBCF' },
+        bar(P.washes, 'Washes', (v) => String(Math.round(v)), 'Completed washes', (v) => String(v)));
     } else if (st.sel === 'util') {
-      const dv = P.util[last] - P.util[0];
-      d = { tag: 'BAYS · ' + P.short.toUpperCase(), title: 'Bays in use', heading: 'How busy the bays were ' + P.heading, cardTitle: 'Bays in use per ' + P.unit,
-        legend: [{ label: 'Bays in use (%)', color: '#6FD8EC' }], kind: 'line4', ch: this.chart4(P, P.util, null, { suffix: ' %' }),
-        val: P.util[last], fmt: (v) => Math.round(v) + ' %', orbSub: 'of open hours in use · 2 bays, 06:00–18:00',
-        insight: P.util[last] >= 60 ? 'Busy: ' + sgn(dv) + Math.abs(dv) + ' pts since ' + lbl(0) + '. Room for about 4 more washes a day.' : 'Quiet: under 60 % of open hours.', insightColor: P.util[last] >= 60 ? '#8FE6C3' : '#F2C94C',
-        tipRows: (i) => [{ name: 'Bays in use', value: P.util[i] + ' %', color: '#6FD8EC', vcolor: '#6FD8EC' }] };
-    } else if (st.sel === 'avg') {
-      const dv = P.avg[0] - P.avg[last];
-      d = { tag: 'BAYS · ' + P.short.toUpperCase(), title: 'Average wash', heading: 'Average wash time ' + P.heading, cardTitle: 'Average minutes per wash, per ' + P.unit,
-        legend: [{ label: 'Minutes per wash', color: '#6FD8EC' }], kind: 'line4', ch: this.chart4(P, P.avg, null, { suffix: ' min' }),
-        val: P.avg[last], fmt: (v) => Math.round(v) + ' min', orbSub: 'per wash · planned 35 min',
-        insight: 'Watch: 3 min over the planned 35 min. ' + (dv >= 0 ? Math.abs(dv) + ' min faster than ' : Math.abs(dv) + ' min slower than ') + lbl(0) + '.', insightColor: '#F1F5F7',
-        tipRows: (i) => [{ name: 'Average wash', value: P.avg[i] + ' min', color: '#6FD8EC', vcolor: '#6FD8EC' }] };
-    } else if (st.sel === 'late') {
-      d = { tag: 'BAYS · ' + P.short.toUpperCase(), title: 'Late and no-show', heading: 'Late vehicles and no-shows ' + P.heading, cardTitle: 'Late or no-show per ' + P.unit,
-        legend: [{ label: 'Late or no-show', color: '#6FD8EC' }, { label: 'Now', color: '#8FE6C3' }], kind: 'bar', ch: this.chart(P, 'bar', [{ vals: P.late }], { unitL: 'Vehicles', barLabel: (v) => String(v) }),
-        val: P.late[last], fmt: (v) => String(Math.round(v)), orbSub: 'late this ' + P.unit + ' · DEMO 401, booked 07:30',
-        insight: 'Act now: DEMO 401 is 1 h late. Call Provtrafik or mark it as no-show.', insightColor: '#C89BFF',
-        tipRows: (i) => [{ name: 'Late or no-show', value: String(P.late[i]), color: '#6FD8EC', vcolor: '#FFFFFF' }] };
-    } else if (st.sel === 'revenue') {
-      const dc = P.rev[last] - P.rev[0];
-      const pct = Math.round((P.rev[last] - P.last[last]) / P.last[last] * 100);
-      d = { tag: 'MONEY · ' + P.short.toUpperCase(), title: 'Revenue', heading: 'Revenue ' + P.heading, cardTitle: 'This year vs. last year',
-        legend: [{ label: 'This year', color: '#6FD8EC' }, { label: 'Last year', color: '#F1F5F7' }], kind: 'line4',
-        ch: this.chart4(P, P.rev, P.last, P.weekly ? { fixed: [30, 60], suffix: ' k' } : { fixed: [140, 220], suffix: ' k' }),
-        val: P.rev[last], fmt: (v) => f1(v) + ' k', orbSub: 'kr this ' + P.unit + ' · last year ' + f1(P.last[last]) + ' k',
-        insight: 'Revenue ' + sgn(dc) + f1(Math.abs(dc)) + ' k since ' + lbl(0) + '. ' + pct + ' % above the same ' + P.unit + ' last year.', insightColor: '#C3CBCF',
-        tipRows: (i) => [{ name: 'This year', value: kr(P.rev[i]) + ' kr', color: '#6FD8EC', vcolor: '#6FD8EC' }, { name: 'Last year', value: kr(P.last[i]) + ' kr', color: '#F1F5F7', vcolor: '#FFFFFF' }, { name: 'Difference', value: sgn(P.rev[i] - P.last[i]) + kr(Math.abs(P.rev[i] - P.last[i])) + ' kr', color: '#8FE6C3', vcolor: '#8FE6C3' }] };
-    } else if (st.sel === 'unpaid') {
-      d = { tag: 'MONEY · ' + P.short.toUpperCase(), title: 'Not paid yet', heading: 'Invoices not paid yet ' + P.heading, cardTitle: 'Not paid yet, per ' + P.unit,
-        legend: [{ label: 'Unpaid (thousand kr)', color: '#6FD8EC' }, { label: 'Now', color: '#8FE6C3' }], kind: 'bar', ch: this.chart(P, 'bar', [{ vals: P.unpaid }], { unitL: 'k kr', barLabel: (v) => f1(v) }),
-        val: P.unpaid[last], fmt: (v) => f1(v) + ' k', orbSub: 'kr not paid · 2 invoices overdue',
-        insight: 'Act now: Demolast and Provtrafik are overdue. Fortnox missed #1016.', insightColor: '#FFA8A8',
-        tipRows: (i) => [{ name: 'Not paid yet', value: kr(P.unpaid[i]) + ' kr', color: '#6FD8EC', vcolor: '#FFFFFF' }] };
-    } else if (st.sel === 'baysnow') {
-      const S = [['Done', 4, SC.done, 'washes finished today'], ['Washing', 1, SC.washing, 'Bay 2 · DEMO 102'], ['Waiting', 2, SC.waiting, 'arrived, ready to start'], ['Late', 1, SC.late, 'DEMO 401, not here yet'], ['Booked', 4, SC.booked, 'coming later today']];
-      const total = S.reduce((a, b) => a + b[1], 0);
-      d = { tag: 'TODAY · LIVE', title: 'Bays right now', heading: 'Today at Main site, by status', cardTitle: total + ' washes on the plan today', legend: [{ label: 'Done → Washing → Waiting → Late → Booked', color: '#6FD8EC' }], kind: 'stage', live: true,
-        val: 4, fmt: (v) => Math.round(v) + '/' + total, orbSub: 'washes done today · Bay 1 free, Bay 2 washing', insight: 'Bay 1 is free. Start DEMO 201, it is waiting since 08:35.', insightColor: '#8FE6C3',
-        stages: S.map((x, i) => ({ name: x[0], steps: x[3], color: x[2], from: x[2] + '55', glow: x[2] + '66', count: x[1], pct: Math.round(x[1] / total * 100) + ' %', w: Math.round(x[1] / total * 100) + '%', delay: (0.15 + i * 0.1).toFixed(2) + 's', bdelay: (0.35 + i * 0.1).toFixed(2) + 's' })) };
+      d = { tag: 'WASHES · ' + P.short.toUpperCase(), title: 'Bay utilization', heading: 'Bay utilization ' + P.heading, cardTitle: 'Bay time in use per ' + P.unit, legend: [{ label: 'Bay utilization (%)', color: '#6FD8EC' }], kind: 'line4',
+        ch: this.chart4(P, P.util, null, { fixed: [0, 100], suffix: ' %' }), val: 0, fmt: (v) => Math.round(v) + ' %', orbSub: 'of open hours in use',
+        insight: 'No bay time is logged yet. Start and finish washes in Console to measure it.', insightColor: '#F2C94C',
+        tipRows: (i) => [{ name: 'Bay utilization', value: P.util[i] + ' %', color: '#6FD8EC', vcolor: '#6FD8EC' }] };
+    } else if (st.sel === 'water' || st.sel === 'customers' || st.sel === 'fleet') {
+      const M = { water: ['WASHES', 'Water used', 'Water used ' + P.heading, 0, () => '—', 'not measured', 'Not measured. Connect a water meter in Settings to track it.', '#F2C94C'],
+        customers: ['CUSTOMERS', 'Active customers', 'Active customers', 56, (v) => String(Math.round(v)), 'active customers', 'Customers with a booking in the period. No prior data to compare.', '#C3CBCF'],
+        fleet: ['CUSTOMERS', 'Fleet vehicles', 'Fleet vehicles', 57, (v) => String(Math.round(v)), 'vehicles on file', 'Vehicles registered on company customers.', '#C3CBCF'] }[st.sel];
+      d = { tag: M[0] + ' · ' + P.short.toUpperCase(), title: M[1], heading: M[2], cardTitle: 'Today at Main site · all key figures', legend: [{ label: 'Selected figure', color: '#8FE6C3' }], kind: 'kpi',
+        val: M[3], fmt: M[4], orbSub: M[5], insight: M[6], insightColor: M[7], kpis };
     } else {
-      const all = this.vehicles();
-      const needs = all.filter((r) => r.primary);
-      const rowsSrc = st.sel === 'needs' ? needs : all.filter((r) => r.k !== 'late');
-      d = st.sel === 'needs'
-        ? { tag: 'TODAY · LIVE', title: 'Needs you now', heading: 'Needs you now', cardTitle: needs.length + ' things need you at Main site', legend: [{ label: 'Most urgent first', color: '#8FE6C3' }], val: needs.length, fmt: (v) => String(Math.round(v)), orbSub: 'need you now · 1 late, 1 ready to start', insight: 'DEMO 401 is 1 h late. Bay 1 is free for DEMO 201.', insightColor: '#C89BFF' }
-        : { tag: 'TODAY · LIVE', title: 'Up next', heading: 'Up next in the bays', cardTitle: rowsSrc.length + ' vehicles in the line today', legend: [{ label: 'In time order', color: '#8FE6C3' }], val: rowsSrc.length, fmt: (v) => String(Math.round(v)), orbSub: 'vehicles in the line · average wait 11 min', insight: '2 are waiting. Next: DEMO 201 at 09:00 in Bay 1.', insightColor: '#C3CBCF' };
-      Object.assign(d, { kind: 'list', live: true, rows: rowsSrc.map((r, i) => ({ ...r, lateTag: r.k === 'late', statusColor: SC[r.k], delay: (0.12 + i * 0.07).toFixed(2) + 's', bdelay: (0.4 + i * 0.07).toFixed(2) + 's',
-        fill: r.k === 'washing' ? '30%' : r.k === 'waiting' ? '100%' : '0%',
-        border: r.k === 'late' ? 'rgba(200, 155, 255,0.6)' : '#3A454B', timeColor: r.k === 'late' ? '#C89BFF' : '#F1F5F7',
-        btnBg: r.primary ? 'rgba(143, 230, 195,0.14)' : 'rgba(36, 45, 50,0.66)', btnColor: r.primary ? '#DCEBF2' : '#F1F5F7', btnBorder: r.primary ? 'rgba(143, 230, 195,0.65)' : '#4A565C' })) });
+      const M = { queue: ['TODAY · LIVE', 'Queue snapshot', 'Next up at Main site', R.queue, '4 waiting · 2 completed', 'Next up: QAA111 at 06:00, QA-Nordic Freight AB.'],
+        upcoming: ['TODAY · LIVE', 'Upcoming bookings', '4 scheduled', R.upcoming, 'scheduled · 6 bookings shown', '4 scheduled, 2 completed. All are QA-Truck exterior.'],
+        invoices: ['MONEY · LIVE', 'Recent invoices', 'Fortnox sync status', R.invoices, 'recent invoices · 2 pending sync', '3 drafts not sent. #1029 and #1028 wait for Fortnox.'] }[st.sel];
+      d = { tag: M[0], title: M[1], heading: M[1], cardTitle: M[2], legend: [{ label: { queue: 'In time order', upcoming: 'By date and time', invoices: 'Newest first' }[st.sel], color: '#8FE6C3' }], kind: 'list', live: true,
+        val: st.sel === 'upcoming' ? 4 : M[3].length, fmt: (v) => String(Math.round(v)), orbSub: M[4], insight: M[5], insightColor: '#C3CBCF', rows: list(M[3]) };
     }
-    d.key = key; d.P = P; d.periodChip = d.live ? '' : periodChip;
+    d.key = key; d.P = P; d.periodChip = d.live ? '' : P.short; d.hasCur = !!d.hasCur;
     d.aria = d.cardTitle + ', ' + P.labels[0] + ' to ' + P.labels[last];
     d.lbl = lbl;
     this._d = d;
@@ -577,19 +591,19 @@ class Component extends DCLogic {
     const st = this.state;
     const e = 1 - Math.pow(1 - st.t, 3);
     const d = this.detail();
-    const NODES = [['washes', 'BAYS', 'Washes done'], ['util', 'BAYS', 'Bays in use'], ['avg', 'BAYS', 'Average wash'], ['late', 'BAYS', 'Late and no-show'],
-      ['revenue', 'MONEY', 'Revenue'], ['unpaid', 'MONEY', 'Not paid yet'], ['needs', 'TODAY', 'Needs you now'], ['queue', 'TODAY', 'Up next'], ['baysnow', 'TODAY', 'Bays right now']];
+    const NODES = [['washes', 'WASHES', 'Completed washes'], ['util', 'WASHES', 'Bay utilization'], ['water', 'WASHES', 'Water used'], ['customers', 'CUSTOMERS', 'Active customers'], ['fleet', 'CUSTOMERS', 'Fleet vehicles'], ['revenue', 'MONEY', 'Revenue'], ['invoices', 'MONEY', 'Recent invoices'], ['queue', 'TODAY', 'Queue snapshot'], ['upcoming', 'TODAY', 'Upcoming bookings']];
     const cx = -150, cy = 528, R = 452, r0 = 332;
-    const PP = d.P, LL = PP.labels.length - 1, f1n = (v) => v.toFixed(1).replace('.', ',');
-    const ICON = { washes: 'M9 2.5c2.5 3 4.5 5.4 4.5 8a4.5 4.5 0 0 1-9 0c0-2.6 2-5 4.5-8z', util: 'M2.5 14h13M4 14V8M8 14V4M12 14V10', avg: 'M9 2.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM9 5.5V9l2.5 1.5',
-      late: 'M9 2.5l7 12.5H2zM9 7.5v3.5M9 13v.2', revenue: 'M2 13l4.5-4.5 3 3L16 5M11.5 5H16v4.5', unpaid: 'M2.5 4.5h13v9h-13zM2.5 7.5h13M11.5 11h2',
-      needs: 'M4 16V2.5M4 3h9.5l-2 3 2 3H4', queue: 'M3 4.5h12M3 9h12M3 13.5h8', baysnow: 'M3 3h5v12H3zM10 3h5v12h-5z' };
-    const MINI = { washes: String(PP.washes[LL]), util: PP.util[LL] + '%', avg: PP.avg[LL] + 'm', late: String(PP.late[LL]),
-      revenue: f1n(PP.rev[LL]) + 'k', unpaid: f1n(PP.unpaid[LL]) + 'k', needs: '2', queue: '5', baysnow: '4/12' };
-    const GCOL = { BAYS: '#8FE6C3', MONEY: '#6FD8EC', TODAY: '#8FB4FF' };
+    const PP = d.P, LL = PP.labels.length - 1;
+    const ICON = { washes: 'M9 2.5c2.5 3 4.5 5.4 4.5 8a4.5 4.5 0 0 1-9 0c0-2.6 2-5 4.5-8z', util: 'M3 3h5v12H3zM10 3h5v12h-5z', water: 'M9 2.5c2.5 3 4.5 5.4 4.5 8a4.5 4.5 0 0 1-9 0c0-2.6 2-5 4.5-8zM6.5 11.5c.4 1.3 1.3 2 2.5 2',
+      customers: 'M9 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 15.5c.6-2.9 2.8-4.5 5.5-4.5s4.9 1.6 5.5 4.5', fleet: 'M3 11l1.6-4.2A2 2 0 0 1 6.5 5.5h5a2 2 0 0 1 1.9 1.3L15 11v3.5H3zM3 11h12M5.5 14.5v1.5M12.5 14.5v1.5',
+      revenue: 'M2 13l4.5-4.5 3 3L16 5M11.5 5H16v4.5', eur: 'M13.5 5.2A5 5 0 1 0 13.5 12.8M3 8h8M3 10.5h7', invoices: 'M5 2.5h6l3 3v10H5zM10.5 2.5V6H14M7.5 9.5h4M7.5 12h3',
+      queue: 'M3 4.5h12M3 9h12M3 13.5h8', upcoming: 'M3 4.5h12v11H3zM3 8h12M6.5 2.5v3M11.5 2.5v3' };
+    const sk = (v) => v >= 1000 ? Math.round(v / 1000) + 'k' : String(v);
+    const MINI = { washes: '117', util: '0%', water: '—', customers: '56', fleet: '57', revenue: (st.cur === 'EUR' ? '45€' : '166k'), invoices: '5', queue: '6', upcoming: '4' };
+    const GCOL = { WASHES: '#8FE6C3', CUSTOMERS: '#C3CBCF', MONEY: '#6FD8EC', TODAY: '#8FB4FF' };
     let selCurve = '', selFwd = '', selRev = '';
     const nodes = NODES.map((nd, i) => {
-      const a = (-46 + i * 11.5) * Math.PI / 180;
+      const a = (-42.0 + i * 10.5) * Math.PI / 180;
       const px = cx + R * Math.cos(a), py = cy + R * Math.sin(a);
       const ox = cx + r0 * Math.cos(a), oy = cy + r0 * Math.sin(a);
       const on = st.sel === nd[0];
@@ -616,20 +630,20 @@ class Component extends DCLogic {
     const GL = 621.3;
     const clamp = (v) => Math.max(0.06, Math.min(1, v));
     const maxOf = (arr) => Math.max.apply(null, arr), minOf = (arr) => Math.min.apply(null, arr);
-    const PCT = { washes: PP.washes[LL] / maxOf(PP.washes), util: PP.util[LL] / 100, avg: 35 / PP.avg[LL], late: PP.late[LL] / 4, revenue: PP.rev[LL] / maxOf(PP.rev.concat(PP.last)),
-      unpaid: PP.unpaid[LL] / 30, needs: 2 / 6, queue: 5 / 8, baysnow: 4 / 12 };
+    const PCT = { revenue: 166331 / 176948, washes: 112 / 117, util: 0, water: 0,
+      customers: 56 / 60, fleet: 57 / 60, invoices: 2 / 5, queue: 2 / 6, upcoming: 4 / 6 };
     const gauge = (clamp(PCT[st.sel]) * GL * e).toFixed(1);
     const sel = { tag: d.tag, title: d.title, heading: d.heading, cardTitle: d.cardTitle, orbSub: d.orbSub, insight: d.insight, insightColor: d.insightColor,
       legend: (d.legend || []).map((l) => ({ ...l, w: l.label === 'Now' ? 10 : 14, h: l.label === 'Now' ? 10 : 4, glow: l.color })),
-      live: !!d.live, periodChip: d.periodChip, aria: d.aria,
-      isChart: d.kind === 'line' || d.kind === 'bar', isLine4: d.kind === 'line4', isList: d.kind === 'list', isStage: d.kind === 'stage' };
+      live: !!d.live, hasCur: d.hasCur, periodChip: d.periodChip, aria: d.aria,
+      isChart: d.kind === 'line' || d.kind === 'bar', isLine4: d.kind === 'line4', isList: d.kind === 'list', isStage: d.kind === 'stage', isKpi: d.kind === 'kpi' };
     const ch = d.ch || { grid: [], xl: [], lines: [], points: [], bars: [], area: '', zero: '', xs: [], ribbon: [], sparks: [], ends: [], flare: '', gapLine: '', zoneL: 0, zoneW: 0, unitL: '' };
     const zones = (ch.xs || []).map((_, i) => ({ enter: () => this.setState({ hover: i }) }));
     const hv = st.hover;
     const tip4 = !sel.isLine4 || hv < 0 || hv >= ch.xs.length ? { show: false } : {
       show: true, x: Math.round(ch.xs[hv]), boxX: ch.xs[hv] + 16 + 216 <= (ch.sw || 600) ? Math.round(ch.xs[hv] + 16) : Math.round(ch.xs[hv] - 16 - 216),
       dotX: Math.round(ch.xs[hv]) - 5, capDotY: Math.round(ch.capYs[hv]) - 5, pipeDotY: ch.hasSec ? Math.round(ch.pipeYs[hv]) - 5 : -100, hasSec: ch.hasSec,
-      label: d.lbl(hv), unitTag: d.P.weekly ? 'WEEKLY' : 'MONTHLY', rows: d.tipRows(hv) };
+      label: d.lbl(hv), unitTag: d.P.tag, rows: d.tipRows(hv) };
     const tip = !sel.isChart || hv < 0 || hv >= ch.xs.length ? { show: false } : {
       show: true, x: Math.round(ch.xs[hv] + 16 + 214 <= 812 ? ch.xs[hv] + 16 : ch.xs[hv] - 16 - 214), line: 'M' + ch.xs[hv] + ',20 V430',
       label: d.lbl(hv), rows: d.tipRows(hv) };
@@ -646,10 +660,10 @@ class Component extends DCLogic {
       fit: { s: st.fitS || 1, w: st.fitW || 1440, h: st.fitH || 900, lw: (st.fitW || 1440) / (st.fitS || 1), lh: (st.fitH || 900) / (st.fitS || 1), top: 0 },
       nodes, selCurve, selFwd, selRev, gauge, sel, ch, zones, tip, tip4, ranges, fromOpts, toOpts,
       zapCls: st.rev === 0 ? 'zap-0' : st.rev % 2 ? 'zap-b' : 'zap-a', ripCls: st.rev === 0 ? '' : st.rev % 2 ? 'rip-b' : 'rip-a',
-      rows: d.rows || [], stages: d.stages || [],
+      rows: d.rows || [], stages: d.stages || [], kpis: d.kpis || [], curs: ['SEK', 'EUR'].map((c) => { const on = (st.cur || 'SEK') === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#3A454B' : 'transparent', color: on ? '#FFFFFF' : '#A9B3B8', weight: on ? 600 : 400, pick: () => { if ((st.cur || 'SEK') !== c) this.bump({ cur: c }); } }; }),
       customOpen: st.customOpen,
       pk: this.picker((f, t) => this.bump({ from: f, to: t, range: 'custom', customOpen: false, dFrom: null, dTo: null })),
-      orbValue: d.fmt(d.val * e),
+      orbValue: d.fmt(d.val * e), orbSize: String(d.fmt(d.val)).length > 6 ? '36px' : '44px',
       swCls: st.rev % 2 ? 'sw-b' : 'sw-a',
       hoverOut: () => this.setState({ hover: -1 }),
       pickFrom: (ev) => { const v = +ev.target.value; this.bump((s) => ({ from: v, to: Math.max(s.to, v + 1) })); },
