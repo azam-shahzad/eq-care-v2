@@ -236,6 +236,16 @@ a{color:#C3CBCF}a:hover{color:#FFFFFF}
 </div>
 </sc-if>
 
+<sc-if value="{{sel.hasStats}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{stats}}" as="sx" hint-placeholder-count="4"><div class="rs" style="animation-delay: {{sx.delay}}; padding: 14px 16px; box-sizing: border-box; border-radius: 12px; background: rgba(28, 38, 44,0.5); border: 1px solid {{sx.border}}">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #A9B3B8">{{sx.label}}</div>
+<div style="margin-top: 8px; font-family: Manrope, Inter, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1; color: #FFFFFF; white-space: nowrap; font-variant-numeric: tabular-nums">{{sx.value}}</div>
+<div style="margin-top: 6px; font-size: 12px; color: {{sx.color}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sx.sub}}</div>
+</div></sc-for>
+</div>
+</sc-if>
+
 <sc-if value="{{sel.isLine4}}" hint-placeholder-val="{{ false }}">
 <div style="margin: auto 0; padding-bottom: 12px; zoom: {{ch.z}}; display: flex; gap: 4px">
 <div style="position: relative; width: 36px; height: 228px; font-size: 11px; white-space: nowrap; color: #A9B3B8"><sc-for list="{{ch.ylabels}}" as="yl" hint-placeholder-count="3"><span style="position: absolute; right: 0; top: {{yl.top}}px">{{yl.label}}</span></sc-for></div>
@@ -360,7 +370,7 @@ class Component extends DCLogic {
     const M = { labels: ML,
       rev: [0,0,0,0,0,0,0,0,0,96400,177300,165237], last: [0,0,0,0,0,0,0,0,0,0,0,0],
       eur: [0,0,0,0,0,0,0,0,0,0,0,45], washes: [0,0,0,0,0,0,0,0,0,68,126,116] };
-    if (st.range === '12w') return Object.assign({ weekly: true, tag: 'WEEKLY', short: '12 weeks', heading: 'over the last 12 weeks', unit: 'week' }, W, { util: W.labels.map(() => 0) });
+    if (st.range === '12w') return Object.assign({ weekly: true, partial: true, tag: 'WEEKLY', short: '12 weeks', heading: 'over the last 12 weeks', unit: 'week' }, W, { util: W.labels.map(() => 0) });
     const a = st.range === '6m' ? 6 : st.range === '1y' ? 0 : st.from, b = st.range === 'custom' ? st.to : 11;
     const out = { weekly: false, tag: 'MONTHLY', unit: 'month',
       short: st.range === '6m' ? '6 months' : st.range === '1y' ? '1 year' : ML[a] + ' – ' + ML[b],
@@ -497,8 +507,8 @@ class Component extends DCLogic {
       flareX: r1(xs[L] - 46.8), lastX: xL, capY: r1(CP[L][1]), pipeY: PP ? r1(PP[L][1]) : 0,
       gapLine: PP ? 'M' + xL + ',' + r1(PP[L][1] + 6) + ' V' + r1(CP[L][1] - 6) : '',
       capYs: CP.map((q) => q[1]), pipeYs: PP ? PP.map((q) => q[1]) : [],
-      zoneL: r1(X0 - step / 2), zoneW: r1(step * n), note: '← ' + P.unit,
-      ticks: P.labels.map((l, i) => ({ x: r1(xs[i]), label: l, color: i === L ? '#FFFFFF' : '#A9B3B8', weight: i === L ? 700 : 400 })),
+      zoneL: r1(X0 - step / 2), zoneW: r1(step * n), note: P.partial ? '' : '← ' + P.unit,
+      ticks: P.labels.map((l, i) => ({ x: r1(xs[i]), label: (i === L && P.partial) ? l + ' (so far)' : l, color: i === L ? '#FFFFFF' : '#A9B3B8', weight: i === L ? 700 : 400 })),
       drawCls: animCls ? 'q-redraw-' + animCls : 'q-draw', fadeCls: animCls ? 'q-refade-' + animCls : 'q-fadein' };
   }
   detail() {
@@ -508,7 +518,7 @@ class Component extends DCLogic {
     const P = this.period(), n = P.labels.length, last = n - 1;
     const sp = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     const pct = (a, b) => b ? Math.round((a - b) / b * 100) : null;
-    const lbl = (i) => (P.weekly ? 'Week ' + P.labels[i] : P.labels[i]);
+    const lbl = (i) => (P.weekly ? 'Week ' + P.labels[i] + (P.partial && i === P.labels.length - 1 ? ' (so far)' : '') : P.labels[i]);
     const K30 = { revT: 166331, revPrior: 176948, eurT: 45, washT: 117, washPrior: 112 };
     const revP = pct(K30.revT, K30.revPrior), washP = pct(K30.washT, K30.washPrior);
     const dTxt = (v) => v === null ? '— No prior data' : (v < 0 ? '↘ −' + Math.abs(v) : '↗ +' + v) + ' % vs prior 30d';
@@ -538,10 +548,17 @@ class Component extends DCLogic {
       const dc = cur[cur.length - 1] - cur[0];
       d = { tag: 'MONEY · ' + P.short.toUpperCase(), title: 'Revenue', heading: 'Revenue ' + P.heading, cardTitle: hasLast ? 'This year vs. last year' : 'Revenue in ' + (st.cur || 'SEK'),
         legend: hasLast ? [{ label: 'This year', color: '#6FD8EC' }, { label: 'Last year', color: '#F1F5F7' }] : [{ label: 'Revenue (' + (st.cur || 'SEK') + ')', color: '#6FD8EC' }], kind: 'line4', hasCur: true,
-        ch: this.chart4(P, eur ? cur : cur.map((v) => v / 1000), hasLast ? prev.map((v) => v / 1000) : null, { fixed: [0, eur ? top : top / 1000], suffix: eur ? ' €' : ' k' }),
+        ch: this.chart4(P, eur ? cur : cur.map((v) => v / 1000), hasLast ? prev.map((v) => v / 1000) : null, { fixed: [0, eur ? top : top / 1000], suffix: eur ? ' €' : 'k kr' }),
         val: eur ? K30.eurT : K30.revT, fmt: (v) => sp(v) + (eur ? ' €' : ''), orbSub: eur ? 'in EUR · last 30 days · no prior data' : 'kr · last 30 days · −6 % vs prior 30d',
-        insight: eur ? 'One EUR invoice: 45 € from QA-Euro Haulage GmbH (#1029). No prior data.' : 'Last 30 days: 166 331 kr, 6 % below the prior 30 days (176 948 kr). ' + (dc < 0 ? 'Down ' : 'Up ') + kk(Math.abs(dc)) + ' since ' + lbl(0) + '.',
-        insightColor: eur ? '#C3CBCF' : '#FFA8A8',
+        insight: eur ? 'One EUR invoice in the period: 45 € from QA-Euro Haulage GmbH (#1029).' : (P.weekly ? 'Revenue fell after week 46. Week 49 looks low because it has only 2 days so far.' : 'Down 6 % vs the prior 30 days.'),
+        stats: (() => { const full = P.partial ? cur.slice(0, -1) : cur; let bi = 0; full.forEach((v, i) => { if (v > full[bi]) bi = i; });
+          const avg = full.length ? full.reduce((a, b) => a + b, 0) / full.length : 0, un = P.weekly ? 'week' : 'month';
+          const T = [eur ? ['LAST 30 DAYS', sp(K30.eurT) + ' €', 'No prior data', '#A9B3B8'] : ['LAST 30 DAYS', sp(K30.revT) + ' kr', '↘ −6 % vs prior 30d', '#FFA8A8'],
+            ['BEST ' + un.toUpperCase(), sp(full[bi]) + u, lbl(bi), '#8FE6C3'],
+            ['AVERAGE PER ' + un.toUpperCase(), sp(Math.round(avg)) + u, full.length + ' full ' + un + 's', '#A9B3B8'],
+            P.partial ? ['THIS WEEK SO FAR', sp(cur[cur.length - 1]) + u, 'Mon–Tue · 2 of 7 days', '#F2C94C'] : ['LATEST ' + un.toUpperCase(), sp(cur[cur.length - 1]) + u, lbl(cur.length - 1), '#A9B3B8']];
+          return T.map((t, i) => ({ label: t[0], value: t[1], sub: t[2], color: t[3], border: i === 0 ? 'rgba(143, 230, 195,0.35)' : '#3A454B', delay: (0.12 + i * 0.05).toFixed(2) + 's' })); })(),
+        insightColor: '#C3CBCF',
         tipRows: (i) => hasLast ? [{ name: 'This year', value: sp(cur[i]) + u, color: '#6FD8EC', vcolor: '#6FD8EC' }, { name: 'Last year', value: sp(prev[i]) + u, color: '#F1F5F7', vcolor: '#FFFFFF' }, { name: 'Difference', value: (cur[i] - prev[i] >= 0 ? '+' : '−') + sp(Math.abs(cur[i] - prev[i])) + u, color: '#8FE6C3', vcolor: '#8FE6C3' }]
           : [{ name: 'Revenue', value: sp(cur[i]) + u, color: '#6FD8EC', vcolor: '#6FD8EC' }] };
     } else if (st.sel === 'washes') {
@@ -669,7 +686,7 @@ class Component extends DCLogic {
     const sel = { tag: d.tag, title: d.title, heading: d.heading, cardTitle: d.cardTitle, orbSub: d.orbSub, insight: d.insight, insightColor: d.insightColor,
       legend: (d.legend || []).map((l) => ({ ...l, w: l.label === 'Now' ? 10 : 14, h: l.label === 'Now' ? 10 : 4, glow: l.color })),
       live: !!d.live, hasCur: d.hasCur, periodChip: d.periodChip, aria: d.aria,
-      isChart: d.kind === 'line' || d.kind === 'bar', isLine4: d.kind === 'line4', isList: d.kind === 'list', isStage: d.kind === 'stage', isKpi: d.kind === 'kpi', isEmpty: d.kind === 'empty' };
+      isChart: d.kind === 'line' || d.kind === 'bar', isLine4: d.kind === 'line4', isList: d.kind === 'list', isStage: d.kind === 'stage', isKpi: d.kind === 'kpi', isEmpty: d.kind === 'empty', hasStats: !!(d.stats && d.stats.length) };
     const ch = d.ch || { grid: [], xl: [], lines: [], points: [], bars: [], area: '', zero: '', xs: [], ribbon: [], sparks: [], ends: [], flare: '', gapLine: '', zoneL: 0, zoneW: 0, unitL: '' };
     const zones = (ch.xs || []).map((_, i) => ({ enter: () => this.setState({ hover: i }) }));
     const hv = st.hover;
@@ -693,7 +710,7 @@ class Component extends DCLogic {
       fit: { s: st.fitS || 1, w: st.fitW || 1440, h: st.fitH || 900, lw: (st.fitW || 1440) / (st.fitS || 1), lh: (st.fitH || 900) / (st.fitS || 1), top: 0 },
       nodes, selCurve, selFwd, selRev, gauge, sel, ch, zones, tip, tip4, ranges, fromOpts, toOpts,
       zapCls: st.rev === 0 ? 'zap-0' : st.rev % 2 ? 'zap-b' : 'zap-a', ripCls: st.rev === 0 ? '' : st.rev % 2 ? 'rip-b' : 'rip-a',
-      rows: d.rows || [], stages: d.stages || [], kpis: d.kpis || [], em: d.em || { steps: [] }, curs: ['SEK', 'EUR'].map((c) => { const on = (st.cur || 'SEK') === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#3A454B' : 'transparent', color: on ? '#FFFFFF' : '#A9B3B8', weight: on ? 600 : 400, pick: () => { if ((st.cur || 'SEK') !== c) this.bump({ cur: c }); } }; }),
+      rows: d.rows || [], stages: d.stages || [], kpis: d.kpis || [], stats: d.stats || [], em: d.em || { steps: [] }, curs: ['SEK', 'EUR'].map((c) => { const on = (st.cur || 'SEK') === c; return { label: c, pressed: on ? 'true' : 'false', bg: on ? '#3A454B' : 'transparent', color: on ? '#FFFFFF' : '#A9B3B8', weight: on ? 600 : 400, pick: () => { if ((st.cur || 'SEK') !== c) this.bump({ cur: c }); } }; }),
       customOpen: st.customOpen,
       pk: this.picker((f, t) => this.bump({ from: f, to: t, range: 'custom', customOpen: false, dFrom: null, dTo: null })),
       orbValue: d.fmt(d.val * e), orbSize: String(d.fmt(d.val)).length > 6 ? '36px' : '44px',
