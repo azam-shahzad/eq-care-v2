@@ -821,31 +821,63 @@ function start(){scan();if(window.MutationObserver)new MutationObserver(mo).obse
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
-<style id="eqtb-focus">.eqtb .eqtb-tab:focus-visible,.eqtb .eqtb-brand:focus-visible,.eqtb .eqtb-chip:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(143,230,195,.55)}</style><style id="eqc-bookings">:root{--red:#FFA8A8}
+<style id="eqtb-focus">.eqtb .eqtb-tab:focus-visible,.eqtb .eqtb-brand:focus-visible,.eqtb .eqtb-chip:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(143,230,195,.55)}</style><style id="eqc-bookings2">:root{--red:#FFA8A8}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tg.bk{color:#A9B3B8;border-color:rgba(169,179,184,.45);background:rgba(169,179,184,.08)}
-.tg.ws{color:#F0834E;border-color:rgba(240,131,78,.55);background:rgba(240,131,78,.1)}
-.tg.lt{color:#C89BFF;border-color:rgba(200,155,255,.5);background:rgba(200,155,255,.1)}
 .tg.dn{color:#8FE6C3;border-color:rgba(143,230,195,.45);background:rgba(143,230,195,.08)}
-.gc h3 .cu{color:var(--mut);font-weight:400}
-.trw.al{box-shadow:inset 2px 0 0 #FFA8A8;background:rgba(255,168,168,.05)}
-.gc.al{border-color:rgba(255,168,168,.55);background:rgba(255,168,168,.05)}
-.o-lr.al{border-color:rgba(255,168,168,.55);background:linear-gradient(90deg,rgba(255,168,168,.07),rgba(36,45,50,.6) 45%)}
-.trw.is-late{box-shadow:inset 2px 0 0 #C89BFF;background:rgba(200,155,255,.05)}
-.gc.is-late{border-color:rgba(200,155,255,.55);background:rgba(200,155,255,.05)}
-#lateNote{border-color:rgba(200,155,255,.55);background:rgba(200,155,255,.08)}
-#lateNote .okc{background:rgba(200,155,255,.2);color:#C89BFF}#lateNote b,#lateNote small{color:#C89BFF}
-.o-lr.is-late{border-color:rgba(200,155,255,.55);background:linear-gradient(90deg,rgba(200,155,255,.08),rgba(36,45,50,.6) 45%)}
-</style><script id="eq-date">(function(){var W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function at(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d}
-var E={s:function(n){var d=at(n||0);return W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]},
- l:function(n){var d=at(n||0);return WL[d.getDay()]+', '+d.getDate()+' '+ML[d.getMonth()]},
- f:function(n){var d=at(n||0);return W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()},
- toSun:function(){var g=at(0).getDay();return g===0?0:7-g}};
-window.eqD=E;
-var F={'today-short':function(){return E.s(0)},'today-long':function(){return E.l(0)}};
-function fill(){var a=document.querySelectorAll('[data-eqdate]');for(var i=0;i<a.length;i++){var f=F[a[i].getAttribute('data-eqdate')];if(f){var t=f();if(a[i].textContent!==t)a[i].textContent=t}}}
-function start(){fill();if(window.MutationObserver)new MutationObserver(function(){fill()}).observe(document.body,{childList:true,subtree:true})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script><style id="eq-orbit-only">.ivt [data-iv="grid"],a.iconbtn[href="#grid"]{opacity:.35;cursor:not-allowed!important}.ivt [data-iv="grid"]:hover,a.iconbtn[href="#grid"]:hover{background:transparent!important}</style>
+.tg.cx{color:#8C979C;border-color:rgba(140,151,156,.4);background:transparent;text-decoration:line-through;text-decoration-color:rgba(140,151,156,.6)}
+.tg.ns{color:#FFA8A8;border-color:rgba(255,168,168,.5);background:rgba(255,168,168,.1)}
+.tg.drop{color:#8FB4FF;border-color:rgba(143,180,255,.45);background:rgba(143,180,255,.08);font-size:10.5px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.bk-f{display:flex;gap:10px;align-items:center;margin:0 0 12px}.bk-f .pill select{height:36px}
+.bk-th,.bk-r{display:grid;grid-template-columns:minmax(0,1.5fr) 92px minmax(0,1.1fr) 132px 74px 98px 14px;gap:12px;align-items:center}
+.bk-th{padding:0 14px 8px;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--faint)}.bk-th .r,.bk-r .r{text-align:right}
+.bk-r{padding:11px 14px}.bk-r .nm2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--hi)}
+.bk-r .nm2 small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-r .reg{max-width:94px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-r .ar{color:var(--mut)}
+.bk-r.al{border-color:rgba(255,168,168,.45)}
+.bk-rows{max-height:none}
+.bk-r .r b{color:var(--hi);font-weight:600}
+.db p.hint{font-size:12.5px;color:var(--mut);margin:0 0 4px}
+.bk-kv{border:1px solid var(--line);border-radius:12px;background:rgba(20,27,31,.45);padding:4px 14px}
+.bk-kv>div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13.5px}.bk-kv>div:last-child{border-bottom:0}
+.bk-kv span{color:var(--mut)}.bk-kv b{color:var(--hi);font-weight:600;text-align:right}.bk-kv .mu{color:var(--faint);font-weight:400}
+.bk-ov{position:fixed;inset:0;z-index:80;background:rgba(8,12,14,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center}.bk-ov[hidden]{display:none}
+.bk-m{position:relative;width:min(460px,calc(100vw - 32px));padding:24px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(40,50,56,.99),rgba(20,27,31,.99));box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.bk-m h3{margin:0;font:700 19px var(--display);color:var(--hi)}.bk-m .sub{margin:6px 0 0;color:var(--text);font-size:13.5px}.bk-m .why{margin:12px 0 0;color:var(--mut);font-size:13px;line-height:1.5}
+.bk-m .x{position:absolute;top:14px;right:14px}.bk-m .f{margin-top:14px}.bk-m .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.bk-m .err2{margin-top:14px;padding:10px 12px;border-radius:9px;border:1px solid rgba(255,168,168,.5);background:rgba(255,168,168,.08);color:#FFA8A8;font-size:13px;font-weight:600}
+.cta.dz{border-color:rgba(255,168,168,.6);background:rgba(255,168,168,.14);color:#fff}.gh.danger{color:#FFA8A8;border-color:rgba(255,168,168,.45)}
+.bk-steps{display:flex;gap:8px;list-style:none;margin:0 0 6px;padding:0}.bk-steps li{flex:1}
+.bk-steps button{width:100%;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(20,27,31,.4);color:var(--mut);font:600 13px var(--body);cursor:pointer}
+.bk-steps button:disabled{cursor:default;opacity:.7}.bk-steps i{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;border:1px solid var(--line);color:var(--mut)}
+.bk-steps li.on button{border-color:rgba(240,131,78,.6);color:#fff;background:rgba(240,131,78,.1)}.bk-steps li.on i{background:#F0834E;border-color:#F0834E;color:#0F1518}
+.bk-steps li.done button{color:var(--text)}.bk-steps li.done i{background:rgba(143,230,195,.16);border-color:rgba(143,230,195,.5);color:#8FE6C3}
+.bk-seg{display:inline-flex;gap:4px;padding:4px;border-radius:10px;border:1px solid var(--line);background:rgba(20,27,31,.5)}
+.bk-seg button{height:34px;padding:0 14px;border:0;border-radius:7px;background:transparent;color:var(--mut);font:600 13px var(--body);cursor:pointer}.bk-seg button.on{background:#3A454B;color:#fff}
+.plist{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:8px;background:rgba(20,27,31,.4)}
+.plist .pg{padding:8px 8px 4px;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.plist .pl{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border:1px solid transparent;border-radius:8px;background:none;color:var(--text);font:13px var(--body);text-align:left;cursor:pointer}
+.plist .pl:hover{background:rgba(255,255,255,.04)}.plist .pl.on{border-color:rgba(143,230,195,.55);background:rgba(143,230,195,.08);color:#fff}.plist .pl.new{color:#8FE6C3;font-weight:600}
+.svl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(20,27,31,.4);color:var(--text);font:13px var(--body);cursor:pointer;text-align:left}
+.sv b{color:var(--hi);font-size:14px}.sv span{color:var(--mut);font-size:12px}.sv.on{border-color:rgba(240,131,78,.65);background:rgba(240,131,78,.09);box-shadow:0 0 0 3px rgba(240,131,78,.12)}
+.sec small{font-weight:400;letter-spacing:0;text-transform:none;color:var(--faint);margin-left:6px}
+.adl{display:flex;flex-wrap:wrap;gap:8px}.ad{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:rgba(20,27,31,.4);color:var(--text);font:600 12.5px var(--body);cursor:pointer}
+.ad i{font-style:normal;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:11px}.ad span{color:var(--mut);font-weight:400}
+.ad.on{border-color:rgba(143,230,195,.6);background:rgba(143,230,195,.1);color:#fff}.ad.on i{background:#8FE6C3;border-color:#8FE6C3;color:#0F1518}
+.tgl{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:rgba(20,27,31,.4);cursor:pointer}
+.tgl input{margin-top:3px;width:16px;height:16px;accent-color:#F0834E}.tgl b{display:block;color:var(--hi);font-size:13.5px}.tgl small{color:var(--mut);font-size:12px}.tgl.sub{margin-left:28px}
+.tgl:has(input:disabled){opacity:.55;cursor:not-allowed}
+.df:has(.bk-pr){flex-direction:column;align-items:stretch;gap:12px}
+.bk-pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(20,27,31,.55)}
+.bk-pr .l span{display:block;color:var(--hi);font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-pr .l small{color:var(--mut);font-size:12px}
+.bk-pr .m{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mut);text-align:right}.bk-pr .m .dc{color:#8FE6C3}
+.bk-pr .t{text-align:right}.bk-pr .t small{display:block;font-size:10.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}.bk-pr .t b{font:700 20px var(--display);color:#fff}
+.bk-nav{display:flex;justify-content:flex-end;gap:10px}
+.payh{margin:8px 0 0!important}
+.prn{margin:-4px 2px 0;font-size:11.5px;color:var(--faint)}
+.bk-pr .t b{white-space:nowrap}
+#oCard .o-lrs.bk-rows{gap:6px}
+</style><style id="eq-orbit-only">.ivt [data-iv="grid"],a.iconbtn[href="#grid"]{opacity:.35;cursor:not-allowed!important}.ivt [data-iv="grid"]:hover,a.iconbtn[href="#grid"]:hover{background:transparent!important}</style>
 <script id="eq-orbit-only-js">(function(){
 var h=location.hash.slice(1);if(h===''||h==='grid'||h==='list'){if(/index\.html$|\/$/.test(location.pathname)){if(h)history.replaceState(null,'',location.pathname+location.search)}else history.replaceState(null,'',location.pathname+location.search+'#orbit')}
 function isGrid(t){return t&&t.closest&&t.closest('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]')}
@@ -855,13 +887,13 @@ function mark(){var a=document.querySelectorAll('.ivt [data-iv="grid"],a.iconbtn
 function start(){mark();if(window.MutationObserver)new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script></head><body><div id="app">
 <div class="wrap">
-  <header class="eqtb" role="banner"><div class="eqtb-l"><div class="eqtb-dd"><button type="button" class="eqtb-brand" data-eqmenu="co" aria-haspopup="menu" aria-expanded="false" aria-label="Company: Walkthrough AB. Change company"><span class="eqtb-logo" style="width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #FF9900; box-shadow: inset 0 1px 0 rgba(255, 255, 255,0.35), 0 4px 14px rgba(255, 153, 0,0.28)"><svg width="20" height="18" style="display: block" viewBox="0 0 64 58" fill="none" aria-hidden="true"><path d="M25.6 0C11.451 1.94296 0 14.0895 0 28.9C0 43.7105 11.451 55.857 25.6 57.8V50.1626C15.8215 48.4151 8.25255 40.5944 7.92294 32.6637H25.6V25.4051H7.92294C9.07048 16.509 16.029 9.51928 25.6 7.67408V0Z" fill="#0F1518"></path><path d="M32.8003 0C46.9276 1.94296 58.3612 14.0895 58.3612 28.9C58.3612 34.6922 56.7888 40.0079 53.8755 44.3459L63.2003 51.7512L58.6415 57.3479L49.3289 49.9304C44.8555 54.1951 39.1143 56.9324 32.8003 57.8V50.1626C43.1002 48.183 50.6332 39.5069 50.6332 28.9C50.6332 18.2932 43.1002 9.61704 32.8003 7.67408V0Z" fill="#0F1518"></path></svg></span><span class="eqtb-bt"><b>eQ Care</b><small><span data-eqco-label="">Walkthrough AB</span><svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></small></span></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Switch company</div><button type="button" role="menuitemradio" aria-checked="true" data-eqco="Walkthrough AB"><span>Walkthrough AB</span><small>✓</small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqco="Nordtvätt Demo AB"><span>Nordtvätt Demo AB</span><small></small></button></div></div><a class="eqtb-chip eqtb-wheel" id="aiBtn" href="#" title="All eQ products"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 3.5v6M12 14.5v6M3.5 12h6M14.5 12h6"></path></svg>Wheel</a><nav class="eqtb-crumb" aria-label="Breadcrumb"><a href="index.html">eQ Care</a><i aria-hidden="true">/</i><b id="crumbCur" aria-current="page">Bookings</b></nav></div><nav class="eqtb-nav" aria-label="Main"><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="overview" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Overview<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Overview</div><a role="menuitem" href="index.html"><span>Dashboard</span><small></small></a><a role="menuitem" href="console.html"><span>Console</span><small></small></a><a role="menuitem" href="myjobs.html"><span>My jobs</span><small></small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="management" aria-haspopup="menu" aria-expanded="false" data-on="1"><i class="eqtb-dot" aria-hidden="true"></i>Management<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Management</div><a role="menuitem" href="bookings.html" aria-current="page"><span>Bookings</span><small>1</small></a><a role="menuitem" href="customers.html"><span>Customers</span><small></small></a><a role="menuitem" href="#"><span>Services</span><small></small></a><a role="menuitem" href="#"><span>Invoices</span><small>2</small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="analytics" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Analytics<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Analytics</div><a role="menuitem" href="#"><span>Reports</span><small></small></a><a role="menuitem" href="#"><span>Audit log</span><small></small></a><a role="menuitem" href="#"><span>Email log</span><small></small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="workspace" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Workspace<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Workspace</div><a role="menuitem" href="#"><span>Settings</span><small></small></a></div></div></nav><div class="eqtb-r"><label class="eqtb-chip eqtb-search"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg><input class="eqtb-q" type="search" id="q" placeholder="Plate or customer" aria-label="Plate or customer"></label><button type="button" class="eqtb-chip eqtb-sq" data-soon="Preferences" aria-label="Preferences"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button><button type="button" class="eqtb-chip eqtb-sq" aria-label="Notifications, 5 unread" data-eqnp="bell" aria-haspopup="dialog" aria-expanded="false"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2.2 2.2 0 0 0 4 0"></path></svg><span class="eqtb-badge">5</span></button><button type="button" class="eqtb-chip eqtb-sq eqtb-av" aria-label="Account: Ada Admin" data-eqnp="acct" aria-haspopup="dialog" aria-expanded="false">AA</button></div></header>
+  <header class="eqtb" role="banner"><div class="eqtb-l"><div class="eqtb-dd"><button type="button" class="eqtb-brand" data-eqmenu="co" aria-haspopup="menu" aria-expanded="false" aria-label="Company: Walkthrough AB. Change company"><span class="eqtb-logo" style="width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #FF9900; box-shadow: inset 0 1px 0 rgba(255, 255, 255,0.35), 0 4px 14px rgba(255, 153, 0,0.28)"><svg width="20" height="18" style="display: block" viewBox="0 0 64 58" fill="none" aria-hidden="true"><path d="M25.6 0C11.451 1.94296 0 14.0895 0 28.9C0 43.7105 11.451 55.857 25.6 57.8V50.1626C15.8215 48.4151 8.25255 40.5944 7.92294 32.6637H25.6V25.4051H7.92294C9.07048 16.509 16.029 9.51928 25.6 7.67408V0Z" fill="#0F1518"></path><path d="M32.8003 0C46.9276 1.94296 58.3612 14.0895 58.3612 28.9C58.3612 34.6922 56.7888 40.0079 53.8755 44.3459L63.2003 51.7512L58.6415 57.3479L49.3289 49.9304C44.8555 54.1951 39.1143 56.9324 32.8003 57.8V50.1626C43.1002 48.183 50.6332 39.5069 50.6332 28.9C50.6332 18.2932 43.1002 9.61704 32.8003 7.67408V0Z" fill="#0F1518"></path></svg></span><span class="eqtb-bt"><b>eQ Care</b><small><span data-eqco-label="">Walkthrough AB</span><svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></small></span></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Switch company</div><button type="button" role="menuitemradio" aria-checked="true" data-eqco="Walkthrough AB"><span>Walkthrough AB</span><small>✓</small></button><button type="button" role="menuitemradio" aria-checked="false" data-eqco="Nordtvätt Demo AB"><span>Nordtvätt Demo AB</span><small></small></button></div></div><a class="eqtb-chip eqtb-wheel" id="aiBtn" href="#" title="All eQ products"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 3.5v6M12 14.5v6M3.5 12h6M14.5 12h6"></path></svg>Wheel</a><nav class="eqtb-crumb" aria-label="Breadcrumb"><a href="index.html">eQ Care</a><i aria-hidden="true">/</i><b id="crumbCur" aria-current="page">Bookings</b></nav></div><nav class="eqtb-nav" aria-label="Main"><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="overview" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Overview<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Overview</div><a role="menuitem" href="index.html"><span>Dashboard</span><small></small></a><a role="menuitem" href="console.html"><span>Console</span><small></small></a><a role="menuitem" href="myjobs.html"><span>My jobs</span><small></small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="management" aria-haspopup="menu" aria-expanded="false" data-on="1"><i class="eqtb-dot" aria-hidden="true"></i>Management<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Management</div><a role="menuitem" href="bookings.html" aria-current="page"><span>Bookings</span><small>1</small></a><a role="menuitem" href="customers.html"><span>Customers</span><small></small></a><a role="menuitem" href="#"><span>Services</span><small></small></a><a role="menuitem" href="#"><span>Invoices</span><small>2</small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="analytics" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Analytics<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Analytics</div><a role="menuitem" href="#"><span>Reports</span><small></small></a><a role="menuitem" href="#"><span>Audit log</span><small></small></a><a role="menuitem" href="#"><span>Email log</span><small></small></a></div></div><div class="eqtb-dd"><button type="button" class="eqtb-tab" data-eqmenu="workspace" aria-haspopup="menu" aria-expanded="false"><i class="eqtb-dot" aria-hidden="true"></i>Workspace<svg class="eqtb-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="eqtb-drop" role="menu" hidden=""><div class="eqtb-dh">Workspace</div><a role="menuitem" href="#"><span>Settings</span><small></small></a></div></div></nav><div class="eqtb-r"><label class="eqtb-chip eqtb-search"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg><input class="eqtb-q" type="search" id="q" placeholder="Customer or plate" aria-label="Customer or plate"></label><button type="button" class="eqtb-chip eqtb-sq" data-soon="Preferences" aria-label="Preferences"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button><button type="button" class="eqtb-chip eqtb-sq" aria-label="Notifications, 5 unread" data-eqnp="bell" aria-haspopup="dialog" aria-expanded="false"><svg class="eqtb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2.2 2.2 0 0 0 4 0"></path></svg><span class="eqtb-badge">5</span></button><button type="button" class="eqtb-chip eqtb-sq eqtb-av" aria-label="Account: Ada Admin" data-eqnp="acct" aria-haspopup="dialog" aria-expanded="false">AA</button></div></header>
 
   <section class="hd">
-    <div><h1>Bookings <span class="live">MAIN SITE · THIS WEEK</span></h1><p id="sub">Who is coming, for which wash, in which bay, and whether they have paid.</p></div>
+    <div><h1>Bookings <span class="live">MAIN SITE</span></h1><p id="sub">1 scheduled · 1 waiting · 2 completed today</p></div>
     <div class="tcol">
       <div class="upd"><span><i></i>Updated 08:42</span><div class="ivt" role="group" aria-label="View"><span data-iv="orbit" role="button" tabindex="0" title="Orbit view" aria-label="Orbit view"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="4.5" cy="9" r="2.6"></circle><path d="M7.1 9H13.6M6.8 7.8C9 6.6 10.6 4.9 12.6 4.1M6.8 10.2C9 11.4 10.6 13.1 12.6 13.9"></path><circle cx="14.6" cy="9" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="3.7" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13.8" cy="14.3" r="1.3" fill="currentColor" stroke="none"></circle></svg></span><span data-iv="grid" role="button" tabindex="0" title="Grid view" aria-label="Grid view" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span></div></div>
-      <div class="tools"><label class="pill"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Bay</span><select id="srcSel" aria-label="Filter by bay"><option value="">Both bays</option><option>Bay 1</option><option>Bay 2</option></select></label><button class="cta" type="button" data-open="new"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>New booking</button></div>
+      <div class="tools"><button class="cta" type="button" data-open="new"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>New drop-in</button></div>
     </div>
   </section>
 
@@ -872,12 +904,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="ph"><div><h2>Bookings</h2><p class="ps" id="lcSub"></p></div><div class="seg" role="group" aria-label="Layout"><button type="button" data-v="list" aria-pressed="false">List</button><button type="button" data-v="grid" aria-pressed="true" class="on">Grid</button></div></div>
     <div id="view"></div>
   </section>
-  <div class="foot"><span id="showing"></span><span>Every change is sent to the customer by SMS.</span></div>
+  <div class="foot"><span id="showing"></span><span>Every change is logged with your name and the time.</span></div>
 </div>
 
 <div class="dim" id="dim"></div>
 <div class="drw" id="drw" role="dialog" aria-modal="true" aria-labelledby="dTitle"></div>
 <div class="toast" id="toast" role="status"></div>
+<div id="bkConf" class="bk-ov" hidden></div>
 </div>
 
 <script>
@@ -965,7 +998,7 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h==='grid'||h==='list'||h===''){S.page='page';S.view=h||'grid';closeDrawer(true);render();return}
   if(h==='orbit'||h.startsWith('orbit-')){const r=h.slice(6);S.page='orbit';
-    if(!r||GROUP[r]){S.ok='sum';S.filter=r||'all'}else if(find(r.toUpperCase())){S.ok='leg';S.sel=r.toUpperCase()}
+    if(!r||GROUP[r]){S.ok='sum';S.filter=r||'all'}else if(find(r)){S.ok='leg';S.sel=r.toUpperCase()}
     closeDrawer(true);render();return}
   const mk=STATES[h];
   if(mk){S.drawer=h;render();openDrawer(mk(),h);return}
@@ -973,99 +1006,185 @@ function route(){
 }
 addEventListener('hashchange',route);
 
-/* eQ Care — Bookings, Main site, 2 bays */
+/* eQ Care — Bookings, content from the developed app (QA test data) */
 const L=[
- {reg:'1040',plate:'DEMO 301',cust:'Volvo Car Rental',ini:'VC',svc:'Basic wash',bay:'Bay 1',when:'Today 07:40',min:15,price:249,pay:'Paid',st:'Done'},
- {reg:'1041',plate:'DEMO 102',cust:'Nordic Fleet AB',ini:'NF',svc:'Premium wash',bay:'Bay 1',when:'Today 08:20',min:22,price:449,pay:'Invoice',st:'Washing'},
- {reg:'1042',plate:'DEMO 401',cust:'Anna Berg',ini:'AB',svc:'Basic wash',bay:'Bay 2',when:'Today 08:30',min:15,price:249,pay:'Pay on site',st:'Late',late:12},
- {reg:'1043',plate:'DEMO 201',cust:'Erik Lund',ini:'EL',svc:'Interior clean',bay:'Bay 2',when:'Today 09:10',min:30,price:399,pay:'Pay on site',st:'Booked'},
- {reg:'1044',plate:'ABC 123',cust:'Sara Holm',ini:'SH',svc:'Full detail',bay:'Bay 1',when:'Today 09:30',min:45,price:890,pay:'Paid',st:'Booked'},
- {reg:'1045',plate:'DEMO 801',cust:'Volvo Car Rental',ini:'VC',svc:'Basic wash',bay:'Bay 2',when:'Today 10:15',min:15,price:249,pay:'Invoice',st:'Booked'},
- {reg:'1046',plate:'XKL 482',cust:'Volvo Car Rental',ini:'VC',svc:'Premium wash',bay:'Bay 1',when:'Fri 27 Nov',min:22,price:1290,pay:'Unpaid',st:'Done'},
- {reg:'1047',plate:'KLM 774',cust:'Johan Ek',ini:'JE',svc:'Premium wash',bay:'Bay 2',when:'Tomorrow 11:00',min:22,price:449,pay:'Paid',st:'Booked'}];
-const TRT={'Unpaid':'red','Invoice':'grey','Pay on site':'gold','Paid':'mint'};
-const STT={'Booked':'bk','Washing':'ws','Late':'lt','Done':'dn'};
-const GROUP={all:()=>true,booked:d=>d.st==='Booked',late:d=>d.st==='Late',done:d=>d.st==='Done'};
-const CARDS=[['all','ALL','bookings this week','var(--text)'],['booked','BOOKED','not started yet','#A9B3B8'],['late','LATE','past their time','#C89BFF'],['done','DONE','washed this week','#8FE6C3']];
-let DRV='';
-$('#srcSel').addEventListener('change',e=>{DRV=e.target.value;render()});
-const flag=d=>d.st==='Late'||d.pay==='Unpaid';
-const leg=d=>`${esc(d.svc)}<span class="cu"> · ${esc(d.cust)}</span>`;
-const kr2=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' kr';
+ ['b01','Testfrakt Demo AB','Company','faktura@testfrakt.example.test','DEMO 102','Truck wash','','2026-11-26','13:00','13:30',1500,'Scheduled','Bay 1'],
+ ['b02','Testfrakt Demo AB','Company','faktura@testfrakt.example.test','DEMO 101','Trailer only','','2026-11-26','15:00','15:25',1125,'Scheduled','Bay 2'],
+ ['b03','Testfrakt Demo AB','Company','faktura@testfrakt.example.test','QA 004','Truck wash','','2026-11-24','07:00','07:30',1500,'No-show','Bay 1'],
+ ['b04','QA Pref Off','Direct pay','qa.prefoff@example.test','QA PREF','Trailer only','','2026-11-30','09:00','09:25',1125,'Scheduled','Bay 2'],
+ ['b05','QA Bolag Åäö AB','Company','qa.new@example.test','QA V1 ÅÄÖ','QA Rounding','','2026-11-27','12:00','12:25',109,'Scheduled','Bay 1'],
+ ['b06','QA Bolag Åäö AB','Company','qa.new@example.test','QA V1 ÅÄÖ','QA Privat tjänst','','2026-11-27','11:30','11:50',547,'Scheduled','Bay 2'],
+ ['b07','QA Bolag Åäö AB','Company','qa.new@example.test','QA V1 ÅÄÖ','Truck wash','','2026-11-27','09:00','09:30',1093,'Scheduled','Bay 1'],
+ ['b08','QA Bolag Åäö AB','Company','qa.new@example.test','QA V1 ÅÄÖ','Truck wash','Wax finish','2026-11-27','08:00','08:40',1228,'Scheduled','Bay 1'],
+ ['b09','QA-Rounding AB','Company','','QAR001','QA-Truck exterior','','2026-12-01','16:30','17:00',563,'Cancelled','Bay 1'],
+ ['b10','QA-Rounding AB','Company','','QAR001','QA-Truck exterior','','2026-12-01','16:00','16:30',563,'Cancelled','Bay 1'],
+ ['b11','QA-Rounding AB','Company','','QAR001','QA-Truck exterior','','2026-12-01','06:00','06:30',563,'Cancelled','Bay 2'],
+ ['b12','QA-Rounding AB','Company','','QAR001','QA-Truck exterior','','2026-11-30','12:00','12:30',563,'Cancelled','Bay 1'],
+ ['b13','QA-Private Access AB','Company','','QAK707','QA-Truck exterior','','2026-11-27','15:00','15:30',625,'Cancelled','Bay 2'],
+ ['b14','QA-Override Logistics AB','Company','','QAB222','QA-Truck exterior','','2026-12-01','15:00','15:30',563,'Scheduled','Bay 1'],
+ ['b15','QA-Nordic Freight AB','Company','','QAA111','QA-Truck exterior','','2026-12-01','15:00','15:30',563,'Scheduled','Bay 2'],
+ ['b16','QA-Nordic Freight AB','Company','','QAA111','QA-Truck exterior','','2026-12-01','17:30','18:00',563,'Scheduled','Bay 1'],
+ ['b17','QA-Nordic Freight AB','Company','','QAA111','QA-Truck exterior','','2026-12-02','08:00','08:30',563,'Completed','Bay 1',1],
+ ['b18','QA-Notify Test','Direct pay','umar.sultan+eqc@kad-agency.test','QAE555','QA-Truck exterior','','2026-12-02','08:30','09:00',625,'Completed','Bay 2'],
+ ['b19','QA-Nordic Freight AB','Company','','QAA111','QA-Truck exterior','','2026-12-02','09:00','09:30',563,'Scheduled','Bay 1',0,1]
+].map(a=>({id:a[0],cust:a[1],type:a[2],mail:a[3],plate:a[4],svc:a[5],add:a[6],date:a[7],t0:a[8],t1:a[9],total:a[10],st:a[11],bay:a[12],inv:!!a[13],drop:!!a[14],tech:'Nobody yet'}));
+const TOT={all:304,scheduled:37,completed:235,cancelled:27,noshow:5};
+const TODAY='2026-12-02';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dShort=d=>{const p=d.split('-');return +p[2]+' '+MON[+p[1]-1]+' '+p[0]};
+const mins=(a,b)=>{const f=t=>+t.slice(0,2)*60+ +t.slice(3);return f(b)-f(a)};
+const kr2=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' kr';
+const STT={'Scheduled':'bk','Completed':'dn','Cancelled':'cx','No-show':'ns'};
+const GROUP={all:()=>true,scheduled:d=>d.st==='Scheduled',completed:d=>d.st==='Completed',cancelled:d=>d.st==='Cancelled',noshow:d=>d.st==='No-show'};
+const CARDS=[['all','All','every booking','var(--text)'],['scheduled','Scheduled','not washed yet','#A9B3B8'],['completed','Completed','washed','#8FE6C3'],['cancelled','Cancelled','called off','#6B777D'],['noshow','No-show','never arrived','#FFA8A8']];
+const F={date:'all',payer:'all'};
+const dateOk=d=>F.date==='all'||(F.date==='today'&&d.date===TODAY)||(F.date==='upcoming'&&d.date>TODAY)||(F.date==='past'&&d.date<TODAY);
+const payOk=d=>F.payer==='all'||(F.payer==='company'&&d.type==='Company')||(F.payer==='direct'&&d.type==='Direct pay');
+const qOk=d=>!S.q||(d.cust+' '+d.plate+' '+d.svc+' '+d.add).toLowerCase().includes(S.q);
+const flag=d=>d.st==='No-show';
+const find=r=>L.find(d=>d.id===r);
+const stTag=d=>`<span class="tg ${STT[d.st]}">${d.st}</span>`;
+const whenH=d=>`${dShort(d.date)}<small>${d.t0}–${d.t1}${d.drop?' <span class="tg drop">Drop-in</span>':''}</small>`;
+const custH=d=>`${esc(d.cust)}<small>${d.type}${d.mail?' · '+esc(d.mail):''}</small>`;
+const svcH=d=>`${esc(d.svc)}${d.add?'<small>+ '+esc(d.add)+'</small>':''}`;
+function sorted(rows){return rows.slice().sort((a,b)=>(b.date+b.t0).localeCompare(a.date+a.t0))}
+function visRows(k){return sorted(L.filter(d=>GROUP[k](d)&&dateOk(d)&&payOk(d)&&qOk(d)))}
+function filtersH(){const o=(v,l,cur)=>`<option value="${v}"${cur===v?' selected':''}>${l}</option>`;
+  return `<div class="bk-f"><label class="pill"><span class="sr-only">Date</span><select data-fd aria-label="Date">${o('all','All dates',F.date)+o('today','Today',F.date)+o('upcoming','Upcoming',F.date)+o('past','Past',F.date)}</select></label><label class="pill"><span class="sr-only">Payer</span><select data-fp aria-label="Payer">${o('all','All payers',F.payer)+o('company','Company',F.payer)+o('direct','Direct pay',F.payer)}</select></label>${(F.date!=='all'||F.payer!=='all'||S.q)?'<button class="lnk" type="button" data-clear>Clear filters</button>':''}</div>`}
+function rowsH(rows){return rows.length?`<div class="bk-th"><span>CUSTOMER</span><span>PLATE</span><span>SERVICE</span><span>WHEN</span><span class="r">TOTAL</span><span>STATUS</span><span></span></div><div class="o-lrs bk-rows">${rows.map(d=>`<div class="o-lr bk-r${flag(d)?' al':''}" data-bk="${d.id}" role="button" tabindex="0" aria-label="Open booking ${d.plate}, ${d.cust}"><span class="nm2">${custH(d)}</span><span><span class="reg">${d.plate}</span></span><span class="nm2">${svcH(d)}</span><span class="nm2">${whenH(d)}</span><span class="r"><b>${kr2(d.total)}</b></span><span>${stTag(d)}</span><span class="ar" aria-hidden="true">→</span></div>`).join('')}</div>`
+  :`<div class="empty"><b>No bookings match</b><p>Nothing fits these filters.</p><button class="gh" type="button" data-clear>Clear filters</button></div>`}
 function render(){
   setIvt();setHash();
-  $('#stats').innerHTML=CARDS.map(([k,l,c,col])=>`<button type="button" class="glass st${S.filter===k?' on':''}" data-k="${k}" aria-pressed="${S.filter===k}"><span class="k"><i style="--c:${col}"></i>${l}</span><span class="v"><b>${L.filter(GROUP[k]).length}</b><span>${c}</span></span></button>`).join('');
-  const rows=L.filter(d=>GROUP[S.filter](d)&&(!DRV||d.bay===DRV)&&(!S.q||(d.reg+' '+d.plate+' '+d.cust+' '+d.svc+' '+d.bay+' '+d.pay+' '+d.st).toLowerCase().includes(S.q)));
-  const nl=L.filter(d=>d.st==='Late').length,nu=L.filter(d=>d.pay==='Unpaid').length;
-  $('#showing').textContent=(rows.length===L.length?`${L.length} bookings`:`Showing ${rows.length} of ${L.length} bookings`)+` · ${nl} late · ${nu} unpaid`;
-  const btn=d=>`<button type="button" class="${flag(d)?'cta':'gh'}" data-open="bk-${d.reg}" aria-label="Open booking ${d.reg}, ${d.plate}">Open</button>`;
-  const drv=d=>`<span class="drv"><span class="av" aria-hidden="true">${d.ini}</span>${esc(d.cust)}</span>`;
-  const tr=d=>`<span class="tg ${TRT[d.pay]}">${d.pay}</span>`,st=d=>`<span class="tg ${STT[d.st]}">${d.st}${d.late?' '+d.late+' min':''}</span>`;
-  let h;
-  if(!rows.length)h=`<div class="lst vw"><div class="empty" style="margin:14px 6px"><b>No bookings match</b><p>Nothing here for this filter or search.</p><button class="gh" type="button" data-clear>Show all bookings</button></div></div>`;
-  else if(S.view==='grid')h=`<div class="gcards vw">${rows.map(d=>`<article class="gc${flag(d)?' al':''}${d.st==='Late'?' is-late':''}"><div class="gt"><span class="reg">${d.plate}</span>${st(d)}</div><h3>${esc(d.svc)}</h3><dl><dt>CUSTOMER</dt><dd>${drv(d)}</dd><dt>WHEN</dt><dd>${d.when} · ${d.bay}</dd><dt>PAYMENT</dt><dd>${tr(d)}</dd></dl>${btn(d)}</article>`).join('')}</div>`;
-  else h=`<section class="lst vw" style="--cols:110px minmax(0,1fr) 190px 150px 70px 120px 130px 90px" aria-label="Bookings"><div class="th"><span>PLATE</span><span>SERVICE</span><span>CUSTOMER</span><span>WHEN</span><span>BAY</span><span>PAYMENT</span><span>STATE</span><span></span></div>${rows.map(d=>`<div class="trw${flag(d)?' al':''}${d.st==='Late'?' is-late':''}"><span><span class="reg">${d.plate}</span></span><span class="nm2">${esc(d.svc)}<small class="mut" style="display:block;font-size:12px;margin-top:2px">#${d.reg} · ${d.min} min · ${kr2(d.price)}</small></span>${drv(d)}<span class="mut">${d.when}</span><span class="mut">${d.bay}</span>${tr(d)}${st(d)}<span class="ac">${btn(d)}</span></div>`).join('')}</section>`;
-  $('#view').innerHTML=h;
-  const cs=CARDS.find(c=>c[0]===S.filter);$('#lcSub').textContent=S.filter==='all'?'Every booking at Main site, its customer, bay and payment.':`${cs[1].charAt(0)+cs[1].slice(1).toLowerCase()} · ${cs[2]}`;
+  const td=L.filter(d=>d.date===TODAY);
+  $('#sub').textContent='1 scheduled · 1 waiting · 2 completed today';
+  $('#stats').innerHTML=CARDS.slice(0,4).map(([k,l,c,col])=>`<button type="button" class="glass st${S.filter===k?' on':''}" data-k="${k}"><span class="k"><i style="--c:${col}"></i>${l.toUpperCase()}</span><span class="v"><b>${TOT[k]}</b><span>${c}</span></span></button>`).join('');
+  $('#view').innerHTML=filtersH()+rowsH(visRows(S.filter));
+  $('#lcSub').textContent='Newest first';
+  $('#showing').textContent=`Showing ${visRows(S.filter).length} of ${TOT[S.filter]} bookings`;
   if(S.page==='orbit')renderOrbit();
 }
-const find=r=>L.find(d=>d.reg===r);
-const SVC=['Basic wash','Premium wash','Interior clean','Full detail'];
-function newBooking(){return ()=>({tag:'<span class="gtag">New</span>',title:'New booking',sub:'Main site · picks a free bay for you',submit:'Book the wash',focus:'#f_name',
-  body:[{sec:'CUSTOMER'},
-    {row:[{id:'name',label:'Customer',req:1,val:'',err:'the customer’s name'},{id:'phone',label:'Phone',val:'',mode:'tel',hint:'For the reminder SMS.'}]},
-    {sec:'THE CAR'},
-    {row:[{id:'plate',label:'Plate',req:1,val:''},{id:'car',label:'Car',val:'',hint:'Make and model, if known.'}]},
-    {sec:'THE WASH'},
-    {row:[{id:'svc',label:'Service',req:1,type:'select',opts:SVC,val:'Basic wash'},{id:'bay',label:'Bay',req:1,type:'select',opts:['Any free bay','Bay 1','Bay 2'],val:'Any free bay'}]},
-    {row:[{id:'day',label:'Day',req:1,val:eqD.f(0)},{id:'time',label:'Time',req:1,val:'11:00'}]},
-    {html:note('ok','Bay 2 is free at 11:00','Basic wash takes 15 min. The next car in Bay 2 is at 11:30.')},
-    {sec:'PAYMENT'},
-    {id:'pay',label:'How the customer pays',type:'select',opts:['Pay on site','Invoice','Paid online'],val:'Pay on site'}],
-  onSubmit:v=>{const n=String(1048+L.length-8);L.push({reg:n,plate:v.plate.toUpperCase(),cust:v.name,ini:v.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(),svc:v.svc,bay:v.bay==='Any free bay'?'Bay 2':v.bay,when:'Today '+v.time,min:15,price:249,pay:v.pay==='Paid online'?'Paid':v.pay,st:'Booked'});
-    return `Booking #${n} · ${v.plate.toUpperCase()} · ${v.svc} at ${v.time} · confirmation SMS sent · logged ${now()}`}})}
-function openBk(r){const d=find(r);if(!d)return null;const tag=`<span class="gtag">#${d.reg}</span>`,sub=`${d.plate} · ${d.cust} · ${d.bay}`;
-  if(d.st==='Late')return {tag,title:'The car is late',sub,submit:'Save',focus:'#f_act',
-    body:[{html:note('out',`Booked for ${d.when.replace('Today ','')}, ${d.late} min late`,`${d.cust} has not arrived. Call first, then start, move or mark a no-show.`,'lateNote')},
-      {sec:'WHAT HAPPENS NOW'},{id:'act',label:'Action',req:1,type:'select',opts:['Start the wash now','Move to a later slot','Mark as no-show'],val:'Start the wash now'},
-      {row:[{id:'time',label:'New time',val:'11:30',hint:'Only for a later slot.'},{id:'bay',label:'Bay',type:'select',opts:['Bay 1','Bay 2'],val:d.bay}]},
-      {sec:'NOTE'},{id:'note',label:'What the customer said',type:'textarea',val:''}],
-    onSubmit:v=>{if(v.act==='Mark as no-show'){L.splice(L.indexOf(d),1);return `#${d.reg} ${d.plate} marked as no-show · ${d.bay} is free · logged ${now()}`}
-      if(v.act==='Move to a later slot'){d.when='Today '+v.time;d.st='Booked';d.late=0;d.bay=v.bay;return `#${d.reg} moved to ${v.time} in ${v.bay} · SMS sent · logged ${now()}`}
-      d.st='Washing';d.late=0;d.bay=v.bay;return `#${d.reg} ${d.plate} started in ${v.bay} · logged ${now()}`}};
-  if(d.st==='Done'&&d.pay==='Unpaid')return {tag,title:'Payment is overdue',sub,submit:'Send the reminder',focus:'#f_note',
-    body:[{html:note('out',`${kr2(d.price)} not paid`,`Washed ${d.when}. The invoice was due 28 Nov.`)},
-      {sec:'THE REMINDER'},{row:[{id:'to',label:'Send to',req:1,val:'billing@volvocarrental.se'},{id:'how',label:'How',type:'select',opts:['Email','SMS','Email and SMS'],val:'Email'}]},
-      {id:'note',label:'Message',type:'textarea',val:'A friendly reminder that invoice #'+d.reg+' is now overdue.'}],
-    onSubmit:v=>`Reminder for #${d.reg} sent to ${v.to} · logged ${now()}`};
-  if(d.st==='Done')return {tag,title:'Wash done',sub,focus:null,
-    body:[{html:note('ok',`${esc(d.svc)} finished · ${kr2(d.price)} paid`,`${d.when} in ${d.bay}. The receipt was emailed to ${esc(d.cust)}.`)}]};
-  if(d.st==='Washing')return {tag,title:'Wash in progress',sub,submit:'Finish the wash',focus:'#f_pay',
-    body:[{html:note('nt',`${esc(d.svc)} · started ${d.when.replace('Today ','')}`,`${d.min} min in ${d.bay}. Finishing frees the bay for the next car.`)},
-      {sec:'PAYMENT'},{row:[{id:'pay',label:'How the customer pays',type:'select',opts:['Invoice','Card on site','Swish'],val:d.pay==='Invoice'?'Invoice':'Card on site'},{id:'amt',label:'Amount',val:String(d.price),sfx:'kr',mode:'numeric'}]}],
-    onSubmit:v=>{d.st='Done';if(v.pay!=='Invoice')d.pay='Paid';return `#${d.reg} ${d.plate} finished · ${v.amt} kr · logged ${now()}`}};
-  return {tag,title:'Edit the booking',sub,submit:'Save the changes',focus:'#f_time',
-    body:[{sec:'THE WASH'},
-      {row:[{id:'svc',label:'Service',req:1,type:'select',opts:SVC,val:d.svc},{id:'bay',label:'Bay',req:1,type:'select',opts:['Bay 1','Bay 2'],val:d.bay}]},
-      {row:[{id:'day',label:'Day',req:1,val:d.when.startsWith('Today')?eqD.f(0):eqD.f(1)},{id:'time',label:'Time',req:1,val:(d.when.match(/\d\d:\d\d/)||[''])[0]}]},
-      {sec:'CUSTOMER'},
-      {row:[{id:'name',label:'Customer',req:1,val:d.cust},{id:'payx',label:'Payment',type:'select',opts:['Pay on site','Invoice','Paid'],val:d.pay}]},
-      {html:note('nt','The customer gets an SMS','Any change to the time or bay is sent to the customer straight away.')}],
-    onSubmit:v=>{d.svc=v.svc;d.bay=v.bay;d.pay=v.payx;d.when=(d.when.startsWith('Today')?'Today ':'Tomorrow ')+v.time;return `#${d.reg} updated · ${v.svc}, ${v.bay}, ${v.time} · SMS sent · logged ${now()}`}}}
-const STATES=new Proxy({},{get:(t,k)=>k==='new'?newBooking():typeof k==='string'&&k.startsWith('bk-')&&find(k.slice(3))?()=>openBk(k.slice(3)):undefined});
-/* orbit view: today's open bookings + stat-card summaries */
-const OI={bus:'M3 11l1.6-4.2A2 2 0 0 1 6.5 5.5h5a2 2 0 0 1 1.9 1.3L15 11v3.5H3zM3 11h12M5.5 14.5v1.5M12.5 14.5v1.5',all:'M3 4.5h12v11H3zM3 8h12M6.5 2.5v3M11.5 2.5v3',booked:'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM9 5v4l2.5 2',late:'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM9 5.5v4M9 12.2v.1',done:'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM6 9.2l2 2 4-4.4'};
-const OCOL={TODAY:'#8FE6C3',SUMMARY:'#6FD8EC'};
-const STAGE={'Booked':0,'Late':0,'Washing':1,'Done':2};
+/* ---- detail drawer + confirm ---- */
+let CONF=null;
+function kvH(rows){return `<div class="bk-kv">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`}
+function detailSpec(d){
+  const acts=d.st==='Scheduled'?`<button class="gh" type="button" data-act="cancel">Cancel booking</button><button class="gh" type="button" data-act="noshow">No-show</button><button class="cta" type="button" data-act="complete">Mark completed</button>`
+    :`<button class="gh danger" type="button" data-act="delete">Delete booking</button>`;
+  return {tag:'<span class="gtag">Booking</span>',title:esc(d.svc)+(d.add?' + '+esc(d.add):''),sub:`<span class="reg">${d.plate}</span> ${esc(d.cust)} ${stTag(d)}`,focus:null,
+    body:[{sec:'SCHEDULE'},{html:kvH([['Date',dShort(d.date)],['Time',`${d.t0}–${d.t1} · ${mins(d.t0,d.t1)} min`],['Site','Main site'],['Bay',d.bay],['Planned technician',d.tech]])},
+      {sec:'CUSTOMER'},{html:kvH([['Name',esc(d.cust)],['Type',d.type],['Contact',d.mail?esc(d.mail):'<span class="mu">Not added</span>']])},
+      {sec:'SERVICE'},{html:kvH([['Service',esc(d.svc)],...(d.add?[['Add-ons',esc(d.add)]]:[]),['Total',kr2(d.total)]])},
+      ...(d.st==='Scheduled'?[{html:note('nt','Mark completed does not log product usage','Use Wash done in the Console when the wash is finished at the bay.')}]:[]),
+      ...(d.inv?[{html:note('nt','This booking is on an invoice','It can no longer be deleted.')}]:[])],
+    onOpen:(dr)=>{dr.querySelector('.df').innerHTML=`<span></span>${acts}`;dr._bk=d.id}};
+}
+const CF={cancel:d=>({t:'Cancel this booking?',x:`${d.cust} · ${d.plate} · ${dShort(d.date)} ${d.t0}`,why:`${d.bay} becomes free at ${d.t0}. The customer is not charged.`,reason:true,ok:'Cancel booking',no:'Keep booking',danger:true}),
+  noshow:d=>({t:'Mark as no-show?',x:`${d.cust} · ${d.plate} · ${dShort(d.date)} ${d.t0}`,why:`Use this when the car never arrived. ${d.bay} becomes free for the next car.`,ok:'Mark as no-show',no:'Keep booking',danger:true}),
+  complete:d=>({t:'Mark as completed?',x:`${d.cust} · ${d.plate} · ${kr2(d.total)}`,why:'The booking becomes ready to invoice. Product usage is not logged here.',ok:'Mark completed',no:'Not yet'}),
+  delete:d=>({t:'Delete this booking?',x:`${d.cust} · ${d.plate} · ${dShort(d.date)} ${d.t0}`,why:'It is removed from lists and reports. This cannot be undone.',ok:'Delete booking',no:'Keep booking',danger:true})};
+function confirmOpen(kind,id){const d=find(id),c=CF[kind](d);CONF={kind,id};
+  const m=$('#bkConf');m.innerHTML=`<div class="bk-m" role="dialog" aria-modal="true" aria-labelledby="cfT"><button class="ib x" type="button" data-cf="no" aria-label="Close">${IC.x}</button><h3 id="cfT">${c.t}</h3><p class="sub">${esc(c.x)}</p><p class="why">${c.why}</p>${c.reason?'<div class="f"><label for="cfR">Reason <em>optional</em></label><input id="cfR" placeholder="For example: customer called to cancel"></div>':''}<div class="err2" id="cfE" hidden></div><div class="acts"><button class="gh" type="button" data-cf="no">${c.no}</button><button class="${c.danger?'cta dz':'cta'}" type="button" data-cf="ok">${c.ok}</button></div></div>`;
+  m.hidden=false;setTimeout(()=>m.querySelector('[data-cf="ok"]').focus(),30)}
+function confirmClose(){$('#bkConf').hidden=true;CONF=null}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a){confirmOpen(a.dataset.act,$('#drw')._bk);return}
+  const c=e.target.closest('[data-cf]');if(c){if(c.dataset.cf==='no'){confirmClose();return}
+    const d=find(CONF.id),k=CONF.kind;
+    if(k==='delete'&&d.inv){const er=$('#cfE');er.hidden=false;er.textContent='Cannot delete — this booking is on an invoice.';return}
+    if(k==='delete'){L.splice(L.indexOf(d),1);toast('Booking deleted · '+d.plate)}
+    else{d.st=k==='cancel'?'Cancelled':k==='noshow'?'No-show':'Completed';toast(k==='cancel'?'Booking cancelled · '+d.bay+' is free':k==='noshow'?'Marked as no-show · '+d.bay+' is free':'Marked completed · ready to invoice')}
+    confirmClose();closeDrawer();OG.key='';render();return}
+  const r=e.target.closest('[data-bk]');if(r){openDrawer(detailSpec(find(r.dataset.bk)),'bk-'+r.dataset.bk);return}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CONF){e.stopImmediatePropagation();confirmClose()}
+  const r=e.target.closest&&e.target.closest('[data-bk]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}},true);
+document.addEventListener('change',e=>{if(e.target.matches('[data-fd]')){F.date=e.target.value;render()}if(e.target.matches('[data-fp]')){F.payer=e.target.value;render()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-clear]')){F.date='all';F.payer='all'}},true);
+/* ---- New drop-in: 3 steps, price always visible ---- */
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const dLong=d=>WD[new Date(d+'T12:00').getDay()]+' '+dShort(d);
+const DAYS=()=>{const o=[];const b=new Date('2026-11-29T12:00');for(let i=0;i<21;i++){const x=new Date(b);x.setDate(b.getDate()+i);o.push(x.toISOString().slice(0,10))}return o};
+const TIMES=(()=>{const o=[];for(let m=5*60;m<23*60;m+=15)o.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));return o})();
+const SVCS=[['Truck wash',1200,30],['Trailer only',900,25],['QA-Truck exterior',450,30],['QA Rounding',87,25],['QA Privat tjänst',438,20]];
+const ADDS=[['Wax finish',250,10],['Interior clean',400,15],['QA Tillägg',50,5],['QA-Undercarriage',100,10],['QA-Extra wash time',0,0]];
+const COS=[['Testfrakt Demo AB',0,['DEMO 101','DEMO 102','DEMO 103']],['QA-Nordic Freight AB',10,['QAA111']],['QA-Override Logistics AB',0,['QAB222']],['QA-Rounding AB',0,['QAR001']],['QA Bolag Åäö AB',5,['QA V1 ÅÄÖ']]];
+const PLATES=[['DEMO 101','Testfrakt Demo AB','Truck'],['DEMO 101','QA Bolag Åäö AB','Truck'],['DEMO 102','Testfrakt Demo AB','Truck'],['DEMO 103','Testfrakt Demo AB','Other'],['DEMO 201','Exempelbuss Demo AB','Bus'],['DEMO 202','Exempelbuss Demo AB','Bus'],['QAA111','QA-Nordic Freight AB','Truck'],['QAB222','QA-Override Logistics AB','Truck']];
+const OWN=[['DEMO 901','Other'],['DEMO 902','Other'],['DEMO 903','Other'],['DEMO 904','Other'],['QA 001','Truck'],['QA 003','Truck']];
+const PAYH={'Company':'Billed to a company, with its own prices and discount.','Direct pay':'The customer pays directly. No company.','Own fleet':'A job on one of your own vehicles. Nobody is invoiced for it.'};
+let NB=null;
+function nbInit(){NB={step:0,payer:'Company',co:'',plate:'',newPlate:'',vtype:'Truck',pq:'',name:'',mail:'',phone:'',dplate:'',dvtype:'Truck',svc:0,adds:[],site:'Main site',bay:'Any free bay',tech:'Nobody yet',date:'2026-12-02',time:'11:00',drop:false,done:false,notify:false,err:''}}
+const disc=()=>NB.payer==='Company'&&NB.co?(COS.find(c=>c[0]===NB.co)||[0,0])[1]:0;
+function price(){const s=SVCS[NB.svc],a=NB.adds.map(i=>ADDS[i]);const base=s[1]+a.reduce((x,y)=>x+y[1],0),min=s[2]+a.reduce((x,y)=>x+y[2],0),dc=Math.round(base*disc()/100),vat=Math.round((base-dc)*0.25);return{base,min,dc,vat,total:base-dc+vat}}
+function sched(){const t=NB.time,h=+t.slice(0,2),dt=new Date(NB.date+'T12:00');
+  if(dt.getDay()===0)return 'Site is closed on the selected day.';
+  if(h<6||h>=22)return 'Outside opening hours (06:00–22:00).';
+  if(NB.date==='2026-12-01'&&t==='15:00')return 'No bays available at this time (2 bays already booked).';
+  return ''}
+function stepOk(){
+  if(NB.step===0){if(NB.payer==='Company')return NB.co&&(NB.plate||NB.newPlate)?'':'Choose the company and a vehicle.';
+    if(NB.payer==='Direct pay')return NB.name&&NB.mail&&NB.dplate?'':'Add the name, email and license plate.';
+    return NB.plate||NB.newPlate?'':'Choose a vehicle from your own fleet.'}
+  if(NB.step===2)return sched();return ''}
+const seg=(name,opts,cur)=>`<div class="bk-seg" role="group" aria-label="${name}">${opts.map(o=>`<button type="button" data-nb="${name}" data-v="${o}" aria-pressed="${o===cur}" class="${o===cur?'on':''}">${o}</button>`).join('')}</div>`;
+const inp=(k,label,req,type,ph,hint)=>`<div class="f${req&&NB._try&&!NB[k]?' bad':''}"><label for="nb_${k}">${label}${req?'<em>required</em>':''}</label><input id="nb_${k}" data-nbi="${k}" type="${type||'text'}" value="${esc(NB[k])}"${ph?` placeholder="${ph}"`:''} autocomplete="off">${hint?`<div class="hint">${hint}</div>`:''}<div class="err">Add the ${label.toLowerCase()}.</div></div>`;
+function plateList(){if(NB.payer==='Own fleet'){const q=NB.pq.trim().toUpperCase();const r=OWN.filter(p=>!q||p[0].includes(q));let h=`<div class="pg">Your own vehicles</div>`+r.map(p=>`<button type="button" class="pl${NB.plate===p[0]+'|Own fleet'?' on':''}" data-pl="${p[0]}|Own fleet"><span class="reg">${p[0]}</span>Ownerless · ${p[1]}</button>`).join('');if(q&&!OWN.some(p=>p[0]===q))h+=`<button type="button" class="pl new" data-newpl="${esc(q)}">+ Create new plate <span class="reg">${esc(q)}</span></button>`;return h}const co=NB.payer==='Company'?NB.co:'';const q=NB.pq.trim().toUpperCase();
+  const own=co?(COS.find(c=>c[0]===co)||[0,0,[]])[2]:[];const all=PLATES.filter(p=>!q||p[0].includes(q)||p[1].toUpperCase().includes(q));
+  const row=(p,c,t)=>`<button type="button" class="pl${NB.plate===p+'|'+c?' on':''}" data-pl="${p}|${c}"><span class="reg">${p}</span>${esc(c)}${t?' · '+t:''}</button>`;
+  let h='';if(own.length&&NB.payer==='Company')h+=`<div class="pg">Default fleet · ${esc(co)}</div>`+own.filter(p=>!q||p.includes(q)).map(p=>row(p,co,'')).join('');
+  h+=`<div class="pg">All tenant plates</div>`+all.map(p=>row(p[0],p[1],p[2])).join('');
+  if(q&&!PLATES.some(p=>p[0]===q))h+=`<button type="button" class="pl new" data-newpl="${esc(q)}">+ Create new plate <span class="reg">${esc(q)}</span></button>`;
+  return h}
+function nbStep(){const s=NB.step;let h='';
+  if(s===0){h+=`<div class="sec">PAYER</div>${seg('payer',['Company','Direct pay','Own fleet'],NB.payer)}<p class="hint payh">${PAYH[NB.payer]}</p>`;
+    if(NB.payer==='Company')h+=`<div class="sec">CUSTOMER</div><div class="f"><label for="nb_co">Company<em>required</em></label><select id="nb_co" data-nbs="co"><option value="">Select a company</option>${COS.map(c=>`<option${NB.co===c[0]?' selected':''} value="${esc(c[0])}">${esc(c[0])}${c[1]?' · '+c[1]+'% off':''}</option>`).join('')}</select></div>`;
+    if(NB.payer==='Direct pay')h+=`<div class="sec">DIRECT-PAY CUSTOMER</div><div class="fg">${inp('name','Customer name',1,'text','Jane Doe or ACME AB')}${inp('mail','Email',1,'email','jane@example.com')}${inp('phone','Phone',0,'tel','+46 70 123 45 67','Optional. For the reminder SMS.')}${inp('dplate','License plate',1,'text','ABC123')}<div class="f"><label>Vehicle type<em>required</em></label>${seg('dvtype',['Truck','Bus','Other'],NB.dvtype)}</div></div>`;
+    else h+=`<div class="sec">VEHICLE</div><p class="hint">${NB.payer==='Own fleet'?'Pick one of your own vehicles, or type a new plate.':'The plate is billed to this customer. It does not have to be owned by them — rental plates work too.'}</p><div class="f"><label for="nb_pq" class="sr-only">Search plates</label><input id="nb_pq" data-nbi="pq" value="${esc(NB.pq)}" placeholder="Search plates or type a new one…" autocomplete="off"></div><div class="plist" id="plist">${plateList()}</div>${NB.newPlate?`<div class="f"><label>Vehicle type for ${esc(NB.newPlate)}</label>${seg('vtype',['Truck','Bus','Other'],NB.vtype)}</div>`:''}`}
+  if(s===1){h+=`<div class="sec">SERVICE</div><div class="svl">${SVCS.map((v,i)=>`<button type="button" class="sv${NB.svc===i?' on':''}" data-sv="${i}" aria-pressed="${NB.svc===i}"><b>${v[0]}</b><span>${kr2(v[1])} · ${v[2]} min</span></button>`).join('')}</div>
+    <div class="sec">ADD-ONS <small>optional</small></div><div class="adl">${ADDS.map((v,i)=>{const on=NB.adds.includes(i);return `<button type="button" class="ad${on?' on':''}" data-ad="${i}" aria-pressed="${on}"><i aria-hidden="true">${on?'✓':'+'}</i>${v[0]}<span>${kr2(v[1])}${v[2]?' · +'+v[2]+' min':''}</span></button>`}).join('')}</div>`}
+  if(s===2){const er=sched();h+=`<div class="sec">SCHEDULE</div><div class="fg"><div class="f"><label for="nb_site">Site</label><select id="nb_site" data-nbs="site"><option>Main site</option></select></div><div class="f"><label for="nb_bay">Bay</label><select id="nb_bay" data-nbs="bay">${['Any free bay','Bay 1','Bay 2'].map(o=>`<option${NB.bay===o?' selected':''}>${o}</option>`).join('')}</select><div class="hint">Any free bay takes the first one that fits.</div></div>
+    <div class="f"><label for="nb_tech">Planned technician</label><select id="nb_tech" data-nbs="tech">${['Nobody yet','Ali Karimi','Sara Lind'].map(o=>`<option${NB.tech===o?' selected':''}>${o}</option>`).join('')}</select></div><div class="f"></div>
+    <div class="f${er?' bad':''}"><label for="nb_date">Date<em>required</em></label><select id="nb_date" data-nbs="date">${DAYS().map(d=>`<option value="${d}"${NB.date===d?' selected':''}>${dLong(d)}</option>`).join('')}</select></div><div class="f${er?' bad':''}"><label for="nb_time">Start time<em>required</em></label><select id="nb_time" data-nbs="time">${TIMES.map(t=>`<option${NB.time===t?' selected':''}>${t}</option>`).join('')}</select><div class="hint">24-hour, on the site's clock (Europe/Stockholm)</div></div></div>
+    ${er?`<div role="alert">${note('out',er,er.startsWith('No bays')?'Pick another time. 15:30 is free in Bay 1.':er.startsWith('Site is closed')?'Pick another day.':'Pick a time between 06:00 and 22:00.')}</div>`:note('ok',(NB.bay==='Any free bay'?'Bay 1':NB.bay)+' is free at '+NB.time,dLong(NB.date)+' · Main site')}
+    <div class="sec">OPTIONS</div>
+    <label class="tgl"><input type="checkbox" data-nbc="drop"${NB.drop?' checked':''}${NB.done?' disabled':''}><span><b>Drop-in</b><small>${NB.done?'Not with Mark as already completed.':'Mark unscheduled walk-ins so reports can separate them.'}</small></span></label>
+    <label class="tgl"><input type="checkbox" data-nbc="done"${NB.done?' checked':''}${NB.drop?' disabled':''}><span><b>Mark as already completed</b><small>${NB.drop?'Not with Drop-in.':'Log a wash that already happened. It is created as Completed and ready to invoice.'}</small></span></label>
+    ${NB.done?`<label class="tgl sub"><input type="checkbox" data-nbc="notify"${NB.notify?' checked':''}><span><b>Notify customer</b><small>Off by default.</small></span></label>`:''}`}
+  return h}
+function nbPrice(){const p=price();if(NB.payer==='Own fleet')return `<div class="bk-pr"><div class="l"><span>Own fleet${NB.plate||NB.newPlate?' · '+esc((NB.plate||'').split('|')[0]||NB.newPlate):''}</span><small>${SVCS[NB.svc][0]}${NB.adds.length?' + '+NB.adds.length+' add-on'+(NB.adds.length>1?'s':''):''} · ${p.min} min</small></div><div class="m"><span>Your own vehicle</span><span>No invoice is created</span></div><div class="t"><small>Invoice</small><b>Not invoiced</b></div></div>`;return `<div class="bk-pr" title="An estimate. The booking's price is set when it is saved, with the customer's own prices."><div class="l"><span>${NB.payer==='Direct pay'?esc(NB.name||'Direct pay'):esc(NB.co||NB.payer)}${NB.plate||NB.newPlate||NB.dplate?' · '+esc((NB.plate||'').split('|')[0]||NB.newPlate||NB.dplate):''}</span><small>${SVCS[NB.svc][0]}${NB.adds.length?' + '+NB.adds.length+' add-on'+(NB.adds.length>1?'s':''):''} · ${p.min} min</small></div>
+  <div class="m"><span>Base + add-ons ${kr2(p.base)}</span>${p.dc?`<span class="dc">Discount ${disc()}% −${kr2(p.dc)}</span>`:''}<span>VAT 25% ${kr2(p.vat)}</span></div><div class="t"><small>Estimate</small><b>${kr2(p.total)}</b></div></div><p class="prn">An estimate. The booking's price is set when it is saved, with the customer's own prices.</p>`}
+function nbRender(){const d=$('#drw');const steps=['Who','What','When'];
+  d.querySelector('.db').innerHTML=`<ol class="bk-steps">${steps.map((t,i)=>`<li class="${i===NB.step?'on':i<NB.step?'done':''}"><button type="button" data-step="${i}"${i>NB.step?' disabled':''}><i>${i<NB.step?'✓':i+1}</i>${t}</button></li>`).join('')}</ol>${NB.err?`<div role="alert">${note('out',NB.err,'Fill in the marked fields to continue.')}</div>`:''}${nbStep()}`;
+  d.querySelector('.df').innerHTML=nbPrice()+`<div class="bk-nav">${NB.step?'<button class="gh" type="button" data-nbnav="back">Back</button>':'<button class="gh" type="button" data-x="close">Cancel</button>'}<button class="cta" type="button" data-nbnav="next">${NB.step<2?'Next: '+steps[NB.step+1]+' →':'Create booking'}</button></div>`}
+function newSpec(){nbInit();return {tag:'<span class="gtag new">New</span>',title:'New booking',sub:'Schedule a wash and choose who pays for it.',body:[],focus:null,onOpen:(d)=>{d.classList.add('wide');nbRender()}}}
+document.addEventListener('click',e=>{if(!NB||!$('#app').classList.contains('open')||!$('#drw').querySelector('.bk-steps'))return;const t=e.target;
+  const sg=t.closest('[data-nb]');if(sg){NB[sg.dataset.nb]=sg.dataset.v;if(sg.dataset.nb==='payer'){NB.plate='';NB.newPlate=''}NB.err='';nbRender();return}
+  const pl=t.closest('[data-pl]');if(pl){NB.plate=pl.dataset.pl;NB.newPlate='';NB.err='';nbRender();return}
+  const np=t.closest('[data-newpl]');if(np){NB.newPlate=np.dataset.newpl;NB.plate='';nbRender();return}
+  const sv=t.closest('[data-sv]');if(sv){NB.svc=+sv.dataset.sv;nbRender();return}
+  const ad=t.closest('[data-ad]');if(ad){const i=+ad.dataset.ad;NB.adds=NB.adds.includes(i)?NB.adds.filter(x=>x!==i):NB.adds.concat(i);nbRender();return}
+  const st=t.closest('[data-step]');if(st){NB.step=+st.dataset.step;NB.err='';nbRender();return}
+  const nv=t.closest('[data-nbnav]');if(nv){if(nv.dataset.nbnav==='back'){NB.step--;NB.err='';nbRender();return}
+    const m=stepOk();if(m){NB.err=m;NB._try=1;nbRender();return}NB.err='';NB._try=0;
+    if(NB.step<2){NB.step++;nbRender();return}
+    const p=price(),cust=NB.payer==='Direct pay'?NB.name:NB.payer==='Own fleet'?'Own fleet':NB.co,plate=NB.payer==='Direct pay'?NB.dplate.toUpperCase():(NB.plate.split('|')[0]||NB.newPlate);
+    const end=(()=>{const m=+NB.time.slice(0,2)*60+ +NB.time.slice(3)+p.min;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')})();
+    L.push({id:'n'+Date.now(),cust,type:NB.payer==='Direct pay'?'Direct pay':'Company',mail:NB.mail,plate,svc:SVCS[NB.svc][0],add:NB.adds.map(i=>ADDS[i][0]).join(', '),date:NB.date,t0:NB.time,t1:end,total:p.total,st:NB.done?'Completed':'Scheduled',bay:NB.bay==='Any free bay'?'Bay 1':NB.bay,drop:NB.drop,tech:NB.tech});
+    TOT.all++;TOT[NB.done?'completed':'scheduled']++;NB=null;closeDrawer();OG.key='';render();toast('Booking created');return}});
+document.addEventListener('input',e=>{if(!NB)return;const k=e.target.dataset.nbi;if(!k)return;NB[k]=e.target.value;
+  if(k==='pq'){$('#plist').innerHTML=plateList();return}
+  if(k==='date'||k==='time'){nbRender();const el=$('#nb_'+k);el&&el.focus();return}
+  const f=e.target.closest('.f');f&&f.classList.remove('bad')});
+document.addEventListener('change',e=>{if(!NB)return;const k=e.target.dataset.nbs,c=e.target.dataset.nbc;
+  if(k){NB[k]=e.target.value;if(k==='co'){NB.plate='';NB.err=''}nbRender();const el=$('#nb_'+k);el&&el.focus();return}
+  if(c){NB[c]=e.target.checked;if(c==='done'&&!NB.done)NB.notify=false;nbRender()}});
+const STATES=new Proxy({},{get:(t,k)=>k==='new'?newSpec:typeof k==='string'&&k.startsWith('bk-')&&find(k.slice(3))?()=>detailSpec(find(k.slice(3))):undefined});
+/* ---- orbit: today's bookings + status summary ---- */
+const OI={bus:'M3 11l1.6-4.2A2 2 0 0 1 6.5 5.5h5a2 2 0 0 1 1.9 1.3L15 11v3.5H3zM3 11h12M5.5 14.5v1.5M12.5 14.5v1.5',all:'M3 4.5h12v11H3zM3 8h12M6.5 2.5v3M11.5 2.5v3',scheduled:'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM9 5v4l2.5 2',completed:'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM6 9.2l2 2 4-4.4',cancelled:'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM6.5 6.5l5 5M11.5 6.5l-5 5',noshow:'M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM9 5.5v4M9 12.2v.1'};
+const OCOL={TODAY:'#8FE6C3',STATUS:'#6FD8EC'};
 let OG={key:'',sel:'',rev:0,nodes:[]};
-const oMatch=d=>(!DRV||d.bay===DRV)&&(!S.q||(d.reg+' '+d.plate+' '+d.cust+' '+d.svc).toLowerCase().includes(S.q));
-const oToday=()=>L.filter(d=>d.when.startsWith('Today')&&d.st!=='Done');
-function oKey(){if(S.ok==='leg'&&oToday().some(d=>d.reg===S.sel))return 'leg:'+S.sel;return S.filter}
+const oMatch=d=>dateOk(d)&&payOk(d)&&qOk(d);
+const oToday=()=>L.filter(d=>d.date===TODAY).sort((a,b)=>a.t0.localeCompare(b.t0));
+function oKey(){if(S.ok==='leg'&&find(S.sel))return 'leg:'+S.sel;return S.filter}
 function oPick(k){if(k.startsWith('leg:')){S.ok='leg';S.sel=k.slice(4)}else{S.ok='sum';S.filter=k}render()}
-function oNodes(){
-  const ns=oToday().map(d=>({k:'leg:'+d.reg,grp:'TODAY',tag:`${d.bay.toUpperCase()} · ${d.when.replace('Today ','')}`,title:d.plate,mini:d.st==='Late'?'Late':d.st==='Washing'?'Now':d.when.replace('Today ',''),bad:flag(d),icon:OI.bus,dim:!oMatch(d),label:`${d.plate}, ${d.svc}, ${d.when}, ${d.st}`}));
-  CARDS.forEach(([k,l,c])=>{const n=L.filter(GROUP[k]).length;ns.push({k,grp:'SUMMARY',tag:'SUMMARY',title:k==='all'?'All bookings':l.charAt(0)+l.slice(1).toLowerCase(),mini:String(n),icon:OI[k],label:`${l.toLowerCase()}: ${n} ${c}`})});
-  return ns}
+function oNodes(){const ns=oToday().map(d=>({k:'leg:'+d.id,grp:'TODAY',tag:'TODAY · '+d.t0,title:d.plate,mini:d.st==='Completed'?'Done':d.st,bad:flag(d),icon:OI.bus,dim:!oMatch(d),label:`${d.plate}, ${d.cust}, ${d.t0}, ${d.st}`}));
+  CARDS.forEach(([k,l])=>ns.push({k,grp:'STATUS',tag:'STATUS',title:k==='all'?'All bookings':l,mini:String(TOT[k]),icon:OI[k],bad:k==='noshow',label:`${l}: ${TOT[k]}`}));return ns}
+document.addEventListener('submit',e=>{if(NB){e.preventDefault();e.stopImmediatePropagation()}},true);
 function oGeo(){const v=$('#orbitV'),T=v.offsetTop,zh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zh'))||innerHeight;
   const H=Math.max(600,Math.floor(zh-T-24));v.style.height=H+'px';return{T,H,cx:-150,cy:Math.round(T+H/2)}}
 const f1=v=>v.toFixed(1);
@@ -1098,41 +1217,30 @@ function oBuild(ns,G){
   <div class="o-orb" style="left:${cx-330}px;top:${cy-330}px"><i class="o-grid"></i><i class="o-radar"></i></div>
   <div class="o-wave" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-wave w2" style="left:${cx-330}px;top:${cy-330}px"></div><div class="o-rip" id="oRip" style="left:${cx-330}px;top:${cy-330}px"></div>
   <div class="o-read" id="oRead" role="status" aria-live="polite" style="top:${cy-102}px"></div>
-  <nav aria-label="Bookings and summary">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button type="button" class="o-node fly" data-onode="${n.k}" aria-label="${n.label}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+12)}px;top:${Math.round(n.py-25)}px;animation-delay:${(0.3+i*0.08).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${n.title}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
+  <nav aria-label="Bookings and status">${OG.nodes.map((n,i)=>`<span class="o-dot" data-od="${i}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px)}px;top:${Math.round(n.py)}px"></span><button type="button" class="o-node fly" data-onode="${n.k}" aria-label="${n.label}" style="--gc:${OCOL[n.grp]};left:${Math.round(n.px+12)}px;top:${Math.round(n.py-25)}px;animation-delay:${(0.3+i*0.08).toFixed(2)}s"><span class="ch"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></span><span class="tx"><span class="tg">${n.tag}</span><span class="tt">${n.title}</span></span><span class="mn">${n.mini}</span></button>`).join('')}</nav>`;
   st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
   OG.sel='';
 }
 function oReadout(k){
-  if(k.startsWith('leg:')){const d=find(k.slice(4));return{tg:`${d.bay.toUpperCase()} · ${d.st.toUpperCase()}`,tt:d.plate,vl:d.when.replace('Today ',''),sb:`${d.svc} · ${d.min} min`,pct:(STAGE[d.st]+.5)/3}}
-  const c=CARDS.find(x=>x[0]===k),n=L.filter(GROUP[k]).length;
-  return{tg:'BOOKINGS · '+c[1],tt:k==='all'?'All bookings':c[1].charAt(0)+c[1].slice(1).toLowerCase(),vl:n,sb:k==='all'?`${L.filter(d=>d.st==='Late').length} late · ${L.filter(d=>d.pay==='Unpaid').length} unpaid`:c[2],pct:L.length?n/L.length:0}}
+  if(k.startsWith('leg:')){const d=find(k.slice(4));return{tg:'TODAY · '+d.st.toUpperCase(),tt:d.plate,vl:d.t0,sb:d.svc+' · '+kr2(d.total),pct:d.st==='Completed'?1:0.35}}
+  const c=CARDS.find(x=>x[0]===k);return{tg:'BOOKINGS · '+c[1].toUpperCase(),tt:k==='all'?'All bookings':c[1],vl:TOT[k],sb:k==='all'?'1 scheduled · 1 waiting · 2 completed today':c[2],pct:TOT[k]/TOT.all}}
 const oRs=(i,html,tag='div',cls='')=>`<${tag} class="o-rs ${cls}" style="--d:${(i*0.05).toFixed(2)}s">${html}</${tag}>`;
-const oBtn=d=>`<button type="button" class="${flag(d)?'cta':'gh'}" data-open="bk-${d.reg}" aria-label="Open booking ${d.reg}">Open <span aria-hidden="true">→</span></button>`;
-const oTr=d=>`<span class="tg ${TRT[d.pay]}">${d.pay}</span>`,oSt=d=>`<span class="tg ${STT[d.st]}">${d.st}${d.late?' '+d.late+' min':''}</span>`;
 function oLegCard(d){
-  const s=STAGE[d.st],P=[0,50,100];
-  const stops=[['BOOKED',d.when.replace('Today ','')],['IN THE BAY',d.bay],['DONE',d.st==='Done'?'Washed':'—']];
-  const road=`<div class="o-road"><div class="ln"><i style="width:${P[s]}%"></i></div>${stops.map(([k,v],i)=>`<div class="o-st${i<s?' done':i===s?' here':''}" style="left:${P[i]}%"><span class="nd"></span><b>${esc(v)}</b><small>${k}</small></div>`).join('')}</div>`;
-  const tiles=`<div class="tiles"><div class="tile"><small>Service</small><b>${esc(d.svc)}</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div><div class="tile"><small>Length</small><b>${d.min} min</b><i style="--g:var(--gm);width:${Math.round(d.min/45*100)}%"></i></div><div class="tile"><small>Price</small><b>${kr2(d.price)}</b><i style="--g:${d.pay==='Unpaid'?'var(--gr)':'var(--gm)'};width:${d.pay==='Paid'?100:45}%"></i></div></div>`;
-  const notes=[];
-  if(d.st==='Late')notes.push(note('out',`${d.late} min late`,`Call ${esc(d.cust)} before you free ${d.bay} as a no-show.`,'lateNote'));
-  if(d.pay==='Pay on site')notes.push(note('nt','Pays on site','Take card or Swish when the wash is done.'));
-  return `<div class="o-ch"><div style="min-width:0">${oRs(0,`#${d.reg} · ${d.bay.toUpperCase()}`,'div','o-k')}${oRs(1,esc(d.svc),'h2')}
-    ${oRs(2,`<span class="reg">${d.plate}</span><span class="av" aria-hidden="true">${d.ini}</span>${esc(d.cust)} · ${d.when}${oSt(d)}`,'div','ml')}</div>
-    ${oRs(2,`<small>PAYMENT</small><p>${d.pay}</p><p>${kr2(d.price)}</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,`<div class="sec">THE BOOKING</div>${road}`)}</div>
-   ${notes.length?`<div class="o-sec">${oRs(4,`<div class="sec">${d.st==='Late'?'LATE':'PAYMENT'}</div><div class="o-notes">${notes.join('')}</div>`)}</div>`:''}
-   <div class="o-sec">${oRs(5,tiles)}</div>
-   ${oRs(6,`<span>Every change is sent to the customer by SMS.</span>${oBtn(d)}`,'div','o-ft')}`}
+  const s=d.st==='Completed'?2:d.st==='Scheduled'?0:-1,P=[0,50,100];
+  const stops=[['BOOKED',d.t0],['IN THE BAY',d.bay],['DONE',d.st==='Completed'?d.t1:'—']];
+  const road=s<0?'':`<div class="o-road"><div class="ln"><i style="width:${P[s]}%"></i></div>${stops.map(([k,v],i)=>`<div class="o-st${i<s?' done':i===s?' here':''}" style="left:${P[i]}%"><span class="nd"></span><b>${esc(v)}</b><small>${k}</small></div>`).join('')}</div>`;
+  return `<div class="o-ch"><div style="min-width:0">${oRs(0,'TODAY · '+dShort(d.date).toUpperCase(),'div','o-k')}${oRs(1,esc(d.svc)+(d.add?' + '+esc(d.add):''),'h2')}
+    ${oRs(2,`<span class="reg">${d.plate}</span>${esc(d.cust)} · ${d.t0}–${d.t1}${stTag(d)}`,'div','ml')}</div>
+    ${oRs(2,`<small>TOTAL</small><p>${kr2(d.total)}</p><p>${d.type}</p>`,'div','o-ins')}</div>
+   ${road?`<div class="o-sec">${oRs(3,`<div class="sec">THE BOOKING</div>${road}`)}</div>`:''}
+   <div class="o-sec">${oRs(4,`<div class="tiles"><div class="tile"><small>Bay</small><b>${d.bay}</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div><div class="tile"><small>Planned technician</small><b>${d.tech}</b><i style="--g:var(--gm);width:100%;opacity:.35"></i></div><div class="tile"><small>Length</small><b>${mins(d.t0,d.t1)} min</b><i style="--g:var(--gm);width:${Math.min(100,mins(d.t0,d.t1)/45*100)}%"></i></div></div>`)}</div>
+   ${oRs(6,`<span>${d.st==='Scheduled'?'Open it to cancel, mark a no-show or complete it.':'Open it to see the details or delete it.'}</span><button class="cta" type="button" data-bk="${d.id}">Open booking <span aria-hidden="true">→</span></button>`,'div','o-ft')}`}
 function oListCard(k){
-  const c=CARDS.find(x=>x[0]===k),all=L.filter(GROUP[k]),V=all.filter(oMatch),hidden=all.length-V.length;
-  const title=k==='all'?'All bookings':c[1].charAt(0)+c[1].slice(1).toLowerCase();
-  const rows=V.length?`<div class="o-lrs">${V.map(d=>`<div class="o-lr${flag(d)?' al':''}${d.st==='Late'?' is-late':''}" data-pick="${d.reg}" role="button" tabindex="0" aria-label="Show ${d.plate}"><span><span class="reg">${d.plate}</span></span><span class="nm2">${esc(d.svc)}<small>${d.when} · ${d.bay}</small></span><span class="drv"><span class="av" aria-hidden="true">${d.ini}</span>${esc(d.cust)}</span>${oTr(d)}${oBtn(d)}</div>`).join('')}</div>`
-    :`<div class="empty"><b>No bookings match</b><p>Nothing here for this filter or search.</p><button class="gh" type="button" data-clear>Show all bookings</button></div>`;
-  return `<div class="o-ch"><div style="min-width:0">${oRs(0,'SUMMARY · '+c[1],'div','o-k')}${oRs(1,title,'h2')}${oRs(2,(k==='all'?'Every booking at Main site, its customer, bay and payment.':`${all.length} ${c[2]}.`)+(k!=='all'?'<button type="button" class="fl" data-onode="all">Show all</button>':''),'p','ps')}</div>
-    ${oRs(2,`<small>SHOWING</small><p>${V.length} of ${L.length} bookings${hidden?` · ${hidden} filtered out`:''}</p><p>${L.filter(d=>d.st==='Late').length} late</p>`,'div','o-ins')}</div>
-   <div class="o-sec">${oRs(3,rows)}</div>
-   ${oRs(6,`<span>Every change is sent to the customer by SMS.</span><button class="cta" type="button" data-open="new">New booking</button>`,'div','o-ft')}`}
+  const c=CARDS.find(x=>x[0]===k),rows=visRows(k);
+  return `<div class="o-ch"><div style="min-width:0">${oRs(0,'STATUS · '+c[1].toUpperCase(),'div','o-k')}${oRs(1,k==='all'?'All bookings':c[1],'h2')}${oRs(2,'1 scheduled · 1 waiting · 2 completed today'+(k!=='all'?'<button type="button" class="fl" data-onode="all">Show all</button>':''),'p','ps')}</div>
+    ${oRs(2,`<small>SHOWING</small><p>${rows.length} of ${TOT[k]}</p><p>Newest first</p>`,'div','o-ins')}</div>
+   <div class="o-sec">${oRs(3,filtersH()+rowsH(rows))}</div>
+   ${oRs(6,`<span>Every change is logged with your name and the time.</span><button class="cta" type="button" data-open="new">+ New drop-in</button>`,'div','o-ft')}`}
 function renderOrbit(){
   const ns=oNodes(),G=oGeo(),key=ns.map(n=>n.k).join()+'|'+G.T+'|'+G.H;
   if(key!==OG.key){oBuild(ns,G);OG.key=key}
