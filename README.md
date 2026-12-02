@@ -27,7 +27,7 @@ Logo: orange tile `#FF9900` with the black eQ mark.
 | Dashboard | `index.html` | Orbit overview |
 | Console | `console.html` | Prep page: status cards, bay strips, cars grid/list, orbit, drawers |
 | My jobs | `myjobs.html` | Matches the original app: When, Plate, Service, Status table with sort, empty state, example week, orbit view |
-| Bookings | `bookings.html` | Matches the original app: status counts, Date and Payer filters, original columns, New drop-in in 3 steps (Company, Direct pay, Own fleet), booking details with confirms |
+| Bookings | `bookings.html` | Matches the original app: status counts, Date and Payer filters, original columns, New booking in 3 steps (Company, Direct pay, Own fleet), booking details with confirms |
 | Customers | `customers.html` | Stakeholders page: status cards, customers list/grid, orbit, customer and Add a customer drawers |
 
 ## Dashboard data
