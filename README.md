@@ -31,6 +31,7 @@ Logo: orange tile `#FF9900` with the black eQ mark.
 | Customers | `customers.html` | Matches the original app: Companies and Direct pay tabs, bulk Change billing cycle, Import, Add company / Add customer, company page with 9 tabs (Vehicles, Pricing, Services, Users, Notifications, Settings), all refusal messages, orbit view |
 | Services | `services.html` | Matches the original app: Services, Add-ons and Recipes tabs, Add service (number, kind, base price, duration, foreign prices EUR/DKK/NOK, Public/Private visibility), add-ons with adjustable time, recipes in ml, deactivate instead of delete when used by bookings, orbit view |
 | Invoices | `invoices.html` | Matches the original app: status tabs and Sync filter, bulk Mark ready in batches, Generate invoices (period, preview, one draft per company), invoice drawer with lines, totals, exchange rate and credit notes, actions per status (Draft/Ready/Sent/Paid/Void), credit note (whole or chosen lines), all refusal messages, orbit view |
+| Reports | `reports.html` | Matches the original app: 7d/30d/90d/YTD range, KPI tiles with change vs prior period, Revenue (SEK and EUR over time, booking mix, outstanding), Washes (per day, by source), Services (top services, breakdown, product usage), Customers (top 10, breakdown), Operators (PIN-unlocked washes), Export CSV per report, orbit view |
 
 ## Dashboard data
 
