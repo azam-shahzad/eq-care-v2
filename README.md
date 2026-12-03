@@ -2,8 +2,48 @@
 
 eQ Care, designed in the eQ Commerce style (orbit layout, top navigation, colours, fonts, background, components and animations). All content is eQ Care's own.
 
-- `index.html` – the page you open in the browser (self-contained).
-- `src/` – the design components the page is built from (Dashboard, Top bar).
+## How to open
+
+Open any `.html` file straight in the browser. Nothing to install, no server and no build step. `index.html` is the Dashboard and the top navigation links every other page. An internet connection is needed only for the fonts (Inter and Manrope from Google Fonts).
+
+## Demo, not the live app
+
+- This is a clickable prototype. There is no backend: saving, sending, syncing and deleting show the right confirm, toast or refusal message, but nothing is stored, and a reload starts the page fresh. The only thing kept in the browser is which notifications you have read.
+- All people, companies, emails, phone numbers, IPs and plates are test placeholders (for example `qa.admin@example.test`), not real customer data.
+- Still to be confirmed with the real app:
+  - Reports: the Washes by source figures (52 / 38 / 21 / 0) are made up.
+  - Settings: the plan (Premium Multi-site), the Fortnox demo company "Walkthrough QA AB" (org 556000-1112), the test admin emails and the Bays tab content.
+  - Dashboard: last-year values and data outside the last 30 days.
+
+## Demo logins
+
+| Where | What |
+|---|---|
+| Console | PIN `123456` unlocks the wash-bay tablet |
+
+## Not yet
+
+- Grid view: every page opens in the Orbit view. The grid toggle is shown but disabled ("Grid view comes later").
+- No real sign-in, roles or backend.
+
+## Files
+
+- `*.html` – one self-contained file per page (styles, scripts, data and icons inline).
+- `src/` – the design components the Dashboard is built from (`Dashboard.html`, `Topbar.html`).
+
+## Design
+
+- Fonts: Inter (body) and Manrope (headings and big figures).
+- Ground `#0F1518`, surfaces `#141B1F` and `#1C262C`, text `#F1F5F7`, muted text `#A9B3B8`, lines `#4A565C` and `#3A454B`.
+- Accents: mint `#8FE6C3`, cyan `#6FD8EC`, gold `#F2C94C`, orange `#F0834E`, red `#FFA8A8`, violet `#C89BFF`.
+- Shared parts on every page: top bar with the 4 tabs, orbit with nodes and a reading panel, primary and ghost buttons, tags, switches, eQ dropdowns and date picker, drawers, confirm dialogs and toasts.
+
+## Figma
+
+All pages are on the "eQ Care-V02" page of the eQ Product Figma file: https://www.figma.com/design/98UGxddGaNRP4kukRdMeCh/?node-id=22-8393
+
+- Sections 01–11: screenshots of every page and its states.
+- Editable main frames and a Components section: in progress (Dashboard and Settings done).
 
 ## Navigation
 
@@ -39,3 +79,10 @@ Logo: orange tile `#FF9900` with the black eQ mark.
 ## Dashboard data
 
 The Dashboard uses the figures from the developed app (30 days): Revenue 166 331 kr (−6 % vs prior 30d), 45 €, 117 completed washes (+4 %), 56 active customers, 57 fleet vehicles, 0 % bay utilization, water not measured, plus the same queue, upcoming bookings and recent invoices (QA test data). Last-year values and data outside the last 30 days are placeholders.
+
+## Changelog
+
+| Date | Change |
+|---|---|
+| 2 Dec 2026 | Dashboard in the eQ Commerce orbit style, top navigation, Console, My jobs, Bookings; Orbit view only (grid toggle disabled) |
+| 3 Dec 2026 | Customers, Services, Invoices, Reports, Audit log, Email log, Settings; eQ-styled dropdowns and date picker |
