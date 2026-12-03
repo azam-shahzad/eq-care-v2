@@ -933,6 +933,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bk-m textarea{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(12,17,20,.7);color:var(--hi);font:400 13.5px var(--body);resize:vertical}
 .opt{font-weight:400;color:var(--faint);margin-left:4px}
 .crsum{display:flex;justify-content:space-between;margin-top:14px;padding:10px 12px;border-radius:9px;background:rgba(20,27,31,.6);border:1px solid var(--line);font-size:13px;color:var(--mut)}.crsum b{color:#fff}
+
+.dpf{position:relative}
+.dpb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:168px;height:44px;padding:0 12px 0 14px;border-radius:10px;border:1px solid var(--line);background:rgba(12,17,20,.7);color:var(--hi);font:500 13.5px var(--body);cursor:pointer;text-align:left}
+.dpb svg{color:var(--mut);flex:none}.dpb.ph span{color:var(--faint)}.dpb:hover{border-color:rgba(143,230,195,.4)}.dpb.on,.dpb:focus-visible{outline:none;border-color:rgba(143,230,195,.7);box-shadow:0 0 0 3px rgba(143,230,195,.15)}.dpb.on svg{color:#8FE6C3}
+.cal{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:284px;padding:12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(44,55,61,.99),rgba(24,32,37,.99));box-shadow:0 24px 60px rgba(0,0,0,.55);animation:calIn .16s ease-out}
+@keyframes calIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cal{animation:none}}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.calh b{font:700 14px var(--display);color:var(--hi)}.calh .ib{font-size:18px;line-height:1}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0}.calw span{text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--faint);padding:4px 0}
+.calg button{height:34px;border:0;border-radius:8px;background:transparent;color:var(--text);font:500 13px var(--body);cursor:pointer;position:relative}
+.calg button:hover{background:rgba(143,230,195,.1);color:#fff}.calg button.out{color:var(--faint);opacity:.55}
+.calg button.inr{background:rgba(143,230,195,.07);border-radius:0;color:#fff}.calg button.inr:nth-child(7n+1){border-radius:8px 0 0 8px}.calg button.inr:nth-child(7n){border-radius:0 8px 8px 0}.calg button.end{background:rgba(143,230,195,.18);color:#fff}
+.calg button.tdy::after{content:'';position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#F0834E}
+.calg button.sel{background:#8FE6C3;color:#0F1518;font-weight:700;border-radius:8px}.calg button.sel.tdy::after{background:#0F1518}
+.calg button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px rgba(143,230,195,.8)}
+.calf{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}.calf .lnk{font-size:12.5px}
 .bk-m .cta[disabled]{opacity:.45;cursor:not-allowed}
 
 .cu-th.sv,.cu-r.sv{grid-template-columns:40px minmax(0,1.8fr) 110px 86px 150px 56px 14px}
@@ -1210,8 +1226,43 @@ function genH(){const G=MD;
   else if(G.rows){pv=G.rows.length?`<div class="gpv"><b>${G.rows.length} compan${G.rows.length===1?'y':'ies'} with un-invoiced completed bookings</b><div class="mini gpl"><div class="hd2"><span>COMPANY</span><span class="rt">BOOKINGS</span><span class="rt">ESTIMATED</span></div>${G.rows.map(r=>`<div><span>${esc(r[0])}</span><span class="rt">${r[1]}</span><b>${money(r[1]*625,(CUS[r[0]]||[])[2]==='EUR'?'SEK':'SEK')}</b></div>`).join('')}</div><p class="hint">Not included: companies that pay by card (QA-Card Pay AB) and direct-pay customers. They are never invoiced.</p></div>`
     :`<div class="gpv"><b>Nothing to invoice in this period</b><p>No active invoice company has completed bookings that aren't on an invoice yet. Try another period.</p></div>`}
   return `<h3 id="mT">Generate invoices</h3><p class="sub">Pick a period and preview companies with un-invoiced completed bookings. Generation creates one draft invoice per company.</p>
-  <div class="gfr"><div class="f"><label for="gS">Period start</label><input type="date" id="gS" value="${G.s}" data-mfocus></div><div class="f"><label for="gE">Period end</label><input type="date" id="gE" value="${G.e}"></div><button class="gh" type="button" data-gprev>Preview</button></div>${pv}
+  <div class="gfr">${dpField('s','Period start')}${dpField('e','Period end')}<button class="gh" type="button" data-gprev>Preview</button></div>${pv}
   <div class="acts"><button class="gh" type="button" data-mx>Cancel</button><button class="cta" type="button" data-mok="gen"${G.rows&&G.rows.length?'':' disabled'}>${G.rows&&G.rows.length?`Generate ${G.rows.length} invoice${G.rows.length===1?'':'s'}`:'Generate invoices'}</button></div>`}
+
+/* ---- eQ date picker (replaces the browser's native one) ---- */
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TODAY='2026-12-03';
+const isoOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const CAL_IC='<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="12" rx="2"/><path d="M2.5 7.5h13M6 2v3M12 2v3"/></svg>';
+function dpField(f,l){const open=MD.dp&&MD.dp.f===f,v=MD[f];
+  return `<div class="f dpf"><label id="dpl${f}">${l}</label><button type="button" class="dpb${open?' on':''}${v?'':' ph'}" data-dpo="${f}" aria-haspopup="dialog" aria-expanded="${open}" aria-labelledby="dpl${f} dpv${f}"${f==='s'?' data-mfocus':''}><span id="dpv${f}">${v?fmtD(v):'Choose a date'}</span>${CAL_IC}</button>${open?calH():''}</div>`}
+function calH(){const D=MD.dp,first=new Date(D.y,D.m,1),off=(first.getDay()+6)%7,cells=[];
+  for(let k=0;k<42;k++)cells.push(new Date(D.y,D.m,1-off+k));
+  const S=MD.s,E=MD.e,sel=MD[D.f];
+  return `<div class="cal" role="dialog" aria-label="Choose ${D.f==='s'?'period start':'period end'}"><div class="calh"><button type="button" class="ib sm" data-calnav="-1" aria-label="Previous month">‹</button><b aria-live="polite">${MN[D.m]} ${D.y}</b><button type="button" class="ib sm" data-calnav="1" aria-label="Next month">›</button></div>
+   <div class="calw" aria-hidden="true">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}</div>
+   <div class="calg">${cells.map(d=>{const iso=isoOf(d),out=d.getMonth()!==D.m,inr=S&&E&&S<=E&&iso>S&&iso<E,end=iso===S||iso===E;
+     return `<button type="button" data-cald="${iso}" class="${out?'out ':''}${iso===TODAY?'tdy ':''}${inr?'inr ':''}${end&&S&&E?'end ':''}${iso===sel?'sel':''}" aria-pressed="${iso===sel}" aria-label="${fmtD(iso)}${iso===TODAY?', today':''}" tabindex="${iso===(D.foc||sel||TODAY)?0:-1}">${d.getDate()}</button>`}).join('')}</div>
+   <div class="calf"><button type="button" class="lnk" data-calclr>Clear</button><span>Today is ${fmtD(TODAY)}</span><button type="button" class="lnk" data-caltoday>Today</button></div></div>`}
+function dpOpen(f){const v=MD[f]||(f==='e'&&MD.s)||TODAY,d=new Date(v+'T12:00');MD.dp={f,y:d.getFullYear(),m:d.getMonth(),foc:MD[f]||''};mre(genH());dpFocus()}
+function dpFocus(){const b=$('#cuM .calg [tabindex="0"]');b&&b.focus()}
+function dpPick(iso){const f=MD.dp.f;MD[f]=iso;MD.rows=null;MD.err='';
+  if(f==='s'){if(MD.e&&MD.e<iso)MD.e='';const d=new Date((MD.e||iso)+'T12:00');MD.dp={f:'e',y:d.getFullYear(),m:d.getMonth(),foc:MD.e||iso};mre(genH());dpFocus();return}
+  MD.dp=null;mre(genH());const b=$(`#cuM [data-dpo="${f}"]`);b&&b.focus()}
+document.addEventListener('click',e=>{if(!MD||MD.kind!=='gen')return;const t=e.target;
+  const o=t.closest('[data-dpo]');if(o){e.stopImmediatePropagation();if(MD.dp&&MD.dp.f===o.dataset.dpo){MD.dp=null;mre(genH());$(`#cuM [data-dpo="${o.dataset.dpo}"]`).focus()}else dpOpen(o.dataset.dpo);return}
+  if(!MD.dp)return;
+  const n=t.closest('[data-calnav]');if(n){e.stopImmediatePropagation();const d=new Date(MD.dp.y,MD.dp.m+ +n.dataset.calnav,1);MD.dp.y=d.getFullYear();MD.dp.m=d.getMonth();MD.dp.foc=isoOf(d);mre(genH());$(`#cuM [data-calnav="${n.dataset.calnav}"]`).focus();return}
+  const c=t.closest('[data-cald]');if(c){e.stopImmediatePropagation();dpPick(c.dataset.cald);return}
+  if(t.closest('[data-calclr]')){e.stopImmediatePropagation();const f=MD.dp.f;MD[f]='';MD.rows=null;MD.dp=null;mre(genH());$(`#cuM [data-dpo="${f}"]`).focus();return}
+  if(t.closest('[data-caltoday]')){e.stopImmediatePropagation();dpPick(TODAY);return}
+  if(!t.closest('.cal')&&!t.closest('[data-mx]')){MD.dp=null;mre(genH())}},true);
+document.addEventListener('keydown',e=>{if(!MD||MD.kind!=='gen'||!MD.dp)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();const f=MD.dp.f;MD.dp=null;mre(genH());$(`#cuM [data-dpo="${f}"]`).focus();return}
+  const b=e.target.closest&&e.target.closest('[data-cald]');if(!b)return;
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,PageUp:-30,PageDown:30}[e.key];
+  if(step){e.preventDefault();e.stopImmediatePropagation();const d=new Date(b.dataset.cald+'T12:00');d.setDate(d.getDate()+step);MD.dp.y=d.getFullYear();MD.dp.m=d.getMonth();MD.dp.foc=isoOf(d);mre(genH());dpFocus();return}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();dpPick(b.dataset.cald)}},true);
 /* ---- invoice drawer ---- */
 let DR=null;
 function drawerSpec(key){return ()=>({tag:'<span class="gtag">Invoice</span>',title:'Invoice details',sub:'Opened from Invoices',body:[],focus:null,onOpen:d=>{d.classList.add('wide');DR={key,d};drRender()}})}
@@ -1256,7 +1307,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.matches('[data-syf]')){SYF=t.value;OG.key='';render();return}
   if(t.matches('[data-sel]')){t.checked?SELS.add(+t.dataset.sel):SELS.delete(+t.dataset.sel);render();return}
   if(t.matches('[data-selall]')){rows(oKey()).filter(i=>i.st==='Draft').forEach(i=>t.checked?SELS.add(i.num):SELS.delete(i.num));render();return}
-  if(t.id==='gS'||t.id==='gE'){MD[t.id==='gS'?'s':'e']=t.value;MD.rows=null;MD.err='';mre(genH());return}});
+});
 document.addEventListener('input',e=>{const t=e.target;if(!MD||MD.kind!=='cr')return;if(t.matches('[data-crq]')){MD.q[+t.dataset.crq]=t.value;MD.err='';mre(crH());const n=$(`[data-crq="${t.dataset.crq}"]`);n&&n.focus()}
   if(t.id==='crWhy')MD.why=t.value});
 document.addEventListener('click',e=>{const t=e.target;
@@ -1266,8 +1317,8 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-bulkready]')){const L=[...SELS].map(n=>INV.find(i=>i.num===n)),ok=L.filter(i=>i.lines.length),bad=L.filter(i=>!i.lines.length),B=Math.ceil(L.length/100);
     const bar=$('.selbar');bar&&(bar.querySelector('b').textContent=`Batch 1 of ${B}… marking ${L.length} ready`);
     setTimeout(()=>{ok.forEach(i=>{i.st='Ready';if(FORTNOX)i.sync='Pending'});SELS.clear();OG.key='';render();toast(`${ok.length} marked ready${bad.length?` · ${bad.length} skipped (#${bad.map(i=>i.num).join(', #')} has no billable lines)`:''}${FORTNOX?' · pushed to Fortnox':''}`)},1400);return}
-  if(t.closest('[data-gen]')){MD={kind:'gen',s:'2026-11-01',e:'2026-11-30',rows:null,err:''};modal(genH(),1);return}
-  if(t.closest('[data-gprev]')){MD.s=$('#gS').value;MD.e=$('#gE').value;MD.rows=null;MD.err='';
+  if(t.closest('[data-gen]')){MD={kind:'gen',s:'2026-11-01',e:'2026-11-30',rows:null,err:'',dp:null};modal(genH(),1);return}
+  if(t.closest('[data-gprev]')){MD.dp=null;MD.rows=null;MD.err='';
     if(!MD.s||!MD.e)MD.err='Choose both a start and an end date.';else if(MD.e<MD.s)MD.err='The period end is before the start. Pick an end date on or after the start.';
     else MD.rows=PREV.filter(p=>p[2]>=MD.s.slice(0,7)&&p[2]<=MD.e.slice(0,7));mre(genH());const f=$('#cuM [data-mok]:not([disabled])')||$('#cuM [data-gprev]');f&&f.focus();return}
   if(t.closest('[data-mx]')||t.id==='cuM'){mclose();return}
