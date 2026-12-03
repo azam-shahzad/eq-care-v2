@@ -881,6 +881,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .veh-on{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 14px;border-radius:10px;border:1px solid rgba(143,230,195,.5);background:rgba(143,230,195,.07);font-size:13px;color:var(--text)}.veh-on .lnk{margin-left:auto}
 .f.bad .err{display:block}
 #oCard .o-lrs.bk-rows{gap:6px}
+.st.on{background:linear-gradient(rgba(240,131,78,.1),rgba(240,131,78,.1)),rgba(28,38,44,.88)}
+.bk-gc{grid-template-columns:repeat(4,minmax(0,1fr))}.bk-gc .gc h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-gc .gc dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-gc .mu{color:var(--mut)}.gc .cta,.gc .gh{height:40px;min-height:40px;padding-top:0;padding-bottom:0;box-sizing:border-box}
+@media (max-width:1180px){.bk-gc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.bk-gc{grid-template-columns:1fr}}
 
 .hd .tools{display:flex;gap:10px}
 .cu-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:10px;border:1px solid var(--line);background:rgba(20,27,31,.5);margin-bottom:12px}
@@ -979,6 +982,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .cta.danger{background:#FFA8A8;color:#1a1414}
 
 .drw.wide{width:min(900px,calc(100vw - 32px))}
+.st.on{background:linear-gradient(rgba(240,131,78,.1),rgba(240,131,78,.1)),rgba(28,38,44,.88)}
+.iv-gc{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+article.ivc.gc{display:flex;flex-direction:column;cursor:default;padding:18px;gap:14px}
+.ivc.sel{border-color:rgba(240,131,78,.55);background:rgba(240,131,78,.06)}.ivc.off h3{color:var(--mut)}
+.ivc .lh{display:flex;align-items:center;gap:8px}.ivc .lh input{width:16px;height:16px;accent-color:#F0834E}
+.ivc h3{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ivc dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ivc dd.num{font-weight:600}
+.ivc .gh{width:100%;height:40px;justify-content:center;display:flex;align-items:center;gap:8px}
+@media (max-width:1180px){.iv-gc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.iv-gc{grid-template-columns:1fr}}
 
 .o-ins .rg{margin:0}
 .kps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
@@ -1013,15 +1025,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .shr{display:inline-block;width:56px;height:6px;margin-right:8px;border-radius:3px;background:rgba(195,203,207,.08);vertical-align:2px;overflow:hidden}.shr i{display:block;height:100%;background:#c89bff;border-radius:3px}
 .rbx .empty.sm{padding:22px 16px}.rbx .empty.sm p{margin:6px 0 0}
 #oCard .cu-tabs{margin:0 0 12px}
-</style><style id="eq-orbit-only">.ivt [data-iv="grid"],a.iconbtn[href="#grid"]{opacity:.35;cursor:not-allowed!important}.ivt [data-iv="grid"]:hover,a.iconbtn[href="#grid"]:hover{background:transparent!important}</style>
-<script id="eq-orbit-only-js">(function(){
-var h=location.hash.slice(1);if(h===''||h==='grid'||h==='list'){if(/index\.html$|\/$/.test(location.pathname)){if(h)history.replaceState(null,'',location.pathname+location.search)}else history.replaceState(null,'',location.pathname+location.search+'#orbit')}
-function isGrid(t){return t&&t.closest&&t.closest('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]')}
-function block(e){var g=isGrid(e.target);if(!g)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopImmediatePropagation();if(window.eqToast)eqToast({type:'info',title:'Grid view comes later',msg:'We are finishing the Orbit view first.'})}
-document.addEventListener('click',block,true);document.addEventListener('keydown',block,true);
-function mark(){var a=document.querySelectorAll('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]');for(var i=0;i<a.length;i++){if(a[i].getAttribute('aria-disabled')!=='true'){a[i].setAttribute('aria-disabled','true');a[i].setAttribute('title','Grid view comes later')}}}
-function start(){mark();if(window.MutationObserver)new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script><style id="eq-sel-css">
+.rp-gc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.rp-gc .rbx{display:flex;flex-direction:column;min-width:0}.rp-gc .rbh p .big{display:inline;font:700 15px var(--display);color:#fff}
+.rp-gc .hbr{grid-template-columns:140px minmax(0,1fr) 96px}.rp-gc .rbh .gh.sm2{height:32px}
+@media (max-width:1100px){.rp-gc{grid-template-columns:1fr}}
+</style><script id="eq-orbit-default">(function(){var h=location.hash.slice(1);if(h===''&&!/index\.html$|\/$/.test(location.pathname))history.replaceState(null,'',location.pathname+location.search+'#orbit')})();</script><style id="eq-sel-css">
 .pill.eqs{position:relative;padding:0}.pill.eqs select{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .eqs-b{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px 0 14px;border:0;background:none;color:var(--text,#F1F5F7);font:inherit;font-size:13px;cursor:pointer;border-radius:9px;white-space:nowrap}
 .eqs-b svg{transition:transform .16s cubic-bezier(.16,1,.3,1);opacity:.8}.eqs-b[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -1298,9 +1306,20 @@ const GROUP=GRP;const find=()=>null;
 const STATES=new Proxy({},{get:()=>undefined});
 function tabsH(k){return `<div class="cu-tabs" role="tablist" aria-label="Report">${Object.keys(GRP).map(x=>`<button type="button" role="tab" data-rtab="${x}" aria-selected="${x===k}" class="${x===k?'on':''}">${META[x][1]}</button>`).join('')}</div>`}
 function rangeH(){return `<div class="bk-seg rg" role="group" aria-label="Period">${Object.keys(RANGES).map(r=>`<button type="button" data-rg="${r}" aria-pressed="${r===RG}" class="${r===RG?'on':''}" title="${RANGES[r].name}">${r==='ytd'?'YTD':r}</button>`).join('')}</div>`}
-function body(k){const A=agg();return kpis(A)+tabsH(k)+`<div class="rsec">${SECT[k](A)}</div>`}
+const GO=k=>`<button class="gh sm2" type="button" data-rgo="${k}">Open report <span aria-hidden="true">→</span></button>`;
+function overview(A){CH=[];const sek=A.svc.filter(s=>s[2]>0&&q(s[0])).sort((a,b)=>b[2]-a[2]).slice(0,5),cu=A.cust.filter(x=>q(x[0])).slice(0,5),op=A.ops.filter(x=>q(x[0])).slice(0,5);
+  const em=(a,b)=>`<div class="empty sm"><b>${a}</b><p>${b}</p></div>`;
+  return `<div class="rp-gc">`+
+  box('Revenue',`<b class="big">${nf(A.rev)} kr</b> · completed bookings`,areaChart('Revenue in SEK',series(REV),'kr'),GO('rep-revenue'))+
+  box('Washes',`<b class="big">${nf(A.wash)}</b> completed washes`,areaChart('Washes',series(WSH),'','bar'),GO('rep-washes'))+
+  box('Top services','By revenue · top 5',sek.length?hbars(sek.map(s=>[s[0],s[2]]),'kr'):em('No completed washes','Nothing was washed in this period.'),GO('rep-services'))+
+  box('Top customers',`${A.act} active customers · top 5`,cu.length?hbars(cu.map(x=>[x[0],x[3]]),'kr'):em('No customer revenue','No completed washes in this period.'),GO('rep-customers'))+
+  box('Operators',`${A.opw} washes unlocked with a PIN`,op.length?hbars(op.map(x=>[x[0],x[1]]),'washes').replace(/>1 washes</g,'>1 wash<'):em('No operator washes','No wash in this period was unlocked with an operator PIN.'),GO('rep-operators'))+
+  box('Booking mix','Completed, cancelled and no-show',`<div class="kvl"><div><span><b>Completed</b><small>${A.mix.drop} drop-in</small></span><b>${nf(A.mix.done)}</b></div><div><span><b>Cancelled</b></span><b>${nf(A.mix.cancel)}</b></div><div><span><b>No-show</b></span><b>${nf(A.mix.noshow)}</b></div><div><span><b>Outstanding</b><small>${OUTST.n} invoices</small></span><b>${nf(OUTST.amt)} kr</b></div></div>`,GO('rep-revenue'))+
+  `</div>`}
+function body(k){const A=agg();return kpis(A)+(S.view==='grid'?overview(A):tabsH(k)+`<div class="rsec">${SECT[k](A)}</div>`)}
 function render(){setIvt();setHash();const k=oKey();
-  $('#stats').innerHTML='';$('#view').innerHTML=body(k);$('#lcSub').textContent=META[k][2];$('#showing').textContent=periodTxt();
+  $('#stats').innerHTML='';$('#view').innerHTML=body(k);$('#lcSub').textContent=S.view==='grid'?'every report at a glance · open one for the full table':META[k][2];$('#showing').textContent=periodTxt();
   const lv=document.querySelector('h1 .live');if(lv)lv.lastChild.textContent='ANALYTICS · '+RANGES[RG].name.toUpperCase();
   if(S.page==='orbit')renderOrbit()}
 
@@ -1313,6 +1332,7 @@ function csvOf(k){const A=agg(),d=[];const p=s=>/[",\n;]/.test(s)||/^[=+\-@]/.te
   if(k==='operators'){d.push(['Operator','Washes','Avg time','Revenue SEK','Share %']);A.ops.forEach(x=>d.push([x[0],x[1],dur(x[2]),x[3],Math.round(x[1]/A.opw*100)]))}
   return {txt:d.map(r=>r.map(c=>p(String(c))).join(',')).join('\n'),n:d.filter(r=>r.length).length-1}}
 document.addEventListener('click',e=>{const t=e.target;
+  const go=t.closest('[data-rgo]');if(go){S.view='list';oPick(go.dataset.rgo);scrollTo(0,0);return}
   const tb=t.closest('[data-rtab]');if(tb){oPick(tb.dataset.rtab);const b=$(`[data-rtab="${tb.dataset.rtab}"]`);b&&b.focus();return}
   const rg=t.closest('[data-rg]');if(rg){RG=rg.dataset.rg;OG.key='';render();const b=$(`#oCard [data-rg="${RG}"]`)||$(`[data-rg="${RG}"]`);b&&b.focus();return}
   const ex=t.closest('[data-exp]');if(ex){const k=ex.dataset.exp,c=csvOf(k),name=`eqcare-${k}-${RG}-${TODAY}.csv`;

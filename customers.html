@@ -881,6 +881,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .veh-on{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 14px;border-radius:10px;border:1px solid rgba(143,230,195,.5);background:rgba(143,230,195,.07);font-size:13px;color:var(--text)}.veh-on .lnk{margin-left:auto}
 .f.bad .err{display:block}
 #oCard .o-lrs.bk-rows{gap:6px}
+.st.on{background:linear-gradient(rgba(240,131,78,.1),rgba(240,131,78,.1)),rgba(28,38,44,.88)}
+.bk-gc{grid-template-columns:repeat(4,minmax(0,1fr))}.bk-gc .gc h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-gc .gc dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-gc .mu{color:var(--mut)}.gc .cta,.gc .gh{height:40px;min-height:40px;padding-top:0;padding-bottom:0;box-sizing:border-box}
+@media (max-width:1180px){.bk-gc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.bk-gc{grid-template-columns:1fr}}
 
 .hd .tools{display:flex;gap:10px}
 .cu-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:10px;border:1px solid var(--line);background:rgba(20,27,31,.5);margin-bottom:12px}
@@ -913,25 +916,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .f.full{grid-column:1/-1}
 #oCard .o-lrs.cu-rows{gap:6px}
 .drw.wide{width:min(900px,calc(100vw - 32px))}
-</style><style id="eq-orbit-only">.ivt [data-iv="grid"],a.iconbtn[href="#grid"]{opacity:.35;cursor:not-allowed!important}.ivt [data-iv="grid"]:hover,a.iconbtn[href="#grid"]:hover{background:transparent!important}</style>
-<script id="eq-orbit-only-js">(function(){
-var h=location.hash.slice(1);if(h===''||h==='grid'||h==='list'){if(/index\.html$|\/$/.test(location.pathname)){if(h)history.replaceState(null,'',location.pathname+location.search)}else history.replaceState(null,'',location.pathname+location.search+'#orbit')}
-function isGrid(t){return t&&t.closest&&t.closest('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]')}
-function block(e){var g=isGrid(e.target);if(!g)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopImmediatePropagation();if(window.eqToast)eqToast({type:'info',title:'Grid view comes later',msg:'We are finishing the Orbit view first.'})}
-document.addEventListener('click',block,true);document.addEventListener('keydown',block,true);
-function mark(){var a=document.querySelectorAll('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]');for(var i=0;i<a.length;i++){if(a[i].getAttribute('aria-disabled')!=='true'){a[i].setAttribute('aria-disabled','true');a[i].setAttribute('title','Grid view comes later')}}}
-function start(){mark();if(window.MutationObserver)new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script><script id="eq-date">(function(){var W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function at(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d}
-var E={s:function(n){var d=at(n||0);return W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]},
- l:function(n){var d=at(n||0);return WL[d.getDay()]+', '+d.getDate()+' '+ML[d.getMonth()]},
- f:function(n){var d=at(n||0);return W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()},
- toSun:function(){var g=at(0).getDay();return g===0?0:7-g}};
-window.eqD=E;
-var F={'today-short':function(){return E.s(0)},'today-long':function(){return E.l(0)}};
-function fill(){var a=document.querySelectorAll('[data-eqdate]');for(var i=0;i<a.length;i++){var f=F[a[i].getAttribute('data-eqdate')];if(f){var t=f();if(a[i].textContent!==t)a[i].textContent=t}}}
-function start(){fill();if(window.MutationObserver)new MutationObserver(function(){fill()}).observe(document.body,{childList:true,subtree:true})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script><style id="eq-sel-css">
+.st.on{background:linear-gradient(rgba(240,131,78,.1),rgba(240,131,78,.1)),rgba(28,38,44,.88)}
+.cu-gc{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+article.cuc.gc{display:flex;flex-direction:column;cursor:default;padding:18px;gap:14px}
+.cuc.sel{border-color:rgba(240,131,78,.55);background:rgba(240,131,78,.06)}.cuc.off h3{color:var(--mut)}
+.cuc .cuck{display:flex;align-items:center;gap:8px;min-width:0}.cuc .cuck input{width:16px;height:16px;accent-color:#F0834E;flex:none}
+.cuc .reg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cuc h3{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cuc dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cuc dd.num{font-weight:600}.cuc dd.mu{color:var(--faint)}
+.cuc .gh{width:100%;height:40px;justify-content:center;display:flex;align-items:center;gap:8px}
+@media (max-width:1180px){.cu-gc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.cu-gc{grid-template-columns:1fr}}
+</style><script id="eq-orbit-default">(function(){var h=location.hash.slice(1);if(h===''&&!/index\.html$|\/$/.test(location.pathname))history.replaceState(null,'',location.pathname+location.search+'#orbit')})();</script><style id="eq-sel-css">
 .pill.eqs{position:relative;padding:0}.pill.eqs select{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .eqs-b{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px 0 14px;border:0;background:none;color:var(--text,#F1F5F7);font:inherit;font-size:13px;cursor:pointer;border-radius:9px;white-space:nowrap}
 .eqs-b svg{transition:transform .16s cubic-bezier(.16,1,.3,1);opacity:.8}.eqs-b[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -1134,14 +1129,17 @@ function tabsH(k){return `<div class="cu-tabs" role="tablist"><button type="butt
 function coList(k){const r=rowsCo(k),all=r.length&&r.every(c=>SELS.has(c.id));
   const bar=SELS.size?`<div class="selbar"><b>${SELS.size} compan${SELS.size===1?'y':'ies'} selected</b><span></span><button class="cta" type="button" data-cyc>Change billing cycle</button><button class="lnk" type="button" data-selclear>✕ Clear</button></div>`
     :`<div class="cu-f"><label class="pill"><span class="sr-only">Status</span><select data-stf aria-label="Status"><option value="all"${STF==='all'?' selected':''}>All status</option><option value="active"${STF==='active'?' selected':''}>Active</option><option value="inactive"${STF==='inactive'?' selected':''}>Inactive</option></select></label><span class="hint2">Search by name, org number or email in the top bar.</span></div>`;
+  if(r.length&&S.view==='grid')return bar+`<div class="gcards cu-gc">${r.map(c=>`<article class="glass gc cuc${SELS.has(c.id)?' sel':''}${c.active?'':' off'}"><div class="gt"><label class="cuck"><input type="checkbox" data-sel="${c.id}" aria-label="Select ${esc(c.name)}"${SELS.has(c.id)?' checked':''}><span class="reg">${esc(subH(c))}</span></label>${actH(c)}</div><h3 title="${esc(c.name)}">${esc(c.name)}</h3><dl><dt>BILLING</dt><dd>${billH(c)}</dd><dt>VEHICLES</dt><dd class="num">${c.veh}</dd><dt>BOOKINGS</dt><dd class="num">${c.bk}</dd></dl><button type="button" class="gh" data-co="${c.id}">Open customer <span aria-hidden="true">→</span></button></article>`).join('')}</div>`;
   return bar+(r.length?`<div class="cu-th co"><span><input type="checkbox" data-selall aria-label="Select all"${all?' checked':''}></span><span>COMPANY</span><span>BILLING</span><span class="rt">VEHICLES</span><span class="rt">BOOKINGS</span><span>ACTIVE</span><span></span></div><div class="o-lrs cu-rows">${r.map(c=>`<div class="o-lr cu-r co${SELS.has(c.id)?' sel':''}" data-co="${c.id}" role="button" tabindex="0" aria-label="Open ${esc(c.name)}"><span><input type="checkbox" data-sel="${c.id}" aria-label="Select ${esc(c.name)}"${SELS.has(c.id)?' checked':''}></span><span class="nm2"><b>${esc(c.name)}</b><small>${esc(subH(c))}</small></span><span class="bil">${billH(c)}</span><span class="rt">${c.veh}</span><span class="rt">${c.bk}</span><span>${actH(c)}</span><span class="ar" aria-hidden="true">→</span></div>`).join('')}</div>`
     :`<div class="empty"><b>No companies match</b><p>Nothing fits this search or filter.</p><button class="gh" type="button" data-clear>Clear filters</button></div>`)}
 function dpList(k){const r=rowsDp(k);
+  if(r.length&&S.view==='grid')return `<div class="cu-f"><span class="hint2">Search by name, email or phone in the top bar.</span></div><div class="gcards cu-gc">${r.map(d=>`<article class="glass gc cuc dpc"><div class="gt"><span class="reg">Since ${d.since}</span><span class="tg grey">Direct pay</span></div><h3 title="${esc(d.name)}">${esc(d.name)}</h3><dl><dt>EMAIL</dt><dd>${esc(d.mail)}</dd><dt>PHONE</dt><dd${d.phone?'':' class="mu"'}>${d.phone?esc(d.phone):'No phone'}</dd><dt>BOOKINGS</dt><dd class="num">${d.bk}</dd></dl><button type="button" class="gh" data-dp="${d.id}">Open customer <span aria-hidden="true">→</span></button></article>`).join('')}</div>`;
   return `<div class="cu-f"><span class="hint2">Search by name, email or phone in the top bar.</span></div>`+(r.length?`<div class="cu-th dp"><span>NAME</span><span>EMAIL</span><span>PHONE</span><span class="rt">BOOKINGS</span><span></span></div><div class="o-lrs cu-rows">${r.map(d=>`<div class="o-lr cu-r dp" data-dp="${d.id}" role="button" tabindex="0" aria-label="Open ${esc(d.name)}"><span class="nm2"><b>${esc(d.name)}</b><small>Since ${d.since}</small></span><span class="nm2 ml">${esc(d.mail)}</span><span class="${d.phone?'':'mu'}">${d.phone?esc(d.phone):'No phone'}</span><span class="rt">${d.bk}</span><span class="ar" aria-hidden="true">→</span></div>`).join('')}</div>`
     :`<div class="empty"><b>No customers match</b><p>Nothing fits this search.</p><button class="gh" type="button" data-clear>Clear search</button></div>`)}
 function render(){setIvt();setHash();
   const k=oKey();
-  $('#stats').innerHTML='';$('#view').innerHTML=tabsH(k)+(isCo(k)?coList(k):dpList(k));
+  const TL=[['co-all','COMPANIES',CO.length,'you invoice','var(--text)'],['co-active','ACTIVE',CO.filter(c=>c.active).length,'can be booked','#8FE6C3'],['co-inactive','INACTIVE',CO.filter(c=>!c.active).length,'kept for history','#6B777D'],['dp-all','DIRECT PAY',DP.length,'pay at the wash','#A9B3B8']];
+  $('#stats').innerHTML=TL.map(([kk,l,n,c,col])=>`<button type="button" class="glass st${k===kk?' on':''}" data-onode="${kk}" aria-pressed="${k===kk}"><span class="k"><i style="--c:${col}"></i>${l}</span><span class="v"><b>${n}</b><span>${c}</span></span></button>`).join('');$('#view').innerHTML=tabsH(k)+(isCo(k)?coList(k):dpList(k));
   $('#lcSub').textContent=META[k][2];$('#showing').textContent=`${CO.length} companies · ${DP.length} direct-pay customers`;
   if(S.page==='orbit')renderOrbit()}
 /* ---- modal (change billing cycle, confirms) ---- */

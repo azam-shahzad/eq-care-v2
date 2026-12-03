@@ -881,6 +881,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .veh-on{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 14px;border-radius:10px;border:1px solid rgba(143,230,195,.5);background:rgba(143,230,195,.07);font-size:13px;color:var(--text)}.veh-on .lnk{margin-left:auto}
 .f.bad .err{display:block}
 #oCard .o-lrs.bk-rows{gap:6px}
+.st.on{background:linear-gradient(rgba(240,131,78,.1),rgba(240,131,78,.1)),rgba(28,38,44,.88)}
+.bk-gc{grid-template-columns:repeat(4,minmax(0,1fr))}.bk-gc .gc h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-gc .gc dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-gc .mu{color:var(--mut)}.gc .cta,.gc .gh{height:40px;min-height:40px;padding-top:0;padding-bottom:0;box-sizing:border-box}
+@media (max-width:1180px){.bk-gc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.bk-gc{grid-template-columns:1fr}}
 
 .hd .tools{display:flex;gap:10px}
 .cu-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:10px;border:1px solid var(--line);background:rgba(20,27,31,.5);margin-bottom:12px}
@@ -979,6 +982,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .cta.danger{background:#FFA8A8;color:#1a1414}
 
 .drw.wide{width:min(900px,calc(100vw - 32px))}
+.st.on{background:linear-gradient(rgba(240,131,78,.1),rgba(240,131,78,.1)),rgba(28,38,44,.88)}
+.iv-gc{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+article.ivc.gc{display:flex;flex-direction:column;cursor:default;padding:18px;gap:14px}
+.ivc.sel{border-color:rgba(240,131,78,.55);background:rgba(240,131,78,.06)}.ivc.off h3{color:var(--mut)}
+.ivc .lh{display:flex;align-items:center;gap:8px}.ivc .lh input{width:16px;height:16px;accent-color:#F0834E}
+.ivc h3{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ivc dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ivc dd.num{font-weight:600}
+.ivc .gh{width:100%;height:40px;justify-content:center;display:flex;align-items:center;gap:8px}
+@media (max-width:1180px){.iv-gc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.iv-gc{grid-template-columns:1fr}}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cu-th.al,.cu-r.al{grid-template-columns:150px minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.3fr) 14px}
@@ -1065,15 +1077,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .bq{margin:0 0 12px;padding:12px 14px;border-left:3px solid var(--line);color:var(--text);font-size:13.5px;line-height:1.5}
 .lnk{color:#8FE6C3;text-decoration:underline;text-underline-offset:2px}
 .empty.sm{padding:30px 16px;text-align:center}
-</style><style id="eq-orbit-only">.ivt [data-iv="grid"],a.iconbtn[href="#grid"]{opacity:.35;cursor:not-allowed!important}.ivt [data-iv="grid"]:hover,a.iconbtn[href="#grid"]:hover{background:transparent!important}</style>
-<script id="eq-orbit-only-js">(function(){
-var h=location.hash.slice(1);if(h===''||h==='grid'||h==='list'){if(/index\.html$|\/$/.test(location.pathname)){if(h)history.replaceState(null,'',location.pathname+location.search)}else history.replaceState(null,'',location.pathname+location.search+'#orbit')}
-function isGrid(t){return t&&t.closest&&t.closest('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]')}
-function block(e){var g=isGrid(e.target);if(!g)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopImmediatePropagation();if(window.eqToast)eqToast({type:'info',title:'Grid view comes later',msg:'We are finishing the Orbit view first.'})}
-document.addEventListener('click',block,true);document.addEventListener('keydown',block,true);
-function mark(){var a=document.querySelectorAll('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]');for(var i=0;i<a.length;i++){if(a[i].getAttribute('aria-disabled')!=='true'){a[i].setAttribute('aria-disabled','true');a[i].setAttribute('title','Grid view comes later')}}}
-function start(){mark();if(window.MutationObserver)new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script><style id="eq-sel-css">
+.stg{display:grid;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+article.stc.gc{display:flex;flex-direction:column;cursor:default;padding:18px;gap:12px;min-width:0}
+.stc.att{border-color:rgba(242,201,76,.5)}
+.stc .lh{display:flex;align-items:center;gap:10px}.stc .sic.sm{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid var(--line);background:rgba(20,27,31,.5);color:var(--text)}
+.stc h3{margin:0;font:600 16px var(--body);color:var(--hi)}
+.stc .stv{display:flex;align-items:baseline;gap:10px;min-width:0}.stc .stv b{font:700 26px/1 var(--display);color:#fff;flex:none}.stc .stv span{font-size:12.5px;color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stc .sbar{display:block;height:6px;border-radius:3px;background:rgba(195,203,207,.08);overflow:hidden}.stc .sbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,rgba(143,230,195,.55),#8FE6C3)}.stc.att .sbar i{background:linear-gradient(90deg,rgba(242,201,76,.55),#F2C94C)}
+.stc .sd{margin:0;font-size:12.5px;color:var(--faint);flex:1}
+.stc .gh{width:100%;height:40px;justify-content:center;display:flex;align-items:center;gap:8px}
+@media (max-width:1180px){.stg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.stg{grid-template-columns:1fr}}
+</style><script id="eq-orbit-default">(function(){var h=location.hash.slice(1);if(h===''&&!/index\.html$|\/$/.test(location.pathname))history.replaceState(null,'',location.pathname+location.search+'#orbit')})();</script><style id="eq-sel-css">
 .pill.eqs{position:relative;padding:0}.pill.eqs select{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .eqs-b{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px 0 14px;border:0;background:none;color:var(--text,#F1F5F7);font:inherit;font-size:13px;cursor:pointer;border-radius:9px;white-space:nowrap}
 .eqs-b svg{transition:transform .16s cubic-bezier(.16,1,.3,1);opacity:.8}.eqs-b[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -1367,11 +1381,13 @@ function subH(){const ci=PLANS.findIndex(p=>p[0]===PLAN);
 const BODY={'set-general':generalH,'set-address':addressH,'set-sites':sitesH,'set-team':teamH,'set-reviews':reviewsH,'set-notif':notifH,'set-fortnox':fortnoxH,'set-sub':subH};
 const HEADBTN={'set-sites':['site-new','Add site'],'set-team':['person-new','Add person'],'set-reviews':['review-new','Add review']};
 function subLine(k){const a=SITES.filter(s=>s.active).length;return{'set-sites':`${SITES.length} sites · per-site opening hours, bays, and blocked periods.`,'set-team':`${TEAM.filter(p=>p.active).length} active people · admins sign in with email, operators unlock the console with a PIN.`,'set-reviews':'Testimonials for your public landing page: author, rating 1–5, review and whether it is published.','set-notif':'Turn each email type on or off for the workspace.','set-fortnox':'Connect Fortnox to send invoices from there.','set-sub':'Your plan, and what each plan includes.','set-general':'Your company record, branding, defaults, contact and invoice details.','set-address':'Your public booking address and the embeddable widget.'}[k]}
+function setGrid(){return `<div class="gcards stg">${Object.keys(TABS).map(k=>{const s=stat(k);return `<article class="glass gc stc${s[3]?' att':''}"><div class="gt"><span class="lh"><span class="sic sm" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${OI[k.slice(4)]}"/></svg></span><span class="reg">${TABS[k][0]}</span></span>${s[3]?'<span class="tg gold">Needs attention</span>':''}</div><h3>${TABS[k][1]}</h3><div class="stv"><b>${s[0]}</b><span>${s[1]}</span></div><span class="sbar"><i style="width:${Math.round(Math.max(.04,s[2])*100)}%"></i></span><p class="sd">${TABS[k][2]}</p><button type="button" class="gh" data-sgo="${k}">Open ${k==="set-fortnox"?"Fortnox":TABS[k][1].toLowerCase()} <span aria-hidden="true">→</span></button></article>`}).join('')}</div>`}
 function render(){setIvt();setHash();const k=oKey();
-  $('#stats').innerHTML='';$('#view').innerHTML=S.page==='orbit'?'':BODY[k]();$('#lcSub').textContent=TABS[k][2];$('#showing').textContent='8 sections';
+  $('#stats').innerHTML='';$('#view').innerHTML=S.page==='orbit'?'':S.view==='grid'?setGrid():BODY[k]();$('#lcSub').textContent=S.view==='grid'?'every section at a glance · open one to change it':TABS[k][2];$('#showing').textContent='8 sections';
   if(S.page==='orbit')renderOrbit()}
 
 document.addEventListener('click',e=>{const t=e.target;
+  const sg=t.closest('[data-sgo]');if(sg){S.view='list';oPick(sg.dataset.sgo);scrollTo(0,0);return}
   const g=t.closest('[data-gsw]');if(g){const id=g.dataset.gsw;GEN[id]=!GEN[id];g.classList.toggle('on',GEN[id]);g.setAttribute('aria-checked',GEN[id]);gBar();return}
   if(t.closest('[data-gsave]')){const bad=Object.keys(GV).filter(id=>!gCheck(id));if(bad.length){$('#g_'+bad[0]).focus();toast('Fix the highlighted fields to save','w');return}
     GEN.country=GEN.country.toUpperCase();SAVED={...GEN};render();toast('Settings saved');return}

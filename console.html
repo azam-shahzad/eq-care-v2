@@ -905,17 +905,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .cm>.info.lt b{display:inline;margin-right:4px}.cm>.info.lt>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm>.info.lt .ic{width:18px;height:18px;min-width:18px;font-size:11px;line-height:18px}
 .cm>.it.ok1{display:flex;width:max-content;background:linear-gradient(90deg,rgba(143,230,195,.14),rgba(20,27,31,.92) 55%),rgba(20,27,31,.92);backdrop-filter:blur(12px);max-width:100%;padding:6px 12px 6px 8px;border-radius:999px;font-size:12.5px;margin:4px 0 8px}.cm>.it.ok1 .okc{width:18px;height:18px;font-size:11px}
-</style><script id="eq-date">(function(){var W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function at(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d}
-var E={s:function(n){var d=at(n||0);return W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]},
- l:function(n){var d=at(n||0);return WL[d.getDay()]+', '+d.getDate()+' '+ML[d.getMonth()]},
- f:function(n){var d=at(n||0);return W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()},
- toSun:function(){var g=at(0).getDay();return g===0?0:7-g}};
-window.eqD=E;
-var F={'today-short':function(){return E.s(0)},'today-long':function(){return E.l(0)}};
-function fill(){var a=document.querySelectorAll('[data-eqdate]');for(var i=0;i<a.length;i++){var f=F[a[i].getAttribute('data-eqdate')];if(f){var t=f();if(a[i].textContent!==t)a[i].textContent=t}}}
-function start(){fill();if(window.MutationObserver)new MutationObserver(function(){fill()}).observe(document.body,{childList:true,subtree:true})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script><style id="eq-sel-css">
+</style><style id="eqc-console-grid">.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.st{display:block;text-align:left;padding:16px 18px;transition:border-color .2s,box-shadow .2s,background .2s;cursor:pointer;font:inherit;color:inherit}
+.st:hover{border-color:#66737A}
+.st.on{border-color:rgba(240, 131, 78,.65);background:rgba(240, 131, 78,.08);box-shadow:0 0 0 3px rgba(240, 131, 78,.12)}
+.st .k{display:flex;align-items:center;gap:8px;font:700 11px var(--body);letter-spacing:.1em;color:var(--faint)}
+.st .k i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.st .v{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.st .v span{font-size:13px;color:var(--mut)}.st .v b{font:700 30px/1 var(--display);color:var(--hi)}
+.cgc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+article.cq.gc{display:flex;flex-direction:column;cursor:default;padding:18px;gap:14px;border-left:3px solid var(--c)}
+.info.lt{margin-bottom:16px}
+.cq .gt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cq h3{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line2);font:600 16px var(--body);color:var(--hi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cq dl{margin:0;display:grid;grid-template-columns:auto 1fr;row-gap:10px;column-gap:12px;align-items:center;font-size:14px}
+.cq dt{font:700 11px var(--body);letter-spacing:.1em;color:var(--faint)}
+.cq dd{margin:0;justify-self:end;text-align:right;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cq dd.num{color:var(--hi);font-weight:600}.cq .mu{color:var(--faint)}
+.cq .cta,.cq .gh{width:100%;justify-content:center;height:52px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;border-radius:12px}
+.cq.review{border-color:rgba(200, 155, 255,.55)}
+@media (max-width:1100px){.cgc{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cgc,.stats{grid-template-columns:1fr}}
+</style><style id="eq-sel-css">
 .pill.eqs{position:relative;padding:0}.pill.eqs select{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .eqs-b{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px 0 14px;border:0;background:none;color:var(--text,#F1F5F7);font:inherit;font-size:13px;cursor:pointer;border-radius:9px;white-space:nowrap}
 .eqs-b svg{transition:transform .16s cubic-bezier(.16,1,.3,1);opacity:.8}.eqs-b[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -986,7 +996,7 @@ const Q0=()=>[
  {id:'q6',t:'15:00',end:'15:30',plate:'QAA111',cust:'QA-Nordic Freight AB',svc:'QA-Truck exterior',st:'waiting',cur:'SEK'}];
 const UP=[{id:'u1',d:'Thu 3 Dec',t:'08:00',end:'08:30',plate:'QAA111',cust:'QA-Nordic Freight AB',svc:'QA-Truck exterior',cur:'SEK'},{id:'u2',d:'Fri 4 Dec',t:'08:30',end:'09:00',plate:'QAE555',cust:'QA-Notify Test',svc:'QA-Truck exterior',cur:'SEK'},{id:'u3',d:'Mon 7 Dec',t:'15:00',end:'15:30',plate:'QAB222',cust:'QA-Override Logistics AB',svc:'QA-Truck exterior',cur:'SEK'}];
 const ST={waiting:['Start','#F2C94C','Waiting'],running:['Resume','#F0834E','In progress'],review:['Needs review','#C89BFF','Past its time']};
-const S={view:'orbit',sel:'q1',scr:'pin',pin:'',err:'',tries:0,lockUntil:0,op:'',q:Q0(),dlg:null,run:null,done:null,conflictOnce:true,toast:''};
+const S={f:'all',lv:'list',view:'orbit',sel:'q1',scr:'pin',pin:'',err:'',tries:0,lockUntil:0,op:'',q:Q0(),dlg:null,run:null,done:null,conflictOnce:true,toast:''};
 const car='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.8-5.1A2 2 0 0 1 8.7 9.5h6.6a2 2 0 0 1 1.9 1.4L19 16v3H5zM5 16h14M7.5 19v1.5M16.5 19v1.5"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function bar(){$('#sub').textContent=S.scr==='pin'?'Washers unlock with their own PIN, so every wash is logged under their name.':S.scr==='pick'?'Pick the car you are washing. The queue updates every 15 seconds.':S.scr==='run'?'Washing now. Pause, add time or flag damage, then press Wash done.':'Logged under your name. Pick the next car when you are ready.';
@@ -1085,11 +1095,14 @@ function oBuild(ns,G){
   st.querySelectorAll('.o-node.fly').forEach(b=>b.addEventListener('animationend',e=>{if(e.target===b)b.classList.remove('fly')}));
   OG.sel='';
 }
+const QF=[['all','ALL','cars today','#A9B3B8',()=>true],['review','PAST ITS TIME','start or no-show','#C89BFF',x=>x.st==='review'],['running','IN PROGRESS','on a bay now','#F0834E',x=>x.st==='running'],['waiting','WAITING','to start','#F2C94C',x=>x.st==='waiting']];
+function gcard(x){const s=ST[x.st];return `<article class="glass gc cq ${x.st}" style="--c:${s[1]}"><div class="gt"><span class="reg">${x.plate}</span><span class="sp st-${x.st}">${s[2]}</span></div><h3>${esc(x.cust)}</h3><dl><dt>TIME</dt><dd class="num">${x.t}–${x.end}</dd><dt>SERVICE</dt><dd>${esc(x.svc)}${x.cur!=='SEK'?' · '+x.cur:''}</dd><dt>OPERATOR</dt><dd>${x.by?esc(x.by)+' since '+x.since:'<span class="mu">Not started</span>'}</dd></dl><button type="button" class="${x.st==='waiting'?'cta':'gh'}" data-q="${x.id}">${s[0]} <span aria-hidden="true">→</span></button></article>`}
 function pickV(){if(S.view==='orbit')return pickOrbitV();const rv=S.q.filter(x=>x.st==='review').length;
   return `${S.toast?`<div class="it ok1" role="status"><span class="okc">✓</span><div><b>${S.toast}</b></div></div>`:''}
   ${rv?`<div class="info lt" role="status"><span class="ic">!</span><div><b>${rv} wash is past its time.</b> Start it if the customer arrived, or mark it as a no-show.</div></div>`:''}
-  <section class="glass panel cpn"><div class="ph"><div><h2>Today's queue</h2><p class="ps">Waiting and in-progress washes, in time order.</p></div><span class="cnt">${S.q.length} cars</span></div>
-  <div class="ql">${S.q.length?S.q.map(card).join(''):'<div class="empty"><b>Nothing in today\'s queue</b><p>New bookings show here.</p></div>'}</div></section>
+  <div class="stats cst">${QF.map(([k,l,c,col,fn])=>`<button type="button" class="glass st${S.f===k?' on':''}" data-qf="${k}"><span class="k"><i style="--c:${col}"></i>${l}</span><span class="v"><b>${S.q.filter(fn).length}</b><span>${c}</span></span></button>`).join('')}</div>
+  <section class="glass panel cpn"><div class="ph"><div><h2>Today's queue</h2><p class="ps">${S.f==='all'?'Waiting and in-progress washes, in time order.':'Showing '+QF.find(z=>z[0]===S.f)[1].toLowerCase()+' · <button type="button" class="fl" data-qf="all">Show all</button>'}</p></div><div class="seg" role="group" aria-label="Layout"><button type="button" data-lv="list" aria-pressed="${S.lv==='list'}" class="${S.lv==='list'?'on':''}">List</button><button type="button" data-lv="grid" aria-pressed="${S.lv==='grid'}" class="${S.lv==='grid'?'on':''}">Grid</button></div></div>
+  ${(()=>{const rows=S.q.filter(QF.find(z=>z[0]===S.f)[4]);return !S.q.length?'<div class="empty"><b>Nothing in today\'s queue</b><p>New bookings show here.</p></div>':!rows.length?'<div class="empty"><b>No cars in this filter</b><p>Nothing matches right now.</p><button type="button" class="gh" data-qf="all">Show all</button></div>':S.lv==='grid'?`<div class="gcards cgc">${rows.map(gcard).join('')}</div>`:`<div class="ql">${rows.map(card).join('')}</div>`})()}</section>
   <section class="glass panel cpn"><div class="ph"><div><h2>Next 14 days</h2><p class="ps">Start a booked wash early if the car is already here.</p></div></div>
   <div class="ul">${UP.map(u=>`<button type="button" class="uc" data-u="${u.id}"><span class="sec">${u.d.toUpperCase()} · ${u.t}</span><span class="reg">${u.plate}</span><span class="uu">${esc(u.cust)}</span><span class="gh">Start early <span aria-hidden="true">→</span></span></button>`).join('')}</div></section>
   <div class="foot"><span>${S.q.length} in today's queue · updated 10:20</span><span>Every start and finish is logged under the operator's name.</span></div>`}
@@ -1136,6 +1149,8 @@ document.addEventListener('click',e=>{const t=e.target;
   const k=t.closest('[data-k]');if(k){if(lockLeft())return;const v=k.dataset.k;S.err='';if(v==='Clear')S.pin='';else if(v==='⌫')S.pin=S.pin.slice(0,-1);else if(S.pin.length<6)S.pin+=v;
     if(S.pin.length===6){if(OPS[S.pin]){S.op=OPS[S.pin];S.pin='';S.tries=0;go('pick');return}S.tries++;S.pin='';S.err='Invalid PIN';if(S.tries>=10){S.lockUntil=Date.now()+15*60000;S.err=''}}render();return}
   if(t.closest('[data-lock]')){S.op='';S.pin='';go('pin');return}
+  const qf=t.closest('[data-qf]');if(qf){S.f=qf.dataset.qf;render();return}
+  const lv=t.closest('[data-lv]');if(lv){S.lv=lv.dataset.lv;render();return}
   const q=t.closest('[data-q]');if(q){const x=S.q.find(z=>z.id===q.dataset.q);if(x.id==='q5'&&S.conflictOnce){S.conflictOnce=false;S.dlg={kind:'conflict',x};render();return}S.dlg={kind:x.st,x};render();return}
   const u=t.closest('[data-u]');if(u){S.dlg={kind:'upcoming',x:UP.find(z=>z.id===u.dataset.u)};render();return}
   const rs=t.closest('[data-reason]');if(rs){S.dlg.reason=rs.dataset.reason;S.dlg.need=false;render();return}

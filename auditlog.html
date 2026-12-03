@@ -881,6 +881,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .veh-on{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 14px;border-radius:10px;border:1px solid rgba(143,230,195,.5);background:rgba(143,230,195,.07);font-size:13px;color:var(--text)}.veh-on .lnk{margin-left:auto}
 .f.bad .err{display:block}
 #oCard .o-lrs.bk-rows{gap:6px}
+.st.on{background:linear-gradient(rgba(240,131,78,.1),rgba(240,131,78,.1)),rgba(28,38,44,.88)}
+.bk-gc{grid-template-columns:repeat(4,minmax(0,1fr))}.bk-gc .gc h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-gc .gc dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-gc .mu{color:var(--mut)}.gc .cta,.gc .gh{height:40px;min-height:40px;padding-top:0;padding-bottom:0;box-sizing:border-box}
+@media (max-width:1180px){.bk-gc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.bk-gc{grid-template-columns:1fr}}
 
 .hd .tools{display:flex;gap:10px}
 .cu-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:10px;border:1px solid var(--line);background:rgba(20,27,31,.5);margin-bottom:12px}
@@ -979,6 +982,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .cta.danger{background:#FFA8A8;color:#1a1414}
 
 .drw.wide{width:min(900px,calc(100vw - 32px))}
+.st.on{background:linear-gradient(rgba(240,131,78,.1),rgba(240,131,78,.1)),rgba(28,38,44,.88)}
+.iv-gc{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+article.ivc.gc{display:flex;flex-direction:column;cursor:default;padding:18px;gap:14px}
+.ivc.sel{border-color:rgba(240,131,78,.55);background:rgba(240,131,78,.06)}.ivc.off h3{color:var(--mut)}
+.ivc .lh{display:flex;align-items:center;gap:8px}.ivc .lh input{width:16px;height:16px;accent-color:#F0834E}
+.ivc h3{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ivc dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ivc dd.num{font-weight:600}
+.ivc .gh{width:100%;height:40px;justify-content:center;display:flex;align-items:center;gap:8px}
+@media (max-width:1180px){.iv-gc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.iv-gc{grid-template-columns:1fr}}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cu-th.al,.cu-r.al{grid-template-columns:150px minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.3fr) 14px}
@@ -998,15 +1010,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .kv3{margin:14px 0 0;display:flex;flex-direction:column}.kv3>div{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--line2)}.kv3>div:first-child{border-top:0}.kv3 dt{font-size:13px;color:var(--mut)}.kv3 dd{margin:0;font-size:13.5px;color:var(--hi);word-break:break-word}.kv3 .mo{white-space:normal;word-break:normal;overflow-wrap:anywhere}.kv3 .mu{color:var(--faint)}
 .tg.red{color:#FFA8A8;border-color:rgba(255,168,168,.45);background:rgba(255,168,168,.08)}
 .drw .db>.it{margin-bottom:4px}
-</style><style id="eq-orbit-only">.ivt [data-iv="grid"],a.iconbtn[href="#grid"]{opacity:.35;cursor:not-allowed!important}.ivt [data-iv="grid"]:hover,a.iconbtn[href="#grid"]:hover{background:transparent!important}</style>
-<script id="eq-orbit-only-js">(function(){
-var h=location.hash.slice(1);if(h===''||h==='grid'||h==='list'){if(/index\.html$|\/$/.test(location.pathname)){if(h)history.replaceState(null,'',location.pathname+location.search)}else history.replaceState(null,'',location.pathname+location.search+'#orbit')}
-function isGrid(t){return t&&t.closest&&t.closest('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]')}
-function block(e){var g=isGrid(e.target);if(!g)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopImmediatePropagation();if(window.eqToast)eqToast({type:'info',title:'Grid view comes later',msg:'We are finishing the Orbit view first.'})}
-document.addEventListener('click',block,true);document.addEventListener('keydown',block,true);
-function mark(){var a=document.querySelectorAll('.ivt [data-iv="grid"],a.iconbtn[href="#grid"]');for(var i=0;i<a.length;i++){if(a[i].getAttribute('aria-disabled')!=='true'){a[i].setAttribute('aria-disabled','true');a[i].setAttribute('title','Grid view comes later')}}}
-function start(){mark();if(window.MutationObserver)new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script><style id="eq-sel-css">
+.st.on{background:linear-gradient(rgba(240,131,78,.1),rgba(240,131,78,.1)),rgba(28,38,44,.88)}
+.lg-gc{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+article.lgc.gc{display:flex;flex-direction:column;cursor:default;padding:18px;gap:14px;min-width:0}
+.lgc .gt .reg{text-transform:capitalize}.lgc .gt .wh{font-size:12px;color:var(--mut);white-space:nowrap}
+.lgc h3{min-width:0;overflow:hidden}.lgc h3 .mo{display:block;font-size:14px;color:var(--hi)}
+.lgc dd{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgc dd .sys{color:var(--mut)}
+.lgc .gh{width:100%;height:40px;justify-content:center;display:flex;align-items:center;gap:8px}
+.stats.st5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lgc h3{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgc dd.mu{color:var(--faint)}
+.elc.failed{border-left:3px solid #FFA8A8}.elc.waiting{border-left:3px solid #F2C94C}
+@media (max-width:1180px){.stats.st5{grid-template-columns:repeat(3,minmax(0,1fr))}.lg-gc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.lg-gc{grid-template-columns:1fr}}
+</style><script id="eq-orbit-default">(function(){var h=location.hash.slice(1);if(h===''&&!/index\.html$|\/$/.test(location.pathname))history.replaceState(null,'',location.pathname+location.search+'#orbit')})();</script><style id="eq-sel-css">
 .pill.eqs{position:relative;padding:0}.pill.eqs select{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .eqs-b{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px 0 14px;border:0;background:none;color:var(--text,#F1F5F7);font:inherit;font-size:13px;cursor:pointer;border-radius:9px;white-space:nowrap}
 .eqs-b svg{transition:transform .16s cubic-bezier(.16,1,.3,1);opacity:.8}.eqs-b[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -1214,12 +1229,16 @@ function rows(k){return AL.filter(e=>ENT[k][3](e)&&q(e)&&(ACT==='All'||e.action=
 const sel=(attr,lbl,opts,cur,first)=>`<label class="pill"><span class="sr-only">${lbl}</span><select ${attr} aria-label="${lbl}">${opts.map(o=>`<option${o===cur?' selected':''}>${o==='All'?first:o}</option>`).join('')}</select></label>`;
 function list(k){const r=rows(k),v=r.slice(0,SHOWN);
   const f=`<div class="cu-f">${sel('data-alact','Action',['All',...ACTS],ACT,'All actions')}${sel('data-alwho','Person',['Everyone',...WHOS],WHO,'Everyone')}<span class="hint2">Search entity id, type or action in the top bar.</span></div>`;
+  if(r.length&&S.view==='grid')return f+`<div class="gcards lg-gc">${v.map(e=>`<article class="glass gc lgc"><div class="gt"><span class="reg">${e.entity.replace(/_/g,' ')}</span><span class="wh">${fmtT(e.when)}</span></div><h3><code class="mo">${esc(e.action)}</code></h3><dl><dt>ACTOR</dt><dd>${actorH(e.actor)}</dd><dt>ENTITY ID</dt><dd><code class="mo en">${e.eid.slice(0,8)}</code></dd></dl><button type="button" class="gh" data-ae="${e.id}">View change <span aria-hidden="true">→</span></button></article>`).join('')}</div>
+   <div class="more"><span>Showing ${v.length}${r.length>v.length?' so far':' of '+r.length}</span>${r.length>v.length?`<button class="gh" type="button" data-more>Load more</button>`:''}</div>`;
   return f+(r.length?`<div class="cu-th al"><span>WHEN</span><span>ACTOR</span><span>ACTION</span><span>ENTITY</span><span></span></div><div class="o-lrs cu-rows">${v.map(e=>`<div class="o-lr cu-r al" data-ae="${e.id}" role="button" tabindex="0" aria-label="Open audit entry: ${esc(e.action)} on ${e.entity}, ${fmtT(e.when)}"><span class="wh">${fmtT(e.when)}</span><span class="ac">${actorH(e.actor)}</span><code class="mo">${esc(e.action)}</code><code class="mo en">${e.entity} · ${e.eid.slice(0,8)}</code><span class="ar" aria-hidden="true">→</span></div>`).join('')}</div>
    <div class="more"><span>Showing ${v.length}${r.length>v.length?' so far':' of '+r.length}</span>${r.length>v.length?`<button class="gh" type="button" data-more>Load more</button>`:''}</div>`
    :`<div class="empty"><b>No entries match</b><p>Nothing in the audit log fits this search or filter.</p><button class="gh" type="button" data-clear>Clear filters</button></div>`)}
 function tabsH(){return ''}
 function render(){setIvt();setHash();const k=oKey();
-  $('#stats').innerHTML='';$('#view').innerHTML=list(k);$('#lcSub').textContent=META[k][2];$('#showing').textContent=`${AL.length} entries`;
+  const TL=[['al-all','ALL ENTRIES','every change','var(--text)'],['al-booking','BOOKINGS','created, moved, cancelled','#A9B3B8'],['al-queue','CONSOLE','changes at the bay','#F0834E'],['al-customer','CUSTOMERS','companies and people','#8FE6C3']];
+  $('#stats').innerHTML=TL.map(([kk,l,c,col])=>`<button type="button" class="glass st${k===kk?' on':''}" data-onode="${kk}" aria-pressed="${k===kk}"><span class="k"><i style="--c:${col}"></i>${l}</span><span class="v"><b>${AL.filter(ENT[kk][3]).length}</b><span>${c}</span></span></button>`).join('');
+  $('#view').innerHTML=list(k);$('#lcSub').textContent=META[k][2];$('#showing').textContent=`${AL.length} entries`;
   if(S.page==='orbit')renderOrbit()}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.matches('[data-alact]')){ACT=t.value==='All actions'?'All':t.value;SHOWN=25;OG.key='';render();return}
