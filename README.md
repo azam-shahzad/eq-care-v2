@@ -24,6 +24,7 @@ Open any `.html` file straight in the browser. Nothing to install, no server and
 ## Not yet
 
 - Grid view: pages open in the Orbit view; the grid toggle (top right) switches to the grid. Each grid page has a List / Grid switch and status tiles. Reports and Settings show an overview of every report or section in grid mode.
+- Top bar: the eQ Orbit chip replaces Wheel. Search is a square icon button that opens a full search view (pages, quick actions, and the current page's own search); Ctrl+K or / also opens it.
 - No real sign-in, roles or backend.
 
 ## Files
@@ -87,3 +88,4 @@ The Dashboard uses the figures from the developed app (30 days): Revenue 166 331
 | 2 Dec 2026 | Dashboard in the eQ Commerce orbit style, top navigation, Console, My jobs, Bookings; Orbit view only (grid toggle disabled) |
 | 3 Dec 2026 | Customers, Services, Invoices, Reports, Audit log, Email log, Settings; eQ-styled dropdowns and date picker |
 | 3 Dec 2026 | Grid view turned on for every page: cards, status tiles and List / Grid switch; Reports and Settings overviews |
+| 3 Dec 2026 | Top bar: eQ Orbit chip replaces Wheel; icon-only search opens a full search view |
