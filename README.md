@@ -34,6 +34,7 @@ Logo: orange tile `#FF9900` with the black eQ mark.
 | Reports | `reports.html` | Matches the original app: 7d/30d/90d/YTD range, KPI tiles with change vs prior period, Revenue (SEK and EUR over time, booking mix, outstanding), Washes (per day, by source), Services (top services, breakdown, product usage), Customers (top 10, breakdown), Operators (PIN-unlocked washes), Export CSV per report, orbit view |
 | Audit log | `auditlog.html` | Matches the original app: every change newest first, entity nodes, action and person filters, Load more, entry details with before/after, console actions show the operator, immutable (no edit or delete), orbit view |
 | Email log | `emaillog.html` | Matches the original app: last 7 days summary (sent, failed, skipped, waiting), status nodes, type filter, Load more, details per email with attempts, provider id, error or the reason it was skipped, orbit view |
+| Settings | `settings.html` | Matches the original app: General (branding, defaults, contact, invoice details), booking address and embed widget, wash sites with opening hours, blocked periods and bays, team and console PINs, reviews, notification switches, Fortnox connection, subscription plans, orbit view |
 
 ## Dashboard data
 
